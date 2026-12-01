@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 Side roads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --sky: #eef2f5; --card: #ffffff; --navy: #14213d; --slate: #5b6b7f; --teal: #0e9384; --coral: #f25c54; --mustard: #f2b705; --line: #d5dde5;
+  --display: "Bricolage Grotesque", system-ui, sans-serif; --body: "Atkinson Hyperlegible", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; } html, body { overflow-x: clip; }
+body { margin: 0; background: var(--sky); color: var(--navy); font: 18px/1.6 var(--body); }
+a { color: var(--teal); } a:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+nav b { font: 800 22px var(--display); } nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; } nav a { color: var(--navy); text-decoration: none; font-weight: 700; }
+.intro { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 48px; align-items: center; padding: 40px 0 24px; }
+h1 { font: 800 clamp(40px, 5.6vw, 80px)/0.98 var(--display); margin: 0 0 18px; letter-spacing: -0.02em; }
+.lead { font-size: 21px; color: var(--slate); max-width: 48ch; margin: 0; }
+.badge { margin: 0; justify-self: end; width: min(100%, 260px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 8px solid var(--card); box-shadow: 0 0 0 4px var(--teal); }
+.badge img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.map { background: var(--card); border-radius: 20px; padding: 28px 28px 20px; margin: 24px 0 8px; overflow-x: auto; }
+.map svg { display: block; min-width: 960px; width: 100%; height: auto; }
+.map text { font-family: var(--mono); fill: var(--navy); } .map .yr { fill: var(--slate); font-size: 12px; } .map .st { font-size: 14px; font-weight: 500; }
+.map .now { fill: var(--teal); }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; font: 14px var(--mono); color: var(--slate); margin: 8px 0 0; }
+.legend i { display: inline-block; width: 22px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+section { padding: 56px 0 8px; } h2 { font: 800 36px var(--display); margin: 0 0 22px; letter-spacing: -0.01em; }
+.stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.stop { background: var(--card); border-radius: 16px; padding: 22px 24px; border-left: 6px solid var(--teal); }
+.stop.side { border-left-color: var(--coral); }
+.stop h3 { font: 800 22px var(--display); margin: 0 0 6px; } .stop p { margin: 0 0 8px; color: var(--slate); } .stop small { font: 13px var(--mono); color: var(--slate); }
+.posts { list-style: none; margin: 0; padding: 0; } .posts li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 2px solid var(--line); }
+.posts time { font: 14px var(--mono); color: var(--slate); padding-top: 5px; } .posts a { font: 800 24px/1.2 var(--display); color: var(--navy); text-decoration: none; } .posts a:hover { color: var(--teal); }
+footer { margin-top: 56px; padding: 28px 0 44px; border-top: 2px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--slate); }
+@media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } .badge { justify-self: start; width: 180px; } .stops { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .wrap { padding: 0 16px; } nav ul { gap: 14px; } .map { padding: 16px; } .posts li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>
+</head>
+<body><div class="wrap">
+<nav><b>Abishek M</b><ul><li><a href="#">Work</a></li><li><a href="#">Writing</a></li><li><a href="#">About</a></li></ul></nav>
+<div class="intro">
+  <div>
+    <h1>I took the side roads into AI.</h1>
+    <p class="lead">Diploma first, then the degree, then three roles in under two years. Now I build voice agents that speak Tamil and English.</p>
+  </div>
+  <figure class="badge"><img src="../site/images/home-portrait-960.webp" alt="Abishek M" width="960" height="1200"></figure>
+</div>
+<div class="map" role="img" aria-label="Route map: Diploma 2019 to 2022, B.E. 2022 to 2025, AI intern 2025, trainee 2025 to 2026, AI engineer 2026; side lines for hackathons and a paper">
+  <svg viewBox="0 0 1100 230" aria-hidden="true">
+    <path d="M40 120 H1060" stroke="#0e9384" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M520 120 C 560 120, 560 40, 600 40 H 760" stroke="#f25c54" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M410 120 C 440 120, 440 200, 470 200 H 560" stroke="#f2b705" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M880 120 C 910 120, 910 200, 940 200 H 1020" stroke="#f25c54" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g fill="#fff" stroke="#14213d" stroke-width="4">
+      <circle cx="60" cy="120" r="11"/><circle cx="290" cy="120" r="11"/><circle cx="520" cy="120" r="11"/><circle cx="700" cy="120" r="11"/><circle cx="880" cy="120" r="11"/>
+    </g>
+    <circle cx="1060" cy="120" r="14" fill="#0e9384"/>
+    <g fill="#fff" stroke="#f25c54" stroke-width="4"><circle cx="640" cy="40" r="8"/><circle cx="740" cy="40" r="8"/><circle cx="1000" cy="200" r="8"/></g>
+    <circle cx="540" cy="200" r="8" fill="#fff" stroke="#f2b705" stroke-width="4"/>
+    <text class="st" x="40" y="160">Diploma, CSE</text><text class="yr" x="40" y="178">2019 to 2022</text>
+    <text class="st" x="262" y="160">B.E., CS</text><text class="yr" x="262" y="178">2022 to 2025</text>
+    <text class="st" x="470" y="94">AI intern</text><text class="yr" x="470" y="78">Jan 2025</text>
+    <text class="st" x="660" y="160">Trainee</text><text class="yr" x="660" y="178">Aug 2025</text>
+    <text class="st" x="840" y="94">AI engineer</text><text class="yr" x="840" y="78">May 2026</text>
+    <text class="st now" x="985" y="94">next stop</text>
+    <text class="yr" x="600" y="20">Agentic AI Day · IBM hackathon</text>
+    <text class="yr" x="470" y="226">Paper, ICDSAAI</text>
+    <text class="yr" x="900" y="226">Build for Bharat</text>
+  </svg>
+  <p class="legend"><span><i style="background:#0e9384"></i>Main line: study and work</span><span><i style="background:#f25c54"></i>Side lines: hackathons</span><span><i style="background:#f2b705"></i>Research</span></p>
+</div>
+<section><h2>Stops worth getting off at</h2>
+  <div class="stops">
+    <div class="stop"><h3>Dental voice agents</h3><p>A front desk tested with real patients, for a US dental-technology partner.</p><small>Main line, 2025 to 2026</small></div>
+    <div class="stop side"><h3>NammaKural Voice</h3><p>Tamil civic complaints by phone, built for Build for Bharat.</p><small>Side line, 2026</small></div>
+    <div class="stop"><h3>Interview agents</h3><p>Phone screens graded by an LLM judge that quotes the candidate.</p><small>Main line, 2026</small></div>
+    <div class="stop side"><h3>Subscriptions on a C++ chain</h3><p>A recurring-payment protocol on a bare-metal blockchain, in 48 hours.</p><small>Side line, Dec 2025</small></div>
+  </div>
+</section>
+<section><h2>Travel notes</h2>
+  <ol class="posts">
+    <li><time>1 Dec 2026</time><a href="#">When “sari” is not yes</a></li>
+    <li><time>1 Dec 2026</time><a href="#">From AgenticLoop to a few Markdown files</a></li>
+    <li><time>22 Nov 2026</time><a href="#">How I find a saved link when I forget the title</a></li>
+  </ol>
+</section>
+<footer><span>Abishek M, Chennai</span><span><a href="#">Email</a> · <a href="#">GitHub</a> · <a href="#">LinkedIn</a></span></footer>
+</div></body></html>
