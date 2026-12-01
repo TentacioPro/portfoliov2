@@ -12,8 +12,11 @@ Static site at https://tentaciopro.github.io/portfoliov2/: a home page and a bui
 | `site/styles/` | `tokens.css` (Lumen theme tokens), `base.css`, `site.css` (stamp and page styles) |
 | `site/check-facts.mjs` | Facts gate: every number on the home page and in essays must appear in the CV ledger; client names and phone numbers never appear |
 | `site/serve.mjs` | Local preview at http://localhost:4321/portfoliov2/ |
+| `design/` | Design notebook: the locked direction (`LOCKED.md`, Hum with photo p05), the method (`PLAYBOOK.md`), owner verdicts (`LESSONS.md`), skills (`SKILLS.md`), one record per round and per design, archived mockups and `design/tools/check.mjs`. Versioned and hashed like the career notebook |
 
 ## Rules
+
+- Design work starts at `design/README.md`. The look is locked to Hum (`design/LOCKED.md`); new ideation follows `design/PLAYBOOK.md`, and every new design gets a record via `design/tools/build_records.py`, then `notebook.py backfill`, `stamp` and `check` on `design/`.
 
 - Facts only. A number goes into `career-ops/cv.md` (tracked copy: `learning-tracker/career/evidence/master-facts.md`) before it goes on the site. Never weaken `check-facts.mjs` to pass.
 - No client or partner names, no phone number, no commit counts.
@@ -29,4 +32,4 @@ npm run check    # build and facts gate
 npm run deploy   # check, then publish dist/ to gh-pages
 ```
 
-Design check (optional): `node <hallmark-skill>/scripts/sloplint.mjs dist/index.html --genre atmospheric --render`.
+Design checks: `npm run design:check` (every page view at four widths plus reduced motion, on the locked Hum mockup); `node <hallmark-skill>/scripts/sloplint.mjs <page>.html`.

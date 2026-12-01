@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 Kolam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..125,400;75..125,700;75..125,800&family=Hind+Madurai:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root { --floor: #23302b; --floor-2: #2d3d37; --rice: #f4f0e6; --rice-2: #cfd6cf; --sage: #93a39a; --marigold: #f29f05; --kumkum: #c1272d; --rule: #3c4f48;
+  --display: "Anek Tamil", system-ui, sans-serif; --body: "Hind Madurai", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; } html, body { overflow-x: clip; }
+body { margin: 0; background: var(--floor); color: var(--rice); font: 18px/1.65 var(--body); }
+a { color: var(--marigold); } a:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+nav b { font: 800 22px var(--display); font-stretch: 110%; } nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; } nav a { color: var(--rice-2); text-decoration: none; }
+.hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: center; padding: 56px 0; }
+.kolam { width: 100%; max-width: 420px; height: auto; display: block; margin-bottom: 20px; }
+.kolam .dot { fill: var(--rice); } .kolam path { fill: none; stroke: var(--rice); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1920; stroke-dashoffset: 1920; animation: draw 3.2s ease-out .3s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .kolam path { animation: none; stroke-dashoffset: 0; } }
+h1 { font: 800 clamp(42px, 5.4vw, 76px)/1 var(--display); font-stretch: 112%; margin: 0 0 18px; letter-spacing: -0.01em; }
+h1 span { color: var(--marigold); }
+.lead { font-size: 21px; color: var(--rice-2); max-width: 46ch; margin: 0; }
+.photo { margin: 0; border-radius: 12px; overflow: hidden; border: 2px solid var(--rule); }
+.photo img { display: block; width: 100%; height: auto; }
+.photo figcaption { background: var(--floor-2); padding: 10px 14px; font: 14px var(--mono); color: var(--sage); }
+section { padding: 48px 0; border-top: 1px solid var(--rule); } h2 { font: 700 34px var(--display); font-stretch: 108%; margin: 0 0 8px; } .sub { color: var(--sage); margin: 0 0 26px; }
+.dots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.dots > div { padding: 22px 24px 22px 0; border-top: 1px solid var(--rule); position: relative; }
+.dots > div::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--marigold); }
+.dots h3 { font: 700 22px var(--display); margin: 8px 0 6px; } .dots p { margin: 0; color: var(--rice-2); font-size: 16px; }
+.posts { list-style: none; margin: 0; padding: 0; } .posts li { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.posts a { font: 700 24px var(--display); color: var(--rice); text-decoration: none; } .posts a:hover { color: var(--marigold); } .posts time { font: 14px var(--mono); color: var(--sage); white-space: nowrap; }
+.pull { font: 700 clamp(26px, 3vw, 38px)/1.25 var(--display); max-width: 30ch; margin: 0; } .pull b { color: var(--kumkum); font-weight: 800; background: var(--rice); padding: 0 6px; border-radius: 4px; }
+footer { padding: 28px 0 44px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--sage); }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); } .photo { max-width: 380px; } .dots { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .wrap { padding: 0 16px; } nav ul { gap: 14px; } .posts li { flex-direction: column; gap: 2px; } }
+</style>
+</head>
+<body><div class="wrap">
+<nav><b>அபிஷேக் · Abishek</b><ul><li><a href="#">Work</a></li><li><a href="#">Writing</a></li><li><a href="#">About</a></li></ul></nav>
+<div class="hero">
+  <div>
+    <svg class="kolam" viewBox="0 0 300 220" aria-hidden="true">
+      <g class="dots-g">
+        <circle class="dot" cx="60" cy="50" r="4"/><circle class="dot" cx="120" cy="50" r="4"/><circle class="dot" cx="180" cy="50" r="4"/><circle class="dot" cx="240" cy="50" r="4"/>
+        <circle class="dot" cx="60" cy="110" r="4"/><circle class="dot" cx="120" cy="110" r="4"/><circle class="dot" cx="180" cy="110" r="4"/><circle class="dot" cx="240" cy="110" r="4"/>
+        <circle class="dot" cx="60" cy="170" r="4"/><circle class="dot" cx="120" cy="170" r="4"/><circle class="dot" cx="180" cy="170" r="4"/><circle class="dot" cx="240" cy="170" r="4"/>
+      </g>
+      <path d="M30 80 C 30 20, 90 20, 90 80 C 90 20, 150 20, 150 80 C 150 20, 210 20, 210 80 C 210 20, 270 20, 270 80 C 270 140, 210 140, 210 80 C 210 140, 150 140, 150 80 C 150 140, 90 140, 90 80 C 90 140, 30 140, 30 80 M30 140 C 30 80, 90 80, 90 140 C 90 80, 150 80, 150 140 C 150 80, 210 80, 210 140 C 210 80, 270 80, 270 140 C 270 200, 210 200, 210 140 C 210 200, 150 200, 150 140 C 150 200, 90 200, 90 140 C 90 200, 30 200, 30 140"/>
+    </svg>
+    <h1>I connect dots, <span>one line</span> at a time.</h1>
+    <p class="lead">A diploma, a degree, three roles and six hackathons, joined by curiosity. Today the line runs through voice agents that understand Tamil.</p>
+  </div>
+  <figure class="photo"><img src="../../../site/images/home-veshti-960.webp" alt="Abishek M in a veshti at home" width="960" height="1440"><figcaption>Home, Chennai</figcaption></figure>
+</div>
+<section><h2>The dots so far</h2><p class="sub">Each one is something I learned by building it.</p>
+  <div class="dots">
+    <div><h3>NammaKural Voice</h3><p>Tamil civic complaints by phone; two confirmations before anything is filed.</p></div>
+    <div><h3>Dental voice agents</h3><p>A front desk tested with real patients, for a US dental-technology partner.</p></div>
+    <div><h3>Interview agents</h3><p>Phone screens graded by an LLM judge that quotes the candidate.</p></div>
+  </div>
+</section>
+<section><p class="pull">In Tamil, <b>சரி</b> can mean yes, okay, or “go on”. A good agent listens for which.</p></section>
+<section><h2>Writing</h2>
+  <ol class="posts">
+    <li><a href="#">When “sari” is not yes</a><time>1 Dec 2026</time></li>
+    <li><a href="#">From AgenticLoop to a few Markdown files</a><time>1 Dec 2026</time></li>
+    <li><a href="#">How I find a saved link when I forget the title</a><time>22 Nov 2026</time></li>
+  </ol>
+</section>
+<footer><span>Abishek M, Chennai</span><span><a href="#">Email</a> · <a href="#">GitHub</a> · <a href="#">LinkedIn</a></span></footer>
+</div></body></html>

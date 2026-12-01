@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Plain technical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #ffffff; --ink: #111418; --ink-2: #3d434c; --muted: #6a717c; --link: #1a5fd6; --rule: #e6e8eb; --code: #f4f5f7;
+  --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; } html, body { overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; } a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 64px; }
+header { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: center; margin-bottom: 40px; }
+header img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+h1 { font-size: 26px; font-weight: 650; margin: 0; letter-spacing: -0.01em; } header p { margin: 4px 0 0; color: var(--ink-2); }
+.links { font: 13px var(--mono); color: var(--muted); margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 40px 0 12px; font-family: var(--mono); }
+p { margin: 0 0 12px; } .about p { color: var(--ink-2); }
+code { font: 13px var(--mono); background: var(--code); padding: 2px 6px; border-radius: 4px; }
+ul { list-style: none; margin: 0; padding: 0; }
+.work li { padding: 12px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+.work b { font-weight: 650; } .work span { color: var(--ink-2); grid-column: 1; } .work small { font: 13px var(--mono); color: var(--muted); grid-row: 1; grid-column: 2; }
+.posts li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 6px 0; }
+.posts time { font: 13px var(--mono); color: var(--muted); padding-top: 2px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); font: 13px var(--mono); color: var(--muted); }
+@media (max-width: 520px) { .wrap { padding: 32px 16px; } header { grid-template-columns: 72px minmax(0, 1fr); } header img { width: 72px; height: 72px; } .posts li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0; } }
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <img src="../../../site/images/abishek-480.webp" alt="Abishek M" width="96" height="96">
+  <div><h1>Abishek M</h1><p>AI engineer in Chennai. Real-time voice agents and their backends.</p>
+  <div class="links"><a href="#">email</a><a href="#">github</a><a href="#">linkedin</a><a href="#">rss</a></div></div>
+</header>
+<div class="about">
+  <p>I build voice agents for Indian languages: <code>LiveKit</code>, <code>Sarvam</code>, <code>ElevenLabs</code>, <code>Azure Voice Live</code>, with MCP tool servers in Python and FastAPI.</p>
+  <p>Open to AI engineer roles in India or remote. Available now.</p>
+</div>
+<h2>work</h2>
+<ul class="work">
+  <li><b>NammaKural Voice</b><small>2026</small><span>Tamil civic complaints by phone. State API with 176 checks; call back within 320 to 450 ms after a link drop.</span></li>
+  <li><b>Dental voice agents</b><small>2025–26</small><span>Front desk tested with real patients, an insurance caller and a $50-per-call coach, for a US partner.</span></li>
+  <li><b>Interview agents</b><small>2026</small><span>Phone screens graded by an LLM judge that quotes the candidate.</span></li>
+  <li><b>Document translator</b><small>2026</small><span>Office files and PDFs translated with layouts intact. Quota query 15 s → 119 ms.</span></li>
+</ul>
+<h2>writing</h2>
+<ul class="posts">
+  <li><time>2026-12-01</time><a href="#">When “sari” is not yes</a></li>
+  <li><time>2026-12-01</time><a href="#">From AgenticLoop to a few Markdown files</a></li>
+  <li><time>2026-11-22</time><a href="#">How I find a saved link when I forget the title</a></li>
+</ul>
+<footer>Chennai, India</footer>
+</div></body></html>

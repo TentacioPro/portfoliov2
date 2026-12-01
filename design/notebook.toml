@@ -1,0 +1,725 @@
+namespace = "design"
+
+[fields]
+id = "id"
+version = "version"
+hash = "content_sha256"
+sections = "sections"
+
+[defaults]
+owner = "Abishek M"
+
+[documents."README.md"]
+role = "index"
+title = "Design notebook"
+description = "Start here: where every design lives, how to ideate the next one, and the rules every design session follows."
+
+[documents."LOCKED.md"]
+role = "checkpoint"
+title = "Locked direction: Hum"
+description = "The design the owner locked on 1 Dec 2026, its tokens, photo and rules, and what the rebuild must keep."
+
+[documents."PLAYBOOK.md"]
+role = "reference"
+title = "Design playbook"
+description = "The method that produced natural outputs: inputs, skills, steps, gates and prompts, in order."
+
+[documents."LESSONS.md"]
+role = "decisions"
+title = "Lessons and owner verdicts"
+description = "Every round's verdict in the owner's words, the taste rules they add up to, and the failure patterns to avoid."
+
+[documents."SKILLS.md"]
+role = "reference"
+title = "Skills used"
+description = "Each design skill and tool used across the rounds: what it contributed, how it was validated, and when to reach for it."
+
+[documents."rounds/R01.md"]
+role = "round"
+title = "R01 Ten instruments"
+description = "2026-09-19: how round R01 was made, checked and judged, with links to each design."
+
+[documents."rounds/R02.md"]
+role = "round"
+title = "R02 Ten philosophies"
+description = "2026-09-19: how round R02 was made, checked and judged, with links to each design."
+
+[documents."rounds/R03.md"]
+role = "round"
+title = "R03 Stitch crosses"
+description = "2026-09-19: how round R03 was made, checked and judged, with links to each design."
+
+[documents."rounds/R04.md"]
+role = "round"
+title = "R04 Portfolio v3 canvas, eleven rounds"
+description = "2026-09-20 to 2026-09-27: how round R04 was made, checked and judged, with links to each design."
+
+[documents."rounds/R05.md"]
+role = "round"
+title = "R05 Theme engine and Workbench"
+description = "2026-09-27: how round R05 was made, checked and judged, with links to each design."
+
+[documents."rounds/R06.md"]
+role = "round"
+title = "R06 Revamp: wireframe ladder and illustrated Soft and Ink"
+description = "2026-11-22: how round R06 was made, checked and judged, with links to each design."
+
+[documents."rounds/R07.md"]
+role = "round"
+title = "R07 Lumen, the v4 site"
+description = "2026-12-01: how round R07 was made, checked and judged, with links to each design."
+
+[documents."rounds/R08.md"]
+role = "round"
+title = "R08 Ten variants with a per-page brief"
+description = "2026-12-01: how round R08 was made, checked and judged, with links to each design."
+
+[documents."rounds/R09.md"]
+role = "round"
+title = "R09 Lab of twenty-five ideas"
+description = "2026-12-01: how round R09 was made, checked and judged, with links to each design."
+
+[documents."rounds/R10.md"]
+role = "round"
+title = "R10 Lab 2: six directions with their own layouts"
+description = "2026-12-01: how round R10 was made, checked and judged, with links to each design."
+
+[documents."designs/R01/01-ledger.md"]
+role = "design"
+title = "Ledger"
+description = "R01 Ten instruments: An editorial hairline ledger: projects as rows, the email set at headline size."
+
+[documents."designs/R01/02-datasheet.md"]
+role = "design"
+title = "Datasheet"
+description = "R01 Ten instruments: A component datasheet: honest limits stated as maximum ratings."
+
+[documents."designs/R01/03-trace.md"]
+role = "design"
+title = "Trace"
+description = "R01 Ten instruments: The site is one LLM trace; each project is a span you can open."
+
+[documents."designs/R01/04-inspector.md"]
+role = "design"
+title = "Inspector"
+description = "R01 Ten instruments: An MCP tool inspector on ultramarine with a pre-run case study."
+
+[documents."designs/R01/05-metro.md"]
+role = "design"
+title = "Metro"
+description = "R01 Ten instruments: A transit map where shared ideas are interchanges."
+
+[documents."designs/R01/06-specimen.md"]
+role = "design"
+title = "Specimen"
+description = "R01 Ten instruments: A variable-font specimen; a weight slider drives the page."
+
+[documents."designs/R01/07-transcript.md"]
+role = "design"
+title = "Transcript"
+description = "R01 Ten instruments: A scripted call transcript with tool-call rows."
+
+[documents."designs/R01/08-departures.md"]
+role = "design"
+title = "Departures"
+description = "R01 Ten instruments: A split-flap board with literal project statuses."
+
+[documents."designs/R01/09-build-manual.md"]
+role = "design"
+title = "Build manual"
+description = "R01 Ten instruments: Numbered builds with exploded diagrams and one-to-one call-outs."
+
+[documents."designs/R01/10-switchboard.md"]
+role = "design"
+title = "Switchboard"
+description = "R01 Ten instruments: A manual telephone exchange: plug a line to open a call slip."
+
+[documents."designs/R02/11-seam.md"]
+role = "design"
+title = "Seam (kintsugi)"
+description = "R02 Ten philosophies: The repair is the beautiful part: four shards, gold only on the real repairs."
+
+[documents."designs/R02/12-bare-concrete.md"]
+role = "design"
+title = "Bare concrete"
+description = "R02 Ten philosophies: Truth to material: stepped slabs, spec lists, a default blue link."
+
+[documents."designs/R02/13-four-views.md"]
+role = "design"
+title = "Four views (ukiyo-e)"
+description = "R02 Ten philosophies: Four prints on one horizon; vermilion only on the email."
+
+[documents."designs/R02/14-two-inks.md"]
+role = "design"
+title = "Two inks (risograph)"
+description = "R02 Ten philosophies: A zine spread in two inks plus overprint."
+
+[documents."designs/R02/15-planes.md"]
+role = "design"
+title = "Planes (neo-concrete)"
+description = "R02 Ten philosophies: Overlapping hinged planes; each turns to its case study."
+
+[documents."designs/R02/16-titles.md"]
+role = "design"
+title = "Titles (cinematic)"
+description = "R02 Ten philosophies: One loud vermilion field, credits rows, a fixed copy-email bar."
+
+[documents."designs/R02/17-column.md"]
+role = "design"
+title = "The column (stoicism)"
+description = "R02 Ten philosophies: One column of numbered statements with \"In my control / Not\" notes."
+
+[documents."designs/R02/18-constraint.md"]
+role = "design"
+title = "Constraint (Oulipo)"
+description = "R02 Ten philosophies: Ruled school paper; each project is three slips that recombine."
+
+[documents."designs/R02/19-hang.md"]
+role = "design"
+title = "The hang (museum wall)"
+description = "R02 Ten philosophies: A salon hang on an aubergine wall with one red dot."
+
+[documents."designs/R02/20-pulli.md"]
+role = "design"
+title = "Pulli (kolam)"
+description = "R02 Ten philosophies: One closed kolam line round every project; the build asserts the three kolam rules."
+
+[documents."designs/R03/3-01-slab-kaavi.md"]
+role = "design"
+title = "Slab x Kaavi"
+description = "R03 Stitch crosses: Warm slab cards on a kaavi brick ground."
+
+[documents."designs/R03/3-02-bands-marble.md"]
+role = "design"
+title = "Bands x Marble"
+description = "R03 Stitch crosses: Pale marble bands."
+
+[documents."designs/R03/3-03-column-aubergine.md"]
+role = "design"
+title = "Column x Aubergine"
+description = "R03 Stitch crosses: Name large on the left, four statements on the right, an honest status note beside each project."
+
+[documents."designs/R03/3-04-shards-riso.md"]
+role = "design"
+title = "Shards x Riso"
+description = "R03 Stitch crosses: Riso shards over the text."
+
+[documents."designs/R03/3-05-hang-chartreuse.md"]
+role = "design"
+title = "Hang x Chartreuse"
+description = "R03 Stitch crosses: A museum hang with colour swatches."
+
+[documents."designs/R03/3-06-titles-celadon.md"]
+role = "design"
+title = "Titles x Celadon"
+description = "R03 Stitch crosses: A clean stacked list on celadon."
+
+[documents."designs/R03/3-07-planes-ruled.md"]
+role = "design"
+title = "Planes x Ruled"
+description = "R03 Stitch crosses: Sheets on ruled paper with a red margin."
+
+[documents."designs/R03/3-08-slips-concrete.md"]
+role = "design"
+title = "Slips x Concrete"
+description = "R03 Stitch crosses: Copy split into boxed slips on concrete."
+
+[documents."designs/R03/3-09-line-indigo.md"]
+role = "design"
+title = "Line x Indigo"
+description = "R03 Stitch crosses: A dashed line routes through every project."
+
+[documents."designs/R03/3-10-spread-vermilion.md"]
+role = "design"
+title = "Spread x Vermilion"
+description = "R03 Stitch crosses: A huge name, an orange panel with four projects, the email button."
+
+[documents."designs/R04/r01-ledger.md"]
+role = "design"
+title = "R1 V1 Ledger"
+description = "R04 Portfolio v3 canvas, eleven rounds: Ledger rows with a case-study popover; a dark phone frame."
+
+[documents."designs/R04/r01-seam.md"]
+role = "design"
+title = "R1 V2 Seam"
+description = "R04 Portfolio v3 canvas, eleven rounds: Kintsugi shards that open."
+
+[documents."designs/R04/r01-column.md"]
+role = "design"
+title = "R1 V3 Column"
+description = "R04 Portfolio v3 canvas, eleven rounds: One column of statements that expand."
+
+[documents."designs/R04/r02-index.md"]
+role = "design"
+title = "R2-1 Index"
+description = "R04 Portfolio v3 canvas, eleven rounds: A clean text index of the work with rows that open."
+
+[documents."designs/R04/r02-the-call.md"]
+role = "design"
+title = "R2-2 The Call"
+description = "R04 Portfolio v3 canvas, eleven rounds: The work told through one call."
+
+[documents."designs/R04/r02-whats-live.md"]
+role = "design"
+title = "R2-3 What's live"
+description = "R04 Portfolio v3 canvas, eleven rounds: Projects filtered by what is live."
+
+[documents."designs/R04/r03-the-call.md"]
+role = "design"
+title = "R3-1 The Call"
+description = "R04 Portfolio v3 canvas, eleven rounds: Call diagram hero (Hallmark 19 Map plus 14 Workflow)."
+
+[documents."designs/R04/r03-index.md"]
+role = "design"
+title = "R3-2 Index"
+description = "R04 Portfolio v3 canvas, eleven rounds: Text-only index (Hallmark 13 Index-First)."
+
+[documents."designs/R04/r03-split-filter.md"]
+role = "design"
+title = "R3-3 Split and filter"
+description = "R04 Portfolio v3 canvas, eleven rounds: Sticky identity pane with status chips (Hallmark 16 Feature Stack)."
+
+[documents."designs/R04/r03-questions.md"]
+role = "design"
+title = "R3-4 Questions"
+description = "R04 Portfolio v3 canvas, eleven rounds: Five recruiter questions (Hallmark 06 Conversational FAQ)."
+
+[documents."designs/R04/r03-letter.md"]
+role = "design"
+title = "R3-5 Letter"
+description = "R04 Portfolio v3 canvas, eleven rounds: One reading column in the first person with inline status (Hallmark 02 and 12)."
+
+[documents."designs/R04/r03-system-map.md"]
+role = "design"
+title = "R3-6 System map"
+description = "R04 Portfolio v3 canvas, eleven rounds: An architecture map: mine against other teams (Hallmark 19)."
+
+[documents."designs/R04/r03-diptych.md"]
+role = "design"
+title = "R3-7 Diptych"
+description = "R04 Portfolio v3 canvas, eleven rounds: Words left, evidence right, numbers first (Hallmark 15 Split Studio)."
+
+[documents."designs/R04/r03-statement.md"]
+role = "design"
+title = "R3-8 Statement"
+description = "R04 Portfolio v3 canvas, eleven rounds: One large true sentence over a quiet list (Hallmark 03 Marquee Hero)."
+
+[documents."designs/R04/r03c-combos.md"]
+role = "design"
+title = "R3c Combos X1 to X4"
+description = "R04 Portfolio v3 canvas, eleven rounds: Call plus Index, Statement plus how it works, Identity pane plus Questions, Letter plus evidence cards."
+
+[documents."designs/R04/r04-signal.md"]
+role = "design"
+title = "R4 W1 Signal"
+description = "R04 Portfolio v3 canvas, eleven rounds: Night navy with a call waveform, green live state, amber write moment."
+
+[documents."designs/R04/r04-mint.md"]
+role = "design"
+title = "R4 W2 Mint"
+description = "R04 Portfolio v3 canvas, eleven rounds: Mint and deep teal with big rounded cards and a coral action."
+
+[documents."designs/R04/r04-madras.md"]
+role = "design"
+title = "R4 W3 Madras"
+description = "R04 Portfolio v3 canvas, eleven rounds: Indigo with a kolam dot grid, marigold and colour-block status tiles."
+
+[documents."designs/R04/r04-blueprint.md"]
+role = "design"
+title = "R4 W4 Blueprint"
+description = "R04 Portfolio v3 canvas, eleven rounds: A cobalt drafting grid; solid lines are mine, dashed are other teams."
+
+[documents."designs/R04/r04-riso.md"]
+role = "design"
+title = "R4 W5 Riso"
+description = "R04 Portfolio v3 canvas, eleven rounds: Riso blue and fluoro pink overprint circles with huge type."
+
+[documents."designs/R04/r04-aubergine.md"]
+role = "design"
+title = "R4 W6 Aubergine"
+description = "R04 Portfolio v3 canvas, eleven rounds: Plum and lilac, echoing Stitch finalist 3.03."
+
+[documents."designs/R04/r04-notebook.md"]
+role = "design"
+title = "R4 W7 Notebook"
+description = "R04 Portfolio v3 canvas, eleven rounds: Graph paper with handwritten red notes and sticky-note statuses."
+
+[documents."designs/R04/r05-stack.md"]
+role = "design"
+title = "R5-1 Stack"
+description = "R04 Portfolio v3 canvas, eleven rounds: Four saturated cards stacking in a loop on warm peach."
+
+[documents."designs/R04/r05-glow.md"]
+role = "design"
+title = "R5-2 Glow"
+description = "R04 Portfolio v3 canvas, eleven rounds: A near-black bento with a rotating conic border and a cursor spotlight."
+
+[documents."designs/R04/r05-kinetic.md"]
+role = "design"
+title = "R5-3 Kinetic"
+description = "R04 Portfolio v3 canvas, eleven rounds: Three opposing Anton marquee rows and a rotating email seal."
+
+[documents."designs/R04/r05-os.md"]
+role = "design"
+title = "R5-4 Os"
+description = "R04 Portfolio v3 canvas, eleven rounds: abishek.os: a pastel desktop with windows, folders and a dock."
+
+[documents."designs/R04/r05-orbit.md"]
+role = "design"
+title = "R5-5 Orbit"
+description = "R04 Portfolio v3 canvas, eleven rounds: Work on three rings by liveness, counter-rotating chips."
+
+[documents."designs/R04/r05-ascii.md"]
+role = "design"
+title = "R5-6 Ascii"
+description = "R04 Portfolio v3 canvas, eleven rounds: An acid-yellow page with a scrolling ASCII waveform of one call."
+
+[documents."designs/R04/r05-reel.md"]
+role = "design"
+title = "R5-7 Reel"
+description = "R04 Portfolio v3 canvas, eleven rounds: A horizontal reel of numbered panels with a progress bar."
+
+[documents."designs/R04/r05-aurora.md"]
+role = "design"
+title = "R5-8 Aurora"
+description = "R04 Portfolio v3 canvas, eleven rounds: Drifting pastel mesh with bobbing frosted cards."
+
+[documents."designs/R04/r06-man-page.md"]
+role = "design"
+title = "R6-1 abishek(1) man page"
+description = "R04 Portfolio v3 canvas, eleven rounds: The portfolio as a Unix man page."
+
+[documents."designs/R04/r06-datasheet.md"]
+role = "design"
+title = "R6-2 Datasheet"
+description = "R04 Portfolio v3 canvas, eleven rounds: A component datasheet, validated v1 to v2."
+
+[documents."designs/R04/r06-departures.md"]
+role = "design"
+title = "R6-3 Departures board"
+description = "R04 Portfolio v3 canvas, eleven rounds: A departures board, validated v1 to v2."
+
+[documents."designs/R04/r06-gallery-wall.md"]
+role = "design"
+title = "R6-4 Gallery wall"
+description = "R04 Portfolio v3 canvas, eleven rounds: A gallery wall."
+
+[documents."designs/R04/r06-stories.md"]
+role = "design"
+title = "R6-5 Stories"
+description = "R04 Portfolio v3 canvas, eleven rounds: Stories-style panels."
+
+[documents."designs/R04/r06-swiss-poster.md"]
+role = "design"
+title = "R6-6 Swiss poster"
+description = "R04 Portfolio v3 canvas, eleven rounds: A Swiss poster grid."
+
+[documents."designs/R04/r07-whole-round.md"]
+role = "design"
+title = "R7 Docs, Preprint, Postcard, Command palette, Tracker, 1996 homepage"
+description = "R04 Portfolio v3 canvas, eleven rounds: Six format costumes."
+
+[documents."designs/R04/r08-field.md"]
+role = "design"
+title = "R8-1 Field (bold and restrained)"
+description = "R04 Portfolio v3 canvas, eleven rounds: One large focal object with quiet support."
+
+[documents."designs/R04/r08-plates.md"]
+role = "design"
+title = "R8-2 Plates (selective and concrete)"
+description = "R04 Portfolio v3 canvas, eleven rounds: Fewer opening claims, each backed by something visible."
+
+[documents."designs/R04/r08-figure.md"]
+role = "design"
+title = "R8-3 Figure (precise and warm)"
+description = "R04 Portfolio v3 canvas, eleven rounds: Explicit states with plain personal explanation."
+
+[documents."designs/R04/r08-shelves.md"]
+role = "design"
+title = "R8-4 Shelves (exploratory and calm)"
+description = "R04 Portfolio v3 canvas, eleven rounds: One optional evidence interaction in stable surroundings."
+
+[documents."designs/R04/r08-curtain.md"]
+role = "design"
+title = "R8-5 Curtain (cinematic and readable)"
+description = "R04 Portfolio v3 canvas, eleven rounds: Strong framing with ordinary navigation."
+
+[documents."designs/R04/r08-furniture.md"]
+role = "design"
+title = "R8-6 Furniture (tactile and transparent)"
+description = "R04 Portfolio v3 canvas, eleven rounds: Clear selection feedback and visible reasoning."
+
+[documents."designs/R04/r09-telescope.md"]
+role = "design"
+title = "R9-1 Telescope"
+description = "R04 Portfolio v3 canvas, eleven rounds: Telescopic text: a 60-word first layer with depth on demand. Breaks all six sameness defaults."
+
+[documents."designs/R04/r09-brief.md"]
+role = "design"
+title = "R9-2 Brief"
+description = "R04 Portfolio v3 canvas, eleven rounds: A Mad Libs form: the visitor sets the question."
+
+[documents."designs/R04/r09-voice.md"]
+role = "design"
+title = "R9-3 Voice"
+description = "R04 Portfolio v3 canvas, eleven rounds: A monologue of the page itself, like synced captions."
+
+[documents."designs/R04/r09-gloss.md"]
+role = "design"
+title = "R9-4 Gloss"
+description = "R04 Portfolio v3 canvas, eleven rounds: Interlinear glossing: each line in two registers, numbers in the margin."
+
+[documents."designs/R04/r10-soft.md"]
+role = "design"
+title = "R10-1 Soft"
+description = "R04 Portfolio v3 canvas, eleven rounds: Raised surfaces with soft shadows, no outlines, a pill-bar nav with an inset active tab."
+
+[documents."designs/R04/r10-ink.md"]
+role = "design"
+title = "R10-2 Ink"
+description = "R04 Portfolio v3 canvas, eleven rounds: A black page with hairline edges instead of shadows; the same tokens remapped."
+
+[documents."designs/R04/r10-others.md"]
+role = "design"
+title = "R10-3 to R10-8 Ma, Chart, Geometric, Candy, Product, Poster"
+description = "R04 Portfolio v3 canvas, eleven rounds: Six more full page sets (home, project, writing, post, 404, writing app), all validated clean."
+
+[documents."designs/R04/r11-soft-and-ink.md"]
+role = "design"
+title = "R11 Soft and Ink"
+description = "R04 Portfolio v3 canvas, eleven rounds: Soft (light) and Ink (dark) as one design: Manrope, one layout, the owner scale, radii 6 and 10, one blue focus ring, a theme switch beside the socials."
+
+[documents."designs/R05/theme-engine.md"]
+role = "design"
+title = "Theme engine and Workbench"
+description = "R05 Theme engine and Workbench: All round-4 styles as swappable parts in one engine, mixed in a local Workbench editor."
+
+[documents."designs/R06/gen1-a-work-first.md"]
+role = "design"
+title = "Gen 1 A: Work first"
+description = "R06 Revamp: wireframe ladder and illustrated Soft and Ink: Lead statement, then the Reel-finder result, selected work, library and writing, contact."
+
+[documents."designs/R06/gen1-b-two-paths.md"]
+role = "design"
+title = "Gen 1 B: Two paths"
+description = "R06 Revamp: wireframe ladder and illustrated Soft and Ink: Lead statement, then work and library side by side, latest writing, contact."
+
+[documents."designs/R06/gen1-c-directory.md"]
+role = "design"
+title = "Gen 1 C: Directory"
+description = "R06 Revamp: wireframe ladder and illustrated Soft and Ink: Lead statement, then a destination list, featured result, recent library and writing, contact."
+
+[documents."designs/R06/revamp-illustrated.md"]
+role = "design"
+title = "Illustrated Soft and Ink"
+description = "R06 Revamp: wireframe ladder and illustrated Soft and Ink: Round 11's frame with editorial artwork beside the lead statement, a verified Reel-finder strip, a public library of 15 links in four collect"
+
+[documents."designs/R07/lumen.md"]
+role = "design"
+title = "Lumen"
+description = "R07 Lumen, the v4 site: Violet-black night with lowercase Instrument Serif heads, a brass signal and a rose verb, a faint blueprint grid; a mild light theme by default."
+
+[documents."designs/R08/1-notebook.md"]
+role = "design"
+title = "Engineer's notebook"
+description = "R08 Ten variants with a per-page brief: Graph paper, ink blue and one marker highlight; sketch to prototype to review to ship."
+
+[documents."designs/R08/2-tamil-voice.md"]
+role = "design"
+title = "Tamil roots and voice"
+description = "R08 Ten variants with a per-page brief: Warm white, maroon and turmeric; a வணக்கம் greeting and a waveform divider."
+
+[documents."designs/R08/3-plain-technical.md"]
+role = "design"
+title = "Plain technical"
+description = "R08 Ten variants with a per-page brief: One 760 px column, Inter, the stack as inline code."
+
+[documents."designs/R08/4-field-journal.md"]
+role = "design"
+title = "Field journal"
+description = "R08 Ten variants with a per-page brief: Parchment, sepia plate and a red \"Open to work\" stamp."
+
+[documents."designs/R08/5-quest-log.md"]
+role = "design"
+title = "Quest log"
+description = "R08 Ten variants with a per-page brief: Night panels with a character card and quests in progress."
+
+[documents."designs/R08/6-side-roads.md"]
+role = "design"
+title = "Side roads"
+description = "R08 Ten variants with a per-page brief: The route as a transit map with hackathon side lines."
+
+[documents."designs/R08/7-kolam.md"]
+role = "design"
+title = "Kolam"
+description = "R08 Ten variants with a per-page brief: A kolam that draws one line round a dot grid on load."
+
+[documents."designs/R08/8-patch-notes.md"]
+role = "design"
+title = "Patch notes"
+description = "R08 Ten variants with a per-page brief: Releases v0.1 to v1.0 with Added, Changed and Fixed lines."
+
+[documents."designs/R08/9-shoreline.md"]
+role = "design"
+title = "Shoreline"
+description = "R08 Ten variants with a per-page brief: The Marina at dusk; the headline streams in like a live transcript over a canvas sea."
+
+[documents."designs/R08/10-live-call.md"]
+role = "design"
+title = "Live call"
+description = "R08 Ten variants with a per-page brief: The hosted night look with a pulse through the call path and a simulated Tanglish call."
+
+[documents."designs/R09/01-spectrogram.md"]
+role = "design"
+title = "Spectrogram"
+description = "R09 Lab of twenty-five ideas: A spectrogram of a spoken line drawn left to right as the headline lights."
+
+[documents."designs/R09/02-oscilloscope.md"]
+role = "design"
+title = "Oscilloscope"
+description = "R09 Lab of twenty-five ideas: The reply trace stops the instant the caller cuts in."
+
+[documents."designs/R09/03-radio-dial.md"]
+role = "design"
+title = "Radio dial"
+description = "R09 Lab of twenty-five ideas: The route tuned on a dial, 2019 to 2026."
+
+[documents."designs/R09/04-split-flap.md"]
+role = "design"
+title = "Split-flap board"
+description = "R09 Lab of twenty-five ideas: Chennai Central departure board; the headline flips into place."
+
+[documents."designs/R09/05-monsoon-glass.md"]
+role = "design"
+title = "Monsoon glass"
+description = "R09 Lab of twenty-five ideas: Rain on glass over his photo."
+
+[documents."designs/R09/06-waterfall.md"]
+role = "design"
+title = "Network waterfall"
+description = "R09 Lab of twenty-five ideas: The call path as a devtools waterfall."
+
+[documents."designs/R09/07-thermal-receipt.md"]
+role = "design"
+title = "Thermal receipt"
+description = "R09 Lab of twenty-five ideas: Measured figures itemised like a receipt."
+
+[documents."designs/R09/08-cassette.md"]
+role = "design"
+title = "Cassette"
+description = "R09 Lab of twenty-five ideas: Work on side A, writing on side B."
+
+[documents."designs/R09/09-subtitles.md"]
+role = "design"
+title = "Subtitles"
+description = "R09 Lab of twenty-five ideas: A cinema frame with a Tamil line and an English subtitle."
+
+[documents."designs/R09/10-palm-leaf.md"]
+role = "design"
+title = "Palm leaf"
+description = "R09 Lab of twenty-five ideas: The hero as a bundle of olai leaves."
+
+[documents."designs/R09/11-tea-kadai.md"]
+role = "design"
+title = "Tea kadai board"
+description = "R09 Lab of twenty-five ideas: A chalk menu listing his work as today's special."
+
+[documents."designs/R09/12-fog-of-war.md"]
+role = "design"
+title = "Fog of war"
+description = "R09 Lab of twenty-five ideas: Fog lifts along the explored route on an open-world map."
+
+[documents."designs/R09/13-guiding-wind.md"]
+role = "design"
+title = "Guiding wind"
+description = "R09 Lab of twenty-five ideas: A gust of thin lines points toward the work."
+
+[documents."designs/R09/14-clock.md"]
+role = "design"
+title = "Route clock"
+description = "R09 Lab of twenty-five ideas: A clock fast-forwards from Jan 2025 to Nov 2026."
+
+[documents."designs/R09/15-sketch-to-screen.md"]
+role = "design"
+title = "Sketch to screen"
+description = "R09 Lab of twenty-five ideas: A pencil wireframe draws itself, then the real page replaces it."
+
+[documents."designs/R09/16-daw-timeline.md"]
+role = "design"
+title = "DAW timeline"
+description = "R09 Lab of twenty-five ideas: One call as tracks in an audio editor."
+
+[documents."designs/R09/17-contact-sheet.md"]
+role = "design"
+title = "Contact sheet"
+description = "R09 Lab of twenty-five ideas: His photos as a film strip with a grease-pencil pick."
+
+[documents."designs/R09/18-state-file.md"]
+role = "design"
+title = "State file"
+description = "R09 Lab of twenty-five ideas: The page as a hashed Markdown state file with a real SHA-256."
+
+[documents."designs/R09/19-transcript.md"]
+role = "design"
+title = "Transcript"
+description = "R09 Lab of twenty-five ideas: The home page as a short written Q and A."
+
+[documents."designs/R09/20-weak-signal.md"]
+role = "design"
+title = "Weak signal"
+description = "R09 Lab of twenty-five ideas: The page arrives like a call on a bad network."
+
+[documents."designs/R09/21-bilingual-edition.md"]
+role = "design"
+title = "Bilingual edition"
+description = "R09 Lab of twenty-five ideas: Facing pages, Tamil headings on the left."
+
+[documents."designs/R09/22-recall-search.md"]
+role = "design"
+title = "Recall search"
+description = "R09 Lab of twenty-five ideas: Search the site by what you remember (the Reel-finder idea)."
+
+[documents."designs/R09/23-ivr-keypad.md"]
+role = "design"
+title = "IVR keypad"
+description = "R09 Lab of twenty-five ideas: \"Press 1 for work\": navigation as a phone menu."
+
+[documents."designs/R09/24-train-window.md"]
+role = "design"
+title = "Train window"
+description = "R09 Lab of twenty-five ideas: A suburban train window braking at Chennai."
+
+[documents."designs/R09/25-mixing-desk.md"]
+role = "design"
+title = "Mixing desk"
+description = "R09 Lab of twenty-five ideas: The call path as channels with faders at unity."
+
+[documents."designs/R10/a-darkroom.md"]
+role = "design"
+title = "A Darkroom"
+description = "R10 Lab 2: six directions with their own layouts: Photographic poster: his portrait printed deep and full-bleed, a hairline headline plate, the work as a collector's sheet."
+
+[documents."designs/R10/b-newsprint.md"]
+role = "design"
+title = "B Newsprint"
+description = "R10 Lab 2: six directions with their own layouts: A broadsheet front page: his NammaKural essay is the lead story; work and route as listings in the rail."
+
+[documents."designs/R10/c-blueprint.md"]
+role = "design"
+title = "C Blueprint"
+description = "R10 Lab 2: six directions with their own layouts: A drawing sheet: title block, the route as a real dimension string, the call path on a grid, his photo as a cyanotype."
+
+[documents."designs/R10/d-hum.md"]
+role = "design"
+title = "D Hum"
+description = "R10 Lab 2: six directions with their own layouts: Reading-led cut paper: essays pinned as torn sheets beside his photo, a pear field of figures, a writing board you can filter."
+
+[documents."designs/R10/e-terminal.md"]
+role = "design"
+title = "E Terminal"
+description = "R10 Lab 2: six directions with their own layouts: A shell session; his portrait printed in the letters of his own headline; the AgenticLoop change as a diff."
+
+[documents."designs/R10/f-furrow.md"]
+role = "design"
+title = "F Furrow"
+description = "R10 Lab 2: six directions with their own layouts: A generated survey map of his route with pins and one entry open as a notebook card."
