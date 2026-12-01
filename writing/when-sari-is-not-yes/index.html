@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When “sari” is not yes, Abishek M</title>
+<meta name="description" content="Building a Tamil civic-complaint voice agent taught me to let the model listen and let code decide.">
+<link rel="canonical" href="https://tentaciopro.github.io/portfoliov2/writing/when-sari-is-not-yes/">
+<link rel="alternate" type="application/rss+xml" title="Writing" href="/portfoliov2/feed.xml">
+<meta property="og:title" content="When “sari” is not yes, Abishek M">
+<meta property="og:description" content="Building a Tamil civic-complaint voice agent taught me to let the model listen and let code decide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="/portfoliov2/" aria-label="Abishek M, home">abishek m</a>
+    <nav aria-label="main">
+      <ul class="nav__links">
+        <li><a href="/portfoliov2/#work">work</a></li><li><a href="/portfoliov2/writing/" aria-current="page">writing</a></li>
+        <li><a class="btn btn--secondary btn--small" href="mailto:abishekmdev@gmail.com">email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<article class="section section--first article">
+  <div class="container article__wrap">
+    <p class="article__meta"><time datetime="2026-12-01">1 Dec 2026</time><span class="tag">essay</span></p>
+    <h1 class="page-head">when “sari” is not yes</h1>
+    <p class="lead">Building a Tamil civic-complaint voice agent taught me to let the model listen and let code decide.</p>
+    
+    <div class="prose"><p>In Tamil, <em>sari</em> can mean “yes”, “okay” or just “I’m listening”. That is a problem when a voice agent is about to file a civic complaint on someone’s behalf.</p>
+<p>I’m building NammaKural, a voice agent that turns a Tamil, English or Tanglish call into a grievance draft for review. It runs on LiveKit, with Sarvam for speech.</p>
+<h2>The rule I settled on first</h2>
+<p>The model never decides when a complaint is final. It listens, asks for what is missing and drafts the complaint. A state service in plain code owns everything else: consent, each revision of the draft, routing, and the moment a complaint is sealed. A complaint seals only after two confirmations of the same draft, and a casual <em>sari</em> never counts as one.</p>
+<p>The state service has 176 automated checks. They are boring on purpose: a draft changes, the confirmation count resets; a confirmation arrives for an older draft, it does not count.</p>
+<h2>Bad networks are part of the product</h2>
+<p>People call from phones on weak connections. I built a test rig that drops the caller’s link, adds jitter and burst loss, and caps bandwidth. When the caller’s link drops for a few seconds, the call now comes back within 320 to 450 ms of the link returning, instead of leaving them on a silent line.</p>
+<p>The same rig found a problem I have not fixed yet: at 64 kbit/s the reply audio builds a standing queue of about 1.2 seconds. That one is still open, and it is written down where the next session will see it.</p>
+</div>
+    <p class="more"><a href="/portfoliov2/writing/">all writing</a></p>
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <div class="container foot__row">
+    <p class="foot__name">Abishek M, Chennai</p>
+    <ul class="foot__links">
+      <li><a href="mailto:abishekmdev@gmail.com">abishekmdev@gmail.com</a></li>
+      <li><a href="https://github.com/TentacioPro">github</a></li><li><a href="https://www.linkedin.com/in/abishek-maharajan/">linkedin</a></li>
+      <li><a href="/portfoliov2/feed.xml">rss</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

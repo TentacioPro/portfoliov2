@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From AgenticLoop to a few Markdown files, Abishek M</title>
+<meta name="description" content="How my rules for coding agents shrank as the models got better, and the one thing I kept.">
+<link rel="canonical" href="https://tentaciopro.github.io/portfoliov2/writing/from-agenticloop-to-markdown-state/">
+<link rel="alternate" type="application/rss+xml" title="Writing" href="/portfoliov2/feed.xml">
+<meta property="og:title" content="From AgenticLoop to a few Markdown files, Abishek M">
+<meta property="og:description" content="How my rules for coding agents shrank as the models got better, and the one thing I kept.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">skip to content</a>
+<header class="nav">
+  <div class="container nav__row">
+    <a class="wordmark" href="/portfoliov2/" aria-label="Abishek M, home">abishek m</a>
+    <nav aria-label="main">
+      <ul class="nav__links">
+        <li><a href="/portfoliov2/#work">work</a></li><li><a href="/portfoliov2/writing/" aria-current="page">writing</a></li>
+        <li><a class="btn btn--secondary btn--small" href="mailto:abishekmdev@gmail.com">email</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<article class="section section--first article">
+  <div class="container article__wrap">
+    <p class="article__meta"><time datetime="2026-12-01">1 Dec 2026</time><span class="tag">essay</span></p>
+    <h1 class="page-head">from agenticloop to a few markdown files</h1>
+    <p class="lead">How my rules for coding agents shrank as the models got better, and the one thing I kept.</p>
+    
+    <div class="prose"><p>In mid-2026 I wrote <a href="https://github.com/TentacioPro/AgenticLoop">AgenticLoop</a>, a set of rules for running coding agents. Every task went through the same loop: read the spec and the saved state, write a failing test, make it pass with the smallest change, run the whole gate, record the decision, update the state. Specs, state files and decision records all lived in the repository, so the next session (or the next agent) could pick up from the repo instead of from chat history.</p>
+<p>It worked, and it was heavy. A one-line fix still walked six steps and touched three files.</p>
+<h2>What changed</h2>
+<p>The models got better at holding a task in their head. The ceremony that protected me from a forgetful agent started costing more than it saved. So I cut it down to a few Markdown files per project:</p>
+<ul>
+<li><strong>Context:</strong> where the project stands right now, kept short.</li>
+<li><strong>Tasks:</strong> what is open.</li>
+<li><strong>Log:</strong> one line per finished piece of work, never rewritten.</li>
+<li><strong>Verify:</strong> every claim of “”, with the command that proved it.</li>
+</ul>
+<p>A small skill archives and rewrites the first two after each verified task, so they never grow into a second codebase.</p>
+<h2>The one thing I kept</h2>
+<p>Evidence before “”. That habit has changed real decisions: in my own saved-link search tool, the verification record showed plain keyword search beating the hybrid search on hard queries, so I kept the simpler option.</p>
+<h2>The newest piece</h2>
+<p>On my voice-agent project each Markdown file now opens with a small header: an id, a version and a SHA-256 hash of its content. A new session reads the headers first and checks the hash, so it knows it is reading the current version before it acts. It also means I can switch between Claude Code, Codex, Antigravity and Kiro without re-explaining anything; they all read the same files.</p>
+</div>
+    <p class="more"><a href="/portfoliov2/writing/">all writing</a></p>
+  </div>
+</article>
+</main>
+<footer class="foot">
+  <div class="container foot__row">
+    <p class="foot__name">Abishek M, Chennai</p>
+    <ul class="foot__links">
+      <li><a href="mailto:abishekmdev@gmail.com">abishekmdev@gmail.com</a></li>
+      <li><a href="https://github.com/TentacioPro">github</a></li><li><a href="https://www.linkedin.com/in/abishek-maharajan/">linkedin</a></li>
+      <li><a href="/portfoliov2/feed.xml">rss</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
