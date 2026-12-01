@@ -53,6 +53,8 @@ function page({ title, description, path, body, here }) {
 <link rel="alternate" type="application/rss+xml" title="Writing" href="${BASE}feed.xml">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 ${fonts}
 <link rel="stylesheet" href="${path === '404.html' ? BASE : '../'.repeat(path.split('/').filter(Boolean).length - (path.endsWith('.html') ? 1 : 0))}assets/site.css">
 </head>
@@ -64,6 +66,7 @@ ${fonts}
     <nav aria-label="main">
       <ul class="nav__links">
         ${nav.map(([k, href, label]) => `<li><a href="${href}"${here === k ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}
+        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark mode</button></li>
         <li><a class="btn btn--secondary btn--small" href="mailto:${C.site.email}">email</a></li>
       </ul>
     </nav>
@@ -82,6 +85,22 @@ ${body}
     </ul>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
+  var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.textContent = n + ' mode'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  b.hidden = false; paint();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';
+    if (n === sys) { delete r.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} }
+    paint();
+  });
+  m.addEventListener('change', paint);
+})();
+</script>
 </body>
 </html>
 `;
