@@ -1,6 +1,6 @@
 /* Hallmark · shape: Index-First portfolio · genre: atmospheric · theme: Lumen (deal 1/3, seed personal-portfolio-build-in-public-blog-7414·43845321·2026-12-01·r0) · job: hire · draw: manual, swapped to an index lead because the work list is the reason to come
  * hero: Stage · nav: edge-aligned, wordmark left, two links and an email pill right · footer: colophon block · imagery: none (the call path drawn as a diagram of the real system) · signature: the NammaKural call path, code deciding the seal in brass
- * axes: dark/roman-serif/warm · posture: restrained · lumen: night · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light default, dark on toggle or system/roman-serif/warm · posture: restrained · lumen: day by default, night by system or toggle · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P and R, a portfolio can drift into a list of tools; led with the call path and measured results, cut skills tiles and a photo band */
 /* Hallmark · waive 38iii · one accented verb, in the hero h1 only · Lumen names the rose verb as its signature and "listen" is the one this voice-agent page needs */
 /* Hallmark · waive 47c · the blueprint grid sits inside the call path well only · it frames a diagram of the real NammaKural call path, never running text */
@@ -36,6 +36,12 @@ h2 { font-size: var(--text-display-s); }
 .nav__links { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: var(--space-lg); }
 .nav__links a:not(.btn) { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); }
 .nav__links a:not(.btn):hover, .nav__links a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+.theme-toggle { min-height: 44px; padding: 0; background: none; border: 0; color: var(--color-ink-2); font-size: var(--text-sm); cursor: pointer; text-transform: lowercase; transition: color var(--dur-short) var(--ease-out); }
+.theme-toggle:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+.theme-toggle:active { color: var(--color-muted); }
+.theme-toggle:disabled { color: var(--color-muted); cursor: not-allowed; text-decoration: none; }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 
 /* ---------- controls ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }

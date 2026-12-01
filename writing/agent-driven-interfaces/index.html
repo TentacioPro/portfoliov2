@@ -9,6 +9,8 @@
 <link rel="alternate" type="application/rss+xml" title="Writing" href="/portfoliov2/feed.xml">
 <meta property="og:title" content="A2UI for agent-driven interfaces, Abishek M">
 <meta property="og:description" content="Let an agent describe an interface using a catalog the client knows how to render.">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
@@ -20,6 +22,7 @@
     <nav aria-label="main">
       <ul class="nav__links">
         <li><a href="/portfoliov2/#work">work</a></li><li><a href="/portfoliov2/writing/" aria-current="page">writing</a></li>
+        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark mode</button></li>
         <li><a class="btn btn--secondary btn--small" href="mailto:abishekmdev@gmail.com">email</a></li>
       </ul>
     </nav>
@@ -49,5 +52,21 @@
     </ul>
   </div>
 </footer>
+<script>
+(function () {
+  var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
+  var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
+  function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.textContent = n + ' mode'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  b.hidden = false; paint();
+  b.addEventListener('click', function () {
+    var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';
+    if (n === sys) { delete r.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} }
+    paint();
+  });
+  m.addEventListener('change', paint);
+})();
+</script>
 </body>
 </html>
