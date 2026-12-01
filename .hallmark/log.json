@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Index-First portfolio",
+  "theme": "lumen",
+  "axes": "dark/roman-serif/warm",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "colophon block",
+  "imagery": "none (system diagram)",
+  "photos": [],
+  "entry": "none",
+  "fingerprint": "stage-index-figures-statement-rows-postlist-table-close",
+  "sections": [
+   "hero",
+   "index",
+   "figures",
+   "statement",
+   "rows",
+   "postlist",
+   "table",
+   "close"
+  ],
+  "signature": "NammaKural call path, code deciding the seal in brass",
+  "waived": [
+   "38iii",
+   "47c",
+   "44c",
+   "79"
+  ],
+  "prompt": "portfolio + build-in-public blog, AI engineer, voice agents",
+  "date": "2026-12-01",
+  "mode": "build"
+ }
+]
