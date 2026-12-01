@@ -22,7 +22,7 @@
     <nav aria-label="main">
       <ul class="nav__links">
         <li><a href="/portfoliov2/#work">work</a></li><li><a href="/portfoliov2/writing/" aria-current="page">writing</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark mode</button></li>
+        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark<span class="theme-toggle__mode"> mode</span></button></li>
         <li><a class="btn btn--secondary btn--small" href="mailto:abishekmdev@gmail.com">email</a></li>
       </ul>
     </nav>
@@ -30,15 +30,19 @@
 </header>
 <main id="main">
 
-<article class="section section--first article">
-  <div class="container article__wrap">
-    <p class="article__meta"><time datetime="2026-12-01">1 Dec 2026</time><span class="tag">essay</span></p>
-    <h1 class="page-head">from agenticloop to a few markdown files</h1>
-    <p class="lead">How my rules for coding agents shrank as the models got better, and the one thing I kept.</p>
-    
-    <div class="prose"><p>In mid-2026 I wrote <a href="https://github.com/TentacioPro/AgenticLoop">AgenticLoop</a>, a set of rules for running coding agents. Every task went through the same loop: read the spec and the saved state, write a failing test, make it pass with the smallest change, run the whole gate, record the decision, update the state. Specs, state files and decision records all lived in the repository, so the next session (or the next agent) could pick up from the repo instead of from chat history.</p>
+<article class="article article--essay">
+  <header class="section section--first">
+    <div class="container article__head">
+      <p class="article__meta"><time datetime="2026-12-01">1 Dec 2026</time><span>1 min read</span><span class="tag">essay</span><span class="tag">AgenticLoop</span></p>
+      <h1 class="article__title">from agenticloop to a few markdown files</h1>
+      <p class="lead article__dek">How my rules for coding agents shrank as the models got better, and the one thing I kept.</p>
+    </div>
+  </header>
+  <div class="container article__body">
+    <div class="article__rail"><nav class="toc" aria-label="On this page"><p class="toc__label">on this page</p><ol><li><a href="#what-changed">What changed</a></li><li><a href="#the-one-thing-i-kept">The one thing I kept</a></li><li><a href="#the-newest-piece">The newest piece</a></li></ol></nav></div>
+    <div class="prose prose--essay"><p>In mid-2026 I wrote <a href="https://github.com/TentacioPro/AgenticLoop">AgenticLoop</a>, a set of rules for running coding agents. Every task went through the same loop: read the spec and the saved state, write a failing test, make it pass with the smallest change, run the whole gate, record the decision, update the state. Specs, state files and decision records all lived in the repository, so the next session (or the next agent) could pick up from the repo instead of from chat history.</p>
 <p>It worked, and it was heavy. A one-line fix still walked six steps and touched three files.</p>
-<h2>What changed</h2>
+<h2 id="what-changed">What changed</h2>
 <p>The models got better at holding a task in their head. The ceremony that protected me from a forgetful agent started costing more than it saved. So I cut it down to a few Markdown files per project:</p>
 <ul>
 <li><strong>Context:</strong> where the project stands right now, kept short.</li>
@@ -47,13 +51,23 @@
 <li><strong>Verify:</strong> every claim of “”, with the command that proved it.</li>
 </ul>
 <p>A small skill archives and rewrites the first two after each verified task, so they never grow into a second codebase.</p>
-<h2>The one thing I kept</h2>
+<h2 id="the-one-thing-i-kept">The one thing I kept</h2>
 <p>Evidence before “”. That habit has changed real decisions: in my own saved-link search tool, the verification record showed plain keyword search beating the hybrid search on hard queries, so I kept the simpler option.</p>
-<h2>The newest piece</h2>
+<h2 id="the-newest-piece">The newest piece</h2>
 <p>On my voice-agent project each Markdown file now opens with a small header: an id, a version and a SHA-256 hash of its content. A new session reads the headers first and checks the hash, so it knows it is reading the current version before it acts. It also means I can switch between Claude Code, Codex, Antigravity and Kiro without re-explaining anything; they all read the same files.</p>
 </div>
-    <p class="more"><a href="/portfoliov2/writing/">all writing</a></p>
   </div>
+  <footer class="container article__end">
+    <aside class="author" aria-label="About the author">
+    <p class="author__name">Abishek M</p>
+    <p class="author__line">AI engineer in Chennai. I build real-time voice agents and the backends behind them, and I am open to AI engineer roles in India or remote.</p>
+    <p class="actions"><a class="btn btn--primary btn--small" href="mailto:abishekmdev@gmail.com">email me</a><a class="btn btn--secondary btn--small" href="/portfoliov2/#work">see the work</a></p>
+  </aside>
+    <nav class="pager" aria-label="More essays">
+      <a class="pager__link" href="/portfoliov2/writing/finding-a-link-by-what-i-remember/"><span class="pager__label">older essay</span><span class="pager__title">How I find a saved link when I forget the title</span></a>
+      <a class="pager__link pager__link--next" href="/portfoliov2/writing/when-sari-is-not-yes/"><span class="pager__label">newer essay</span><span class="pager__title">When “sari” is not yes</span></a>
+    </nav>
+  </footer>
 </article>
 </main>
 <footer class="foot">
@@ -71,7 +85,7 @@
   var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
   var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
   function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
-  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.textContent = n + ' mode'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
     var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';

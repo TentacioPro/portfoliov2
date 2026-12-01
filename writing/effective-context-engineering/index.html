@@ -22,7 +22,7 @@
     <nav aria-label="main">
       <ul class="nav__links">
         <li><a href="/portfoliov2/#work">work</a></li><li><a href="/portfoliov2/writing/" aria-current="page">writing</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark mode</button></li>
+        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark<span class="theme-toggle__mode"> mode</span></button></li>
         <li><a class="btn btn--secondary btn--small" href="mailto:abishekmdev@gmail.com">email</a></li>
       </ul>
     </nav>
@@ -30,16 +30,46 @@
 </header>
 <main id="main">
 
-<article class="section section--first article">
-  <div class="container article__wrap">
-    <p class="article__meta"><time datetime="2026-11-22">22 Nov 2026</time><span class="tag">note</span></p>
-    <h1 class="page-head">effective context engineering for ai agents</h1>
-    <p class="lead">Decide what belongs in the prompt, what the agent should retrieve, and what should carry between sessions.</p>
-    <p class="article__source">From <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Prithvi Rajasekaran, Ethan Dixon, Carly Ryan and Jeremy Hadfield</a>. My notes, not a copy.</p>
+<article class="article article--note">
+  <header class="section section--first">
+    <div class="container article__head article__head--note">
+      <p class="article__meta"><time datetime="2026-11-22">22 Nov 2026</time><span>1 min read</span><span class="tag">note</span></p>
+      <h1 class="article__title article__title--note">effective context engineering for ai agents</h1>
+      <p class="lead article__dek">Decide what belongs in the prompt, what the agent should retrieve, and what should carry between sessions.</p>
+    </div>
+  </header>
+  <div class="container note__body">
     <div class="prose"><p>Take a task where the agent lost track of the goal. Identify what needs to stay in context throughout the work and what it can look up when required.</p>
-</div>
-    <p class="more"><a href="/portfoliov2/writing/">all writing</a></p>
+<p class="note__disclaimer">My notes, not a copy of the original.</p></div>
+    <div class="source well">
+      <p class="source__label">reading note on</p>
+      <p class="source__name">Prithvi Rajasekaran, Ethan Dixon, Carly Ryan and Jeremy Hadfield</p>
+      <p><a class="btn btn--secondary btn--small" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">read the original</a></p>
+    </div>
   </div>
+  <footer class="container article__end">
+    <h2 class="article__more">more reading notes</h2>
+    <ol class="notes notes--more"><li class="note">
+    <a class="note__link" href="/portfoliov2/writing/agent-driven-interfaces/">
+      <span class="note__title">A2UI for agent-driven interfaces</span>
+      <span class="note__summary">Let an agent describe an interface using a catalog the client knows how to render.</span>
+      <span class="note__source">Google A2UI Team</span>
+    </a>
+  </li><li class="note">
+    <a class="note__link" href="/portfoliov2/writing/agent-evals/">
+      <span class="note__title">Demystifying evals for AI agents</span>
+      <span class="note__summary">Turn recurring agent failures into tasks you can run and grade again.</span>
+      <span class="note__source">Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares and Jiri De Jonghe · Anthropic</span>
+    </a>
+  </li><li class="note">
+    <a class="note__link" href="/portfoliov2/writing/agentic-manual-testing/">
+      <span class="note__title">Agentic manual testing</span>
+      <span class="note__summary">Use the actual feature and look for failures the automated suite missed.</span>
+      <span class="note__source">Simon Willison</span>
+    </a>
+  </li></ol>
+    <p class="more"><a href="/portfoliov2/writing/">all writing</a></p>
+  </footer>
 </article>
 </main>
 <footer class="foot">
@@ -57,7 +87,7 @@
   var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
   var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
   function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
-  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.textContent = n + ' mode'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
     var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';

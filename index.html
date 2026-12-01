@@ -22,7 +22,7 @@
     <nav aria-label="main">
       <ul class="nav__links">
         <li><a href="/portfoliov2/#work">work</a></li><li><a href="/portfoliov2/writing/">writing</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark mode</button></li>
+        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark<span class="theme-toggle__mode"> mode</span></button></li>
         <li><a class="btn btn--secondary btn--small" href="mailto:abishekmdev@gmail.com">email</a></li>
       </ul>
     </nav>
@@ -142,7 +142,7 @@
   var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
   var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
   function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
-  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.textContent = n + ' mode'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
     var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';

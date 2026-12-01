@@ -22,7 +22,7 @@
     <nav aria-label="main">
       <ul class="nav__links">
         <li><a href="/portfoliov2/#work">work</a></li><li><a href="/portfoliov2/writing/" aria-current="page">writing</a></li>
-        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark mode</button></li>
+        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark<span class="theme-toggle__mode"> mode</span></button></li>
         <li><a class="btn btn--secondary btn--small" href="mailto:abishekmdev@gmail.com">email</a></li>
       </ul>
     </nav>
@@ -30,23 +30,37 @@
 </header>
 <main id="main">
 
-<article class="section section--first article">
-  <div class="container article__wrap">
-    <p class="article__meta"><time datetime="2026-11-22">22 Nov 2026</time><span class="tag">essay</span></p>
-    <h1 class="page-head">how i find a saved link when i forget the title</h1>
-    <p class="lead">Two searches for the same saved article show what a keyword index can recover and where it needs help.</p>
-    
-    <div class="prose"><p>I save links while reading and share some of them in a WhatsApp group. Later, when I want to send one to someone else, I often remember the advice and lose the title. Reel-finder gives me a private search index over those links.</p>
-<h2>What came back</h2>
+<article class="article article--essay">
+  <header class="section section--first">
+    <div class="container article__head">
+      <p class="article__meta"><time datetime="2026-11-22">22 Nov 2026</time><span>1 min read</span><span class="tag">essay</span><span class="tag">reel-finder</span></p>
+      <h1 class="article__title">how i find a saved link when i forget the title</h1>
+      <p class="lead article__dek">Two searches for the same saved article show what a keyword index can recover and where it needs help.</p>
+    </div>
+  </header>
+  <div class="container article__body">
+    <div class="article__rail"><nav class="toc" aria-label="On this page"><p class="toc__label">on this page</p><ol><li><a href="#what-came-back">What came back</a></li><li><a href="#where-the-shortcut-broke">Where the shortcut broke</a></li><li><a href="#what-i-share">What I share</a></li></ol></nav></div>
+    <div class="prose prose--essay"><p>I save links while reading and share some of them in a WhatsApp group. Later, when I want to send one to someone else, I often remember the advice and lose the title. Reel-finder gives me a private search index over those links.</p>
+<h2 id="what-came-back">What came back</h2>
 <p>I wanted the article about checking an existing codebase before asking a coding agent to make changes. I searched for <strong>“start by running the test suite.”</strong> Reel-finder’s keyword mode returned Simon Willison’s <strong>First run the tests</strong> as the second result. The wording I remembered overlapped with the indexed text even though I had forgotten the title.</p>
-<h2>Where the shortcut broke</h2>
+<h2 id="where-the-shortcut-broke">Where the shortcut broke</h2>
 <p>I tried <strong>“baseline before editing”</strong> for the same article. The keyword search still returned results, but the article was outside the first ten. This time I had remembered the purpose of the advice and chosen words that were less useful to the keyword ranker.</p>
 <p>Reel-finder can also rank by similarity in meaning and combine that ranking with keyword matches. These two queries exercise the keyword path. I’d test the hybrid path against multiple ways of recalling the same item before claiming it fixes this miss.</p>
-<h2>What I share</h2>
+<h2 id="what-i-share">What I share</h2>
 <p>The index helps me find candidates. An archive entry needs a different kind of work. I check the original link, credit the author, and write what someone can try after reading it. New group members can browse the collection whenever they arrive.</p>
 </div>
-    <p class="more"><a href="/portfoliov2/writing/">all writing</a></p>
   </div>
+  <footer class="container article__end">
+    <aside class="author" aria-label="About the author">
+    <p class="author__name">Abishek M</p>
+    <p class="author__line">AI engineer in Chennai. I build real-time voice agents and the backends behind them, and I am open to AI engineer roles in India or remote.</p>
+    <p class="actions"><a class="btn btn--primary btn--small" href="mailto:abishekmdev@gmail.com">email me</a><a class="btn btn--secondary btn--small" href="/portfoliov2/#work">see the work</a></p>
+  </aside>
+    <nav class="pager" aria-label="More essays">
+      <span></span>
+      <a class="pager__link pager__link--next" href="/portfoliov2/writing/from-agenticloop-to-markdown-state/"><span class="pager__label">newer essay</span><span class="pager__title">From AgenticLoop to a few Markdown files</span></a>
+    </nav>
+  </footer>
 </article>
 </main>
 <footer class="foot">
@@ -64,7 +78,7 @@
   var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
   var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
   function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
-  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.textContent = n + ' mode'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
     var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';
