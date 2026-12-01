@@ -12,11 +12,11 @@ Static site at https://tentaciopro.github.io/portfoliov2/: a home page and a bui
 | `site/templates/<name>/` | Switchable templates: `lumen` (live; `template.json` plus `styles/tokens.css`, `base.css`, `site.css`) and `hum` (locked, build pending). `SITE_TEMPLATE` picks one; Lumen is the default |
 | `site/check-facts.mjs` | Facts gate: every number on the home page and in essays must appear in the CV ledger; client names and phone numbers never appear |
 | `site/serve.mjs` | Local preview at http://localhost:4321/portfoliov2/ |
-| `design/` | Design notebook: the locked direction (`LOCKED.md`, Hum with photo p05), the method (`PLAYBOOK.md`), owner verdicts (`LESSONS.md`), skills (`SKILLS.md`), one record per round and per design, archived mockups and `design/tools/check.mjs`. Versioned and hashed like the career notebook |
+| `site/templates/` | The two switchable templates: `lumen` (live) and `hum` (locked, styles arrive with the rebuild); `SITE_TEMPLATE` picks one |
 
 ## Rules
 
-- Design work starts at `design/README.md`. The look is locked to Hum (`design/LOCKED.md`); new ideation follows `design/PLAYBOOK.md`, and every new design gets a record via `design/tools/build_records.py`, then `notebook.py backfill`, `stamp` and `check` on `design/`.
+- Design work lives in the private repo `portfolio-design-journey` (`D:/Job Hunt/portfolio-design-journey`): every design since Jan 2025, the locked direction (`design/LOCKED.md`, Hum with photo p05), the method (`design/PLAYBOOK.md`), owner verdicts, the Hum mockup (`design/templates/hum/hum.html`) and the browser check (`design/tools/check.mjs`). New designs get their record there, not here.
 
 - Facts only. A number goes into `career-ops/cv.md` (tracked copy: `learning-tracker/career/evidence/master-facts.md`) before it goes on the site. Never weaken `check-facts.mjs` to pass.
 - No client or partner names, no phone number, no commit counts.
