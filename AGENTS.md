@@ -1,6 +1,6 @@
 # AGENTS.md: portfoliov2 (v4)
 
-Static site at https://tentaciopro.github.io/portfoliov2/: a home page and a build-in-public blog. No framework, no client script. Rebuilt on 1 Dec 2026 (branch `site-v4`); the old theme engine and Workbench editor live on the `main`, `portfolio-v3`, `portfolio-revamp` and `portfolio-wireframes` branches.
+Static site at https://abishek.pro: a home page and a build-in-public blog. No framework, no client script. Rebuilt on 1 Dec 2026 (branch `site-v4`). Every earlier version, including the theme engine and Workbench editor, is kept in the private repo `portfolio` (code in its `code/<month>` tags).
 
 ## Files
 
@@ -16,7 +16,7 @@ Static site at https://tentaciopro.github.io/portfoliov2/: a home page and a bui
 
 ## Rules
 
-- Design work lives in the private repo `portfolio-design-journey` (`D:/Job Hunt/portfolio-design-journey`): every design since Jan 2025, the locked direction (`design/LOCKED.md`, Hum with photo p05), the method (`design/PLAYBOOK.md`), owner verdicts, the Hum mockup (`design/templates/hum/hum.html`) and the browser check (`design/tools/check.mjs`). New designs get their record there, not here.
+- Design work lives in the private repo `portfolio` (`D:/Job Hunt/portfolio`): every design since Jan 2025 as self-contained HTML with a record each, the locked direction (`method/LOCKED.md`, Hum with photo p05, whose files are in `site/images/me-p05-*.webp` here), the method, owner verdicts and the tools (`tools/capture.mjs`, `tools/check.mjs`, `tools/make-data.mjs`). New designs get their file and record there, not here.
 
 - Facts only. A number goes into `career-ops/cv.md` (tracked copy: `learning-tracker/career/evidence/master-facts.md`) before it goes on the site. Never weaken `check-facts.mjs` to pass.
 - No client or partner names, no phone number, no commit counts.
