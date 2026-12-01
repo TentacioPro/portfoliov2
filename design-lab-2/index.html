@@ -18,7 +18,18 @@ h1 { font-size: 2rem; letter-spacing: -.02em; margin: 0 0 8px; } header p { colo
 <header><h1>Design lab 2: six different directions</h1>
 <p>Each direction has its own page shape and its own layout code for all five pages: home, writing, essay, note and about. They share only the content and the routing. Abishek's seated photograph is the only picture of him, used throughout. The other pictures are line icons, diagrams drawn from the real systems, and a few credited library photographs.</p>
 <p>The themes were dealt by the Hallmark design skill across four genres. Lumen was skipped because it is the live site's current look.</p></header>
-<main><div class="grid" id="g"></div></main>
+<main>
+<section aria-labelledby="ph"><h2 id="ph" style="font-size:1.3rem;margin:28px 0 4px">Choose your photo</h2>
+<p style="color:var(--muted);margin:0 0 14px">Click one. All six directions switch to it (saved in this browser). Copies are resized with location and camera data removed. <span id="chosen"></span></p>
+<div class="pick" id="pick"></div></section>
+<div class="grid" id="g"></div></main>
+<style>
+.pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.pick button { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; overflow: hidden; position: relative; }
+.pick button[aria-pressed=true] { border-color: var(--accent); }
+.pick img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.pick span { position: absolute; left: 4px; bottom: 4px; background: var(--ink); color: var(--bg); font-size: .72rem; padding: 1px 6px; border-radius: 4px; }
+</style>
 <script>
 const D = [
  ['a-darkroom', 'A. Darkroom', 'Photographic: your portrait printed deep and full-bleed, the headline as a hairline plate on it, then the work as a collector’s sheet.', 'Pictures: your photo, one library microphone print and a reading room.'],
@@ -28,6 +39,14 @@ const D = [
  ['e-terminal', 'E. Terminal', 'Shell session: whoami, then your portrait printed in the letters of your own headline, figures as tool output, the AgenticLoop change as a diff.', 'Pictures: your photo as glyphs, no stock.'],
  ['f-furrow', 'F. Furrow', 'Survey map: your route as pins on generated land, the current role open as a notebook card, the work as a field record.', 'Pictures: your photo in a notebook card, one library phone photo.'],
 ];
+fetch('photos/photos.json').then((r) => r.json()).then((list) => {
+  const box = document.getElementById('pick'), cur = () => localStorage.getItem('lab2-photo') || 'seated';
+  const opts = [{ id: 'seated', t: '../site/images/home-seated-640.webp', set: 'current' }, ...list.map((p) => ({ id: p.id, t: `photos/${p.id}-t.webp`, set: p.set }))];
+  const paint = () => { box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === cur())); document.getElementById('chosen').textContent = `Chosen: ${cur()}.`; };
+  box.innerHTML = opts.map((o) => `<button data-id="${o.id}" aria-pressed="false" title="${o.id}, ${o.set}"><img src="${o.t}" alt="Photo ${o.id}" loading="lazy"><span>${o.id}</span></button>`).join('');
+  box.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id === 'seated') localStorage.removeItem('lab2-photo'); else localStorage.setItem('lab2-photo', b.dataset.id); paint(); };
+  paint();
+});
 document.getElementById('g').innerHTML = D.map(([f, n, what, pics]) => `<article class="card"><img src="../qa-shots/design-lab-2/${f}-1440.png" alt="${n} home page at desktop width" loading="lazy"><div><h2>${n}</h2><p>${what}</p><p class="k">${pics}</p>
 <p class="links"><a href="${f}.html">home</a><a href="${f}.html#writing">writing</a><a href="${f}.html#essay/when-sari-is-not-yes">essay</a><a href="${f}.html#note/agent-evals">note</a><a href="${f}.html#about">about</a></p></div></article>`).join('');
 </script></body></html>
