@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Live call</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: oklch(12.5% 0.027 290); --paper-2: oklch(16% 0.03 290); --paper-3: oklch(20% 0.032 290);
+  --ink: oklch(96% 0.01 300); --ink-2: oklch(85% 0.017 298); --muted: oklch(69% 0.026 295);
+  --rule: oklch(27% 0.034 290); --rule-2: oklch(36% 0.04 292); --grid: oklch(96% 0.01 300 / 0.05);
+  --brass: oklch(80% 0.15 62); --rose: oklch(72% 0.15 12); --live: oklch(80% 0.13 155);
+  --display: "Instrument Serif", Georgia, serif; --body: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; } html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+a { color: var(--brass); } a:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+nav b { font: 400 24px var(--display); } nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; } nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding: 64px 0; min-height: calc(100svh - 70px); }
+h1 { font: 400 clamp(44px, 5.6vw, 88px)/0.98 var(--display); margin: 0 0 20px; letter-spacing: -0.015em; } h1 em { font-style: normal; color: var(--rose); }
+.lead { color: var(--ink-2); font-size: 19px; max-width: 40ch; margin: 0 0 28px; }
+.me { display: flex; align-items: center; gap: 14px; font-size: 15px; color: var(--muted); }
+.me img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; }
+/* the call well */
+.well { position: relative; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-2); padding: 32px; overflow: hidden; isolation: isolate; }
+.well::before { content: ""; position: absolute; inset: -48px; z-index: -1; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; animation: drift 24s linear infinite; }
+@keyframes drift { to { transform: translate(48px, 48px); } }
+.status { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--muted); margin-bottom: 26px; }
+.status .on { color: var(--live); } .status .on::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 8px; animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.lane { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0 0 28px; padding: 0; }
+.lane::before { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 1px; background: var(--rule-2); }
+.pulse { position: absolute; top: 50%; left: 8%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 16px 4px oklch(80% 0.15 62 / .45); z-index: 2; }
+.node { position: relative; z-index: 1; min-height: 64px; display: grid; place-items: center; text-align: center; padding: 8px; font: 12px/1.3 var(--mono); color: var(--muted); background: var(--paper); border: 1px solid var(--rule-2); border-radius: 10px; transition: color .3s ease, border-color .3s ease, box-shadow .3s ease; }
+.node.lit { color: var(--ink); border-color: var(--brass); box-shadow: 0 0 0 3px oklch(80% 0.15 62 / .15); }
+.transcript { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 8px; min-height: 168px; font-size: 15px; }
+.transcript li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; transition: opacity .4s ease, transform .4s ease; }
+.transcript li.hidden { opacity: 0; transform: translateY(6px); }
+.transcript b { font: 400 12px var(--mono); color: var(--muted); padding-top: 3px; } .transcript .agent span { color: var(--ink-2); } .transcript .sys span { color: var(--live); font-family: var(--mono); font-size: 13px; }
+.note { font: 12px var(--mono); color: var(--muted); margin: 14px 0 0; }
+section { padding: 56px 0; border-top: 1px solid var(--rule); } h2 { font: 400 48px var(--display); margin: 0 0 24px; }
+.index { list-style: none; margin: 0; padding: 0; } .index li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: 24px; padding: 18px 0; border-top: 1px solid var(--rule); align-items: baseline; }
+.index h3 { font: 400 26px var(--display); margin: 0; } .index p { margin: 0; color: var(--ink-2); } .index time { font: 12px var(--mono); color: var(--muted); }
+footer { padding: 28px 0 44px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } .index li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+@media (max-width: 560px) { .wrap { padding: 0 16px; } nav ul { gap: 14px; } .well { padding: 18px; } .lane { grid-template-columns: minmax(0, 1fr); } .lane::before { left: 50%; right: auto; top: 0; bottom: 0; width: 1px; height: auto; } .pulse { display: none; } }
+@media (prefers-reduced-motion: reduce) { .well::before, .status .on::before { animation: none; } .pulse { display: none; } .transcript li.hidden { opacity: 1; transform: none; } }
+</style>
+</head>
+<body><div class="wrap">
+<nav><b>abishek m</b><ul><li><a href="#work">Work</a></li><li><a href="#">Writing</a></li><li><a href="#">About</a></li></ul></nav>
+<div class="hero">
+  <div>
+    <h1>Voice agents that <em>listen</em> in Tamil.</h1>
+    <p class="lead">I build real-time voice agents and their backends. The model drafts; code decides.</p>
+    <div class="me"><img src="../site/images/home-portrait-480.webp" alt="" width="56" height="56"><span>Abishek M, AI engineer, Chennai. Available now.</span></div>
+  </div>
+  <figure class="well" aria-label="A simulated NammaKural call moving through the call path">
+    <div class="status"><span class="on">call in progress</span><span id="clock">00:00</span></div>
+    <ol class="lane" id="lane">
+      <li class="node">caller</li><li class="node">speech to text</li><li class="node">agent drafts</li><li class="node">state api</li><li class="node">reply</li>
+      <span class="pulse" id="pulse" aria-hidden="true"></span>
+    </ol>
+    <ol class="transcript" id="tx">
+      <li class="hidden"><b>caller</b><span>Anna, street light eriyala. Three days aachu.</span></li>
+      <li class="hidden agent"><b>agent</b><span>A street light out for three days. Shall I file it? Say “file it” to confirm.</span></li>
+      <li class="hidden"><b>caller</b><span>Sari.</span></li>
+      <li class="hidden sys"><b>state</b><span>“sari” heard; not counted as a confirmation</span></li>
+      <li class="hidden"><b>caller</b><span>File it.</span></li>
+      <li class="hidden agent"><b>agent</b><span>Once more to be sure: file this complaint?</span></li>
+      <li class="hidden sys"><b>state</b><span>two confirmations, same draft: complaint sealed</span></li>
+    </ol>
+    <p class="note">Simulated call, for illustration. The rule is real: code decides when a complaint is final.</p>
+  </figure>
+</div>
+<section id="work"><h2>work i shipped</h2>
+  <ul class="index">
+    <li><h3>NammaKural Voice</h3><p>Tamil civic complaints by phone; tested on bad networks.</p><time>2026</time></li>
+    <li><h3>Dental voice agents</h3><p>A front desk tested with real patients, for a US dental-technology partner.</p><time>2025 to 26</time></li>
+    <li><h3>Interview agents</h3><p>Phone screens graded by an LLM judge that quotes the candidate.</p><time>2026</time></li>
+  </ul>
+</section>
+<footer><span>Abishek M, Chennai</span><span><a href="#">Email</a> · <a href="#">GitHub</a> · <a href="#">LinkedIn</a></span></footer>
+</div>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('.node').forEach((n) => n.classList.add('lit')); return; }
+  const nodes = [...document.querySelectorAll('.node')], pulse = document.getElementById('pulse'), lane = document.getElementById('lane');
+  const lines = [...document.querySelectorAll('#tx li')], clock = document.getElementById('clock');
+  const order = [0, 1, 2, 0, 1, 3, 2, 4, 3];
+  let step = 0, start = performance.now(), shown = 0;
+  function go() {
+    const i = order[step % order.length], n = nodes[i];
+    const x = n.offsetLeft + n.offsetWidth / 2;
+    pulse.animate([{ transform: getComputedStyle(pulse).transform === 'none' ? 'translateX(0)' : getComputedStyle(pulse).transform }, { transform: `translateX(${x - lane.offsetWidth * .08}px)` }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    setTimeout(() => { nodes.forEach((m) => m.classList.toggle('lit', m === n)); }, 600);
+    if (shown < lines.length) lines[shown++].classList.remove('hidden');
+    step++;
+    if (shown < lines.length || step % order.length) setTimeout(go, 1100);
+    else setTimeout(() => { nodes.forEach((m) => m.classList.add('lit')); }, 800);
+  }
+  setInterval(() => { const s = Math.floor((performance.now() - start) / 1000); clock.textContent = `00:${String(s % 60).padStart(2, '0')}`; }, 1000);
+  setTimeout(go, 500);
+})();
+</script>
+</body></html>

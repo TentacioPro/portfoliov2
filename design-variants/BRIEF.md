@@ -1,4 +1,4 @@
-# Design brief: eight directions for abishek.pro
+# Design brief: ten directions for abishek.pro
 
 Drafted 1 December 2026. Every direction uses the same real content (CV ledger facts only) and the owner's photos.
 
@@ -122,3 +122,26 @@ Cloudflare Web Analytics (cookieless), giscus comments and reactions (GitHub Dis
 - **Essay:** release-notes header (date, version of the project it covers); diff-style before and after numbers where real.
 - **Note:** "Upstream" box naming the source.
 - **About:** the full changelog, plus "known issues" written honestly (for example, practising unaided DSA daily).
+
+## 9. Shoreline (ambient)
+
+**Fits:** rooted in Chennai, and the work itself (listening). **Idea from the world, not from design files:** the Marina at dusk, where the sea already looks like a waveform, and the way a live transcript shows grey partial words before the final text. **Risk:** the dusk gradient must not drift into purple-to-blue; it runs indigo, mauve, coral, sand.
+
+- **Palette:** sky `#1e2547`, mauve `#6b4a6e`, dusk coral `#e58f73`, haze `#f6c99a`, sea `#1f3d63`, foam `#f8efe2`, sand `#f4e7d3`, signal `#d8573f`.
+- **Fonts:** Gloock (display), Hanken Grotesk (body), Noto Sans Tamil (Tamil line), Azeret Mono (live labels).
+- **Motion:** one canvas of four sine waves (capped at 2x pixel density, paused off-screen and in background tabs); the headline streams in word by word as partial then final (about 4 s, once); the front wave swells as each word lands. Reduced motion: static sea, full headline at once.
+- **Home:** full-screen dusk arrival with the live caption and "சரி, கேட்கிறேன்." ("Okay, I'm listening."); then sand: arched portrait and route paragraph, work, writing.
+- **Writing:** sand page; each essay title gets a thin wave underline that is still unless hovered.
+- **Essay:** a short dusk band at the top with the title as a caption; body on sand at 18px; comments and subscribe at the end.
+- **Note:** sand card with the source; body.
+- **About:** the seated bench photo; the route; "why voice" in his words.
+
+## 10. Live call (ambient)
+
+**Fits:** the hosted night look the owner likes, made alive; calm and precise. **Idea from the world:** watching a real call move through the system. **Risk:** a fake transcript can read as a claim; it is labelled simulated and states only the real rule.
+
+- **Palette:** the current Lumen night tokens: paper `oklch(12.5% 0.027 290)`, brass `oklch(80% 0.15 62)`, rose `oklch(72% 0.15 12)`, live green `oklch(80% 0.13 155)`.
+- **Fonts:** Instrument Serif, Geist, Geist Mono (as now, in sentence case).
+- **Motion:** the blueprint grid drifts slowly (transform only); a brass pulse moves node to node and lights each step; a six-line Tanglish transcript appears line by line and ends on "complaint sealed". Reduced motion: all nodes lit, full transcript, no drift.
+- **Home:** headline and avatar left, the live call well right; work index; writing; footer.
+- **Writing, essay, note, about:** as the current site, in sentence case, with the light theme default and the dark toggle kept.
