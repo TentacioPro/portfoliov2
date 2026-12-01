@@ -84,7 +84,7 @@ function glyphs(cv) {
     const cols = r.width < 400 ? 38 : 58, cw = r.width / cols, ch = cw * 1.85, rows = Math.floor(r.height / ch);
     const o = document.createElement('canvas'); o.width = cols; o.height = rows; const oc = o.getContext('2d');
     const ar = img.width / img.height, tr = cols / (rows * 1.85); let sw = img.width, sh = img.height, sx = 0, sy = 0;
-    if (ar > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; } else { sh = img.width / tr; sy = (img.height - sh) * .2; }
+    if (ar > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; } else { sh = img.width / tr; sy = Math.max(0, Math.min(img.height - sh, img.height * (ME.fy || .3) - sh / 2)); }
     oc.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
     const px = oc.getImageData(0, 0, cols, rows).data, lum = []; let lo = 1, hi = 0;
     // Inverted: the light wall goes dark and the figure lights up, so the silhouette reads on the black ground.

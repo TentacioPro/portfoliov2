@@ -10,7 +10,11 @@
   let ME = { src: '../site/images/home-seated-1280.webp', small: '../site/images/home-seated-640.webp', alt: 'Abishek seated on a carved wooden bench at home, in a veshti', w: 1280, h: 1600 };
   // Photo picker (index.html): ?photo=p07 or the saved choice swaps the one photo in every direction.
   const pick = new URLSearchParams(location.search).get('photo') || localStorage.getItem('lab2-photo');
-  if (pick && /^p\d\d$/.test(pick)) { localStorage.setItem('lab2-photo', pick); ME = { src: `photos/${pick}.webp`, small: `photos/${pick}.webp`, alt: 'Abishek M', w: 1280, h: 1600 }; }
+  // Where the face sits in each candidate (x% y%), so every crop centres on him.
+  const FOCUS = { p32: [52, 52], p04: [52, 46], p05: [58, 50] };
+  if (pick && /^p\d\d$/.test(pick)) { localStorage.setItem('lab2-photo', pick); ME = { src: `photos/${pick}.webp`, small: `photos/${pick}.webp`, alt: 'Abishek M at home', w: 1280, h: 2276 }; }
+  const [fx, fy] = (pick && FOCUS[pick]) || [50, 28]; ME.fy = fy / 100;
+  const focus = () => document.querySelectorAll(`img[src="${ME.src}"], img[src="${ME.small}"]`).forEach((i) => { i.style.objectPosition = `${fx}% ${fy}%`; });
   // Library stand-ins (Wikimedia Commons), linked not downloaded; credited in each footer.
   const wm = (f, w = 1280) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}`;
   const PHOTOS = {
@@ -68,7 +72,7 @@
       scrollTo(0, 0);
       const key = `arrived2:${D.name}:${view}`, first = !sessionStorage.getItem(key) && !reduced;
       sessionStorage.setItem(key, '1');
-      D.after?.(view, first);
+      focus(); D.after?.(view, first);
     };
     document.title = `${D.name} · Abishek M`;
     addEventListener('hashchange', render); render();
