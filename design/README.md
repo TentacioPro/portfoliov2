@@ -5,8 +5,8 @@ title: Design notebook
 description: 'Start here: where every design lives, how to ideate the next one, and
   the rules every design session follows.'
 id: design.readme
-version: 1
-content_sha256: "c47aa7fc8a1f5b5f6454e01c525cf990e2d1a8aac0604098e4b69419ae5d578c"
+version: 2
+content_sha256: "0bef749682f2ae1885f68fa3ef1075af0e23450ab665c6064d4dcf0909d48150"
 sections:
   start-here: Start here
   where-things-live: Where things live
@@ -73,9 +73,9 @@ After any change, regenerate the records, then version and check every file (sam
 ```powershell
 cd "D:\Job Hunt\portfoliov2"
 python design\tools\build_records.py
-python C:\Users\Abishek\.claude\skills\project-notebook\scripts\notebook.py backfill --root design --config design\notebook.toml --write
-python C:\Users\Abishek\.claude\skills\project-notebook\scripts\notebook.py stamp --root design --config design\notebook.toml --write
-python C:\Users\Abishek\.claude\skills\project-notebook\scripts\notebook.py check --root design --config design\notebook.toml
+python C:\Users\Abishek\.claude\skills\project-notebook\scripts\notebook.py backfill --root design --config notebook.toml --write
+python C:\Users\Abishek\.claude\skills\project-notebook\scripts\notebook.py stamp --root design --config notebook.toml --write
+python C:\Users\Abishek\.claude\skills\project-notebook\scripts\notebook.py check --root design --config notebook.toml
 ```
 
 Edit design records through the tables in `tools/build_records.py`; write round notes and the top-level files by hand.
