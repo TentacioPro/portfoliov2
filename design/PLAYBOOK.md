@@ -5,8 +5,8 @@ title: Design playbook
 description: 'The method that produced natural outputs: inputs, skills, steps, gates
   and prompts, in order.'
 id: design.playbook
-version: 1
-content_sha256: "5ef997b7473777f0e36440845585e8557becb2ae27ad4b5fd8a05204dbb043df"
+version: 2
+content_sha256: "94800319420e8b13f811599b4ceb3a1fc2763450c3fbdcc0d3e8094f5274147e"
 sections:
   1-inputs-before-any-drawing: 1. Inputs, before any drawing
   2-diverge-with-a-dealer-not-with-taste: 2. Diverge with a dealer, not with taste
@@ -52,7 +52,7 @@ How to get a natural, owned design for this owner, distilled from ten rounds (R0
 
 ## 5. After the pick
 
-- Lock it in `LOCKED.md` (tokens, photo, rules, gaps) and copy the mockup to `locked/<name>/`.
+- Lock it in `LOCKED.md` (tokens, photo, rules, gaps) and copy the mockup to `templates/<name>/`.
 - Build out with the R06 ladder, one layer per review: master layout, mid layout, inner layout, elements, colour and type, alignment and verification.
 - Keep the facts gate and the full check green at each step. Deploy only on his go.
 

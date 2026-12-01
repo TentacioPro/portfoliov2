@@ -10,8 +10,9 @@
     "check:facts": "node site/check-facts.mjs",
     "check": "node site/build.mjs && node site/check-facts.mjs",
     "deploy": "npm run check && gh-pages -d dist --dotfiles",
-    "design:check": "node design/tools/check.mjs --dir design/locked/hum",
-    "design:records": "python design/tools/build_records.py"
+    "design:check": "node design/tools/check.mjs --dir design/templates/hum",
+    "design:records": "python design/tools/build_records.py",
+    "build:hum": "node -e \"process.env.SITE_TEMPLATE='hum';import('./site/build.mjs')\""
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

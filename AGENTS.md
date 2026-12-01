@@ -9,7 +9,7 @@ Static site at https://tentaciopro.github.io/portfoliov2/: a home page and a bui
 | `site/content.mjs` | Every word on the home page |
 | `posts/<slug>.md` | Posts: front matter `title`, `date`, `kind: written\|curated`, `status: draft\|published`, `summary`, optional `link`, `source`, `project` |
 | `site/build.mjs` | Renders `dist/`: home, `writing/`, one page per post, `feed.xml`, `sitemap.xml`, `404.html` |
-| `site/styles/` | `tokens.css` (Lumen theme tokens), `base.css`, `site.css` (stamp and page styles) |
+| `site/templates/<name>/` | Switchable templates: `lumen` (live; `template.json` plus `styles/tokens.css`, `base.css`, `site.css`) and `hum` (locked, build pending). `SITE_TEMPLATE` picks one; Lumen is the default |
 | `site/check-facts.mjs` | Facts gate: every number on the home page and in essays must appear in the CV ledger; client names and phone numbers never appear |
 | `site/serve.mjs` | Local preview at http://localhost:4321/portfoliov2/ |
 | `design/` | Design notebook: the locked direction (`LOCKED.md`, Hum with photo p05), the method (`PLAYBOOK.md`), owner verdicts (`LESSONS.md`), skills (`SKILLS.md`), one record per round and per design, archived mockups and `design/tools/check.mjs`. Versioned and hashed like the career notebook |
@@ -20,7 +20,7 @@ Static site at https://tentaciopro.github.io/portfoliov2/: a home page and a bui
 
 - Facts only. A number goes into `career-ops/cv.md` (tracked copy: `learning-tracker/career/evidence/master-facts.md`) before it goes on the site. Never weaken `check-facts.mjs` to pass.
 - No client or partner names, no phone number, no commit counts.
-- Colours and fonts only through tokens in `site/styles/tokens.css`; spacing through `--space-*`; no dashes in copy; lowercase display heads.
+- Colours and fonts only through tokens in the template's `styles/tokens.css`; spacing through `--space-*`; no dashes in copy; lowercase display heads.
 - Reading notes (`kind: curated`) are short notes in my words with a link to the source, never copies.
 - Never deploy without the owner's go.
 

@@ -5,8 +5,8 @@ title: 'Locked direction: Hum'
 description: The design the owner locked on 1 Dec 2026, its tokens, photo and rules,
   and what the rebuild must keep.
 id: design.locked
-version: 1
-content_sha256: "2837b6578f884c3604c2112fcaf66bfafb9f7640b5caa3d118211755ee83e7a0"
+version: 2
+content_sha256: "c65cca5f5a350643af9b5b28bc0144739bc71b74597183f97c9016a108753713"
 sections:
   the-idea: The idea
   photo: Photo
@@ -19,7 +19,7 @@ sections:
 # Locked direction: Hum
 
 **Locked:** 1 December 2026, by the owner: "I am liking Hum. Lock Hum. p05 suited."
-**Mockup:** `locked/hum/hum.html` (home, writing, essay, note and about, real content). Archived original: `archive/R10-lab-2/d-hum.html`. Record: `designs/R10/d-hum.md`.
+**Mockup:** `templates/hum/hum.html` (home, writing, essay, note and about, real content). Archived original: `archive/R10-lab-2/d-hum.html`. Record: `designs/R10/d-hum.md`.
 
 ## The idea
 
@@ -29,7 +29,7 @@ Why it won, in the light of every earlier round: it keeps what he picked in Sept
 
 ## Photo
 
-The only photograph of the owner anywhere on the site: **p05** (Pics2, 8 Nov 2026), seated on a sofa, leaning back, dark leaf-print shirt. Files: `locked/hum/me-p05-1280.webp` and `me-p05-640.webp` (metadata removed). Crop focus: 58% across, 50% down. In the rebuild it moves to `site/images/` and replaces every other portrait.
+The only photograph of the owner anywhere on the site: **p05** (Pics2, 8 Nov 2026), seated on a sofa, leaning back, dark leaf-print shirt. Files: `templates/hum/me-p05-1280.webp` and `me-p05-640.webp` (metadata removed). Crop focus: 58% across, 50% down. In the rebuild it moves to `site/images/` and replaces every other portrait.
 
 ## Material (from the Hallmark theme Hum)
 

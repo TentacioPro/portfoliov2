@@ -29,6 +29,16 @@ role = "decisions"
 title = "Lessons and owner verdicts"
 description = "Every round's verdict in the owner's words, the taste rules they add up to, and the failure patterns to avoid."
 
+[documents."templates/README.md"]
+role = "reference"
+title = "Templates"
+description = "The two switchable templates, Lumen (live) and Hum (locked), where their files live and how to switch."
+
+[documents."templates/lumen/README.md"]
+role = "reference"
+title = "Lumen template"
+description = "The hosted Lumen template: where its build files live, its material, and its record."
+
 [documents."SKILLS.md"]
 role = "reference"
 title = "Skills used"

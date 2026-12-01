@@ -4,7 +4,7 @@
 // With "shots", home screenshots at 1440 and 375 go to qa-shots/<folder>/.
 import { chromium } from 'playwright';
 import { readdirSync, mkdirSync } from 'node:fs';
-const DIR = process.argv.includes('--dir') ? process.argv[process.argv.indexOf('--dir') + 1] : 'design/locked/hum';
+const DIR = process.argv.includes('--dir') ? process.argv[process.argv.indexOf('--dir') + 1] : 'design/templates/hum';
 const files = readdirSync(DIR).filter((f) => /^(\d\d?|[a-z]+)-.*\.html$|^hum\.html$/.test(f));
 const pages = ['home', 'writing', 'essay/when-sari-is-not-yes', 'essay/from-agenticloop-to-markdown-state', 'note/agent-evals', 'about'];
 const widths = [1440, 1280, 768, 375];

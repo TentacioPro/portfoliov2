@@ -5,8 +5,8 @@ title: Design notebook
 description: 'Start here: where every design lives, how to ideate the next one, and
   the rules every design session follows.'
 id: design.readme
-version: 2
-content_sha256: "0bef749682f2ae1885f68fa3ef1075af0e23450ab665c6064d4dcf0909d48150"
+version: 3
+content_sha256: "103373f75b9e4036874f838bc493deba384a936a2c44bfaf0144675ff3be171c"
 sections:
   start-here: Start here
   where-things-live: Where things live
@@ -34,7 +34,7 @@ Everything about how abishek.pro looks: the locked direction, every design tried
 | `SKILLS.md` | Each skill and tool used, what it did, how it was validated |
 | `rounds/R01.md` to `rounds/R10.md` | One record per round, oldest first, with a table of its designs |
 | `designs/<round>/<design>.md` | One record per design: essence, material, how made, how checked, verdict, lesson, files |
-| `locked/hum/` | The locked Hum mockup (all five pages) with the p05 photo |
+| `templates/` | The two switchable templates: `lumen/` (live) and `hum/` (locked mockup, all five pages, p05 photo); `templates/README.md` says how to switch |
 | `archive/R08-ten-variants/` | Ten home-page variants and their per-page brief (moved from `design-variants/`) |
 | `archive/R09-lab-25/` | The 25-idea lab (moved from `design-lab/`) |
 | `archive/R10-lab-2/` | The six-direction lab (moved from `design-lab-2/`); `photos/` is local only |
@@ -56,7 +56,7 @@ cd "D:\Job Hunt\portfoliov2"
 python -m http.server 4400 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:4400/design/locked/hum/hum.html (the locked direction) or `.../design/archive/R10-lab-2/index.html` (the six with the photo picker).
+Open http://127.0.0.1:4400/design/templates/hum/hum.html (the locked direction) or `.../design/archive/R10-lab-2/index.html` (the six with the photo picker).
 
 ## Rules for every design session
 

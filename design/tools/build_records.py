@@ -55,7 +55,7 @@ ROUNDS = {
    made='Skill: motion-director. Twenty-five ideas from his world (voice, Chennai and Tamil, games, how he learns), each rendering all five pages from real content through one shared engine; arrival motion plays once per tab and respects reduced motion.',
    checked='design/tools/check.mjs: 25 directions x 6 page views x 4 widths plus a reduced-motion run, all passing; home screenshots reviewed at 1440 and 375.',
    verdict='Owner: "all look in an angle to be the same? the layouts stuck SAME?" and "KINDLY HAVE ONLY ONE PICTURE OF MINE THROUGHOUT". One shared engine gave every idea the same skeleton, and three or four photos repeated.'),
- 'R10': dict(name='Lab 2: six directions with their own layouts', date='2026-12-01', where='design/archive/R10-lab-2/ (kit.js, data.js, a..f-*.html, index.html; photos/ local only); locked copy in design/locked/hum/',
+ 'R10': dict(name='Lab 2: six directions with their own layouts', date='2026-12-01', where='design/archive/R10-lab-2/ (kit.js, data.js, a..f-*.html, index.html; photos/ local only); locked copy in design/templates/hum/',
    made='Skill: Hallmark (theme.mjs deal across four genres, theme files, macrostructures, the Floor). Each direction writes its own templates for all five pages; the shared kit holds only routing, icons, cover diagrams and photos. One owner photo throughout; other pictures are Lucide line icons, diagrams drawn from the real systems and a few credited Wikimedia Commons photos.',
    checked='design/tools/check.mjs (6 x 6 x 4 plus reduced motion), Hallmark sloplint 0 FAIL on all six (REFLEX spacing and control-state notes waived for mockups), screenshots at 1440 and 375 reviewed by eye.',
    verdict='Owner locked D Hum with photo p05: "I am liking Hum. Lock Hum. p05 suited."'),
@@ -243,6 +243,8 @@ TOP = [('README.md', 'index', 'Design notebook', 'Start here: where every design
        ('LOCKED.md', 'checkpoint', 'Locked direction: Hum', 'The design the owner locked on 1 Dec 2026, its tokens, photo and rules, and what the rebuild must keep.'),
        ('PLAYBOOK.md', 'reference', 'Design playbook', 'The method that produced natural outputs: inputs, skills, steps, gates and prompts, in order.'),
        ('LESSONS.md', 'decisions', 'Lessons and owner verdicts', 'Every round\'s verdict in the owner\'s words, the taste rules they add up to, and the failure patterns to avoid.'),
+       ('templates/README.md', 'reference', 'Templates', 'The two switchable templates, Lumen (live) and Hum (locked), where their files live and how to switch.'),
+       ('templates/lumen/README.md', 'reference', 'Lumen template', 'The hosted Lumen template: where its build files live, its material, and its record.'),
        ('SKILLS.md', 'reference', 'Skills used', 'Each design skill and tool used across the rounds: what it contributed, how it was validated, and when to reach for it.')]
 for rid in ROUNDS:
     TOP.append((f'rounds/{rid}.md', 'round', f'{rid} {ROUNDS[rid]["name"]}', f'{ROUNDS[rid]["date"]}: how round {rid} was made, checked and judged, with links to each design.'))

@@ -37,7 +37,12 @@ const posts = readdirSync(join(root, 'posts'))
 const fmtDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // ---------- shell ----------
-const fonts = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">';
+// Template switch: SITE_TEMPLATE=lumen (default, the live site) or hum (locked; styles arrive with the rebuild).
+const TEMPLATE = process.env.SITE_TEMPLATE || 'lumen';
+const tdir = join(root, 'site/templates', TEMPLATE);
+const T = JSON.parse(readFileSync(join(tdir, 'template.json'), 'utf8'));
+if (!T.styles.length) { console.error(`template "${TEMPLATE}": ${T.status}`); process.exit(1); }
+const fonts = T.fonts;
 
 function page({ title, description, path, body, here }) {
   const nav = [
@@ -373,5 +378,5 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 // site.css imports tokens.css and base.css (layer base) by relative URL.
 if (DOMAIN) writeFileSync(join(out, 'CNAME'), `${DOMAIN}
 `);
-for (const f of ['tokens.css', 'base.css', 'site.css']) copyFileSync(join(root, 'site/styles', f), join(out, 'assets', f));
-console.log(`built ${posts.length} posts, ${posts.filter((p) => p.kind === 'written').length} essays -> dist/`);
+for (const f of T.styles) copyFileSync(join(tdir, 'styles', f), join(out, 'assets', f));
+console.log(`built ${posts.length} posts (template ${TEMPLATE}), ${posts.filter((p) => p.kind === 'written').length} essays -> dist/`);
