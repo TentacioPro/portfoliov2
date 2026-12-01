@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="engine.css">
+<style>
+:root { --bg:#f4f4f2; --surface:#e9e9e5; --ink:#1a1b1d; --muted:#585a5f; --rule:#d9d9d4; --accent:#e8772e; --accent-ink:#fff;
+  --display:'Chakra Petch',sans-serif; --body:'Inter',sans-serif; --mono:'Chakra Petch',sans-serif; --radius:6px; }
+h1, h2, .statement, .post-title { font-weight:600; letter-spacing:-.01em; }
+.desk { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; background:#26282b; padding:14px; border-radius:12px; color:#d6d7d9; }
+.strip { display:grid; justify-items:center; gap:10px; padding:10px 4px; background:#2f3236; border-radius:6px; }
+.strip .name { font:600 11px var(--mono); text-transform:uppercase; letter-spacing:.06em; text-align:center; min-height:2.4em; }
+.knob { width:26px; height:26px; border-radius:50%; background:radial-gradient(circle at 40% 35%,#6a6e74,#2a2c2f); position:relative; }
+.knob::after { content:''; position:absolute; left:50%; top:3px; width:2px; height:8px; background:var(--accent); transform:translateX(-50%); }
+.slot { position:relative; width:8px; height:150px; background:#141517; border-radius:4px; }
+.cap { position:absolute; left:50%; width:34px; height:18px; margin-left:-17px; bottom:var(--at,68%); background:linear-gradient(#d9dadc,#9a9ca0); border-radius:3px; box-shadow:0 2px 4px #0008; }
+.cap::after { content:''; position:absolute; left:4px; right:4px; top:8px; height:2px; background:#1a1b1d; }
+.unity { position:absolute; left:14px; bottom:calc(68% + 8px); font:9px var(--mono); color:#8b8e93; }
+.led { width:8px; height:8px; border-radius:50%; background:#3a3d41; } .led.on { background:#7bd88f; box-shadow:0 0 8px #7bd88f; }
+.hero-head { margin-top:var(--s6); } .hero-head em { font-style:normal; color:var(--accent); }
+.desk-cap { font:12px var(--mono); color:var(--muted); margin-top:var(--s3); }
+.fig { border-top:3px solid var(--accent); } .work-n { color:var(--accent); font-weight:600; }
+@media (max-width:767px) { .slot { height:110px; } .strip .name { font-size:9px; } .cap { width:26px; margin-left:-13px; } .unity { display:none; } }
+</style></head><body><div id="app"></div>
+<script>
+window.V = { name:'25 Mixing desk', fonts:'family=Chakra+Petch:wght@500;600&family=Inter:wght@400;500',
+  labels:{ work:'channels i shipped', figures:'meters, measured' },
+  hero:(S,{esc}) => `<div class="desk" aria-label="The call path as channels on a mixing desk">${S.hero.path.map((p) => `<div class="strip"><span class="name">${esc(p)}</span><i class="knob"></i><span class="slot"><i class="cap"></i><span class="unity">0</span></span><i class="led"></i></div>`).join('')}</div>
+    <p class="desk-cap">every channel at unity: nothing boosted, nothing guessed</p>
+    <h1 class="hero-head">${esc(S.hero.headBefore)} <em>${esc(S.hero.verb)}</em> ${esc(S.hero.headAfter)}</h1><p class="hero-line">${esc(S.hero.line)}</p>`,
+  arrive(view, main, H) {
+    if (view !== 'home') return;
+    const caps = main.querySelectorAll('.cap'), leds = main.querySelectorAll('.led');
+    if (!H.first) return leds.forEach((l) => l.classList.add('on'));
+    // Faders push up to unity one channel at a time, each LED lighting as it lands. 2 s, once.
+    caps.forEach((c, i) => { c.animate([{ bottom:'0%' }, { bottom:'68%' }], { duration:600, delay:200 + i * 260, easing:'cubic-bezier(.3,.9,.3,1.08)', fill:'backwards' }).onfinish = () => leds[i].classList.add('on'); });
+  } };
+</script>
+<script src="data.js"></script><script src="engine.js"></script></body></html>

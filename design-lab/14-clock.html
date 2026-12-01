@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="engine.css">
+<style>
+:root { --bg:#fafaf8; --surface:#efefeb; --ink:#0f0f0e; --muted:#5a5a55; --rule:#dedeD8; --accent:#ff5a1f; --accent-ink:#fff;
+  --display:'Sono',monospace; --body:'Inter Tight',sans-serif; --mono:'Sono',monospace; --radius:0; }
+h1, h2, .post-title, .statement { font-family:var(--body); font-weight:600; letter-spacing:-.03em; }
+.clock { display:grid; grid-template-columns:repeat(3,auto); justify-content:start; gap:0 clamp(16px,3vw,40px); align-items:end; border-block:2px solid var(--ink); padding-block:var(--s5); }
+.clock b { font:500 clamp(3rem,1rem + 9vw,9rem)/.9 var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+.clock small { grid-row:2; font:500 13px var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-top:var(--s2); }
+.clock b { white-space:nowrap; }
+.clock .live { color:var(--accent); font-size:clamp(1.6rem,.8rem + 4vw,4.6rem); }
+.sub { display:flex; flex-wrap:wrap; gap:var(--s2) var(--s6); font:14px var(--mono); color:var(--muted); margin-top:var(--s3); }
+.sub b { color:var(--ink); font-weight:500; }
+.hero-head { margin-top:var(--s6); } .hero-head em { font-style:normal; color:var(--accent); }
+.fig { border-top:2px solid var(--ink); } .fig-v { font-family:var(--mono); font-weight:500; }
+.btn { border-radius:0; } .cover, .close, .subscribe, .note-card { border-radius:0; }
+.close { background:var(--ink); color:var(--bg); } .close .btn { background:var(--accent); border-color:var(--accent); } .close .btn.ghost { background:transparent; color:var(--bg); border-color:#444; }
+</style></head><body><div id="app"></div>
+<script>
+const M = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+window.V = { name:'14 Route clock', fonts:'family=Sono:wght@400;500&family=Inter+Tight:wght@400;600',
+  labels:{ work:'shipped on the clock', latest:'logged' },
+  hero:(S,{esc}) => `<div class="clock" aria-label="From AI intern in January 2025 to AI engineer by November 2026"><b class="m">nov</b><b class="y">2026</b><b class="live">ai eng</b><small>month</small><small>year</small><small>role</small></div>
+    <p class="sub"><span>started <b>jan 2025</b> as intern</span><span>hackathon protocol in <b>48 hours</b></span><span>status <b>available now</b></span></p>
+    <h1 class="hero-head">${esc(S.hero.headBefore)} <em>${esc(S.hero.verb)}</em> ${esc(S.hero.headAfter)}</h1><p class="hero-line">${esc(S.hero.line)}</p>`,
+  arrive(view, main, H) {
+    if (view !== 'home' || !H.first) return;
+    // The clock fast-forwards from Jan 2025 to Nov 2026, the role changing at the real dates. 2 s, once.
+    const m = main.querySelector('.m'), y = main.querySelector('.y'), r = main.querySelector('.live'), N = 22; let i = 0;
+    const id = setInterval(() => { const yr = 2025 + Math.floor(i / 12), mo = i % 12; m.textContent = M[mo]; y.textContent = yr; r.textContent = yr === 2025 && mo < 7 ? 'intern' : (yr === 2026 && mo >= 4 ? 'ai eng' : 'trainee'); if (++i > N) clearInterval(id); }, 90);
+  } };
+</script>
+<script src="data.js"></script><script src="engine.js"></script></body></html>

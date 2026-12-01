@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="engine.css">
+<style>
+:root { --bg:#0e0e0e; --surface:#181818; --ink:#f1efe9; --muted:#a19d93; --rule:#2c2b28; --accent:#ffd400; --accent-ink:#0e0e0e;
+  --display:'Anybody',sans-serif; --body:'Mukta',sans-serif; --mono:'Anybody',sans-serif; --radius:2px; }
+h1, h2, .statement, .post-title { font-weight:700; font-stretch:80%; letter-spacing:-.01em; }
+.frame { position:relative; aspect-ratio:2.39; min-height:300px; background:#000; overflow:hidden; border-block:clamp(14px,3vw,36px) solid #000; }
+.frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 22%; filter:contrast(1.05) saturate(.9); }
+.frame::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 45%,#000c); }
+.tc { position:absolute; top:12px; left:14px; z-index:2; font:600 12px var(--display); color:#ffffffaa; letter-spacing:.1em; }
+.subs { position:absolute; left:0; right:0; bottom:8%; z-index:2; text-align:center; padding:0 6%; }
+.subs p { margin:0 auto; max-width:30ch; text-shadow:0 2px 4px #000; }
+.subs .ta { font:500 clamp(1.1rem,2.4vw,1.8rem) 'Noto Sans Tamil','Mukta',sans-serif; color:#fff; }
+.subs .en { font:600 clamp(1rem,2.2vw,1.6rem) var(--body); color:var(--accent); }
+.hero-head { margin-top:var(--s6); } .hero-head em { font-style:normal; color:var(--accent); }
+.work-n::before { content:'sc. '; } .post-date { color:var(--accent); }
+.fig { border-top:1px solid var(--accent); }
+.close { background:#000; border:1px solid var(--rule); }
+@media (max-width:767px) { .frame { aspect-ratio:4/5; min-height:0; } }
+</style></head><body><div id="app"></div>
+<script>
+window.V = { name:'09 Subtitles', fonts:'family=Anybody:wdth,wght@75..100,500..700&family=Mukta:wght@400;600&family=Noto+Sans+Tamil:wght@500',
+  labels:{ work:'scenes i shipped', latest:'now showing', notes:'notes from the screening' },
+  hero:(S,{esc}) => `<div class="frame"><img src="${S.photos.veshti}" alt="Abishek in a veshti at home"><span class="tc">CHENNAI · 2026 · REEL 1</span>
+    <div class="subs" aria-live="off"><p class="ta" lang="ta">சரி, கேட்கிறேன்.</p><p class="en">Okay, I’m listening.</p></div></div>
+    <h1 class="hero-head">${esc(S.hero.headBefore)} <em>${esc(S.hero.verb)}</em> ${esc(S.hero.headAfter)}</h1><p class="hero-line">${esc(S.hero.line)}</p>`,
+  arrive(view, main, H) {
+    if (view !== 'home' || !H.first) return;
+    // Subtitles cut in like a film: Tamil first, the English line 600 ms later; the frame fades up from black.
+    main.querySelector('.frame img').animate([{ opacity:0 }, { opacity:1 }], { duration:1400, easing:'ease-out' });
+    main.querySelectorAll('.subs p').forEach((p, i) => p.animate([{ opacity:0 }, { opacity:1 }], { duration:1, delay:1200 + i * 600, fill:'backwards' }));
+  } };
+</script>
+<script src="data.js"></script><script src="engine.js"></script></body></html>

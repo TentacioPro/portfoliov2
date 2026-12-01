@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="engine.css">
+<style>
+:root { --bg:#16181c; --surface:#1f2228; --ink:#eceef2; --muted:#9aa1ad; --rule:#2c3038; --accent:#f5a524; --accent-ink:#16181c;
+  --display:'Onest',sans-serif; --body:'Onest',sans-serif; --mono:'DM Mono',monospace; --radius:6px; }
+h1, h2, .statement, .post-title { font-weight:600; letter-spacing:-.02em; }
+.daw { position:relative; border:1px solid var(--rule); border-radius:10px; background:#111317; overflow:hidden; font:12px var(--mono); }
+.ruler { display:grid; grid-template-columns:110px 1fr; border-bottom:1px solid var(--rule); color:var(--muted); }
+.ruler div { display:flex; justify-content:space-between; padding:6px 10px; }
+.track { display:grid; grid-template-columns:110px 1fr; border-bottom:1px solid var(--rule); min-height:44px; }
+.track > span { padding:12px 10px; color:var(--muted); border-right:1px solid var(--rule); background:#181b20; }
+.lane { position:relative; }
+.clip { position:absolute; top:7px; bottom:7px; border-radius:4px; padding:5px 8px; color:#111; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:500; }
+.playhead { position:absolute; top:0; bottom:0; left:110px; width:2px; background:var(--accent); box-shadow:0 0 10px var(--accent); }
+.marker { position:absolute; top:0; font:11px var(--mono); color:var(--accent); }
+.hero-head { margin-top:var(--s6); } .hero-head em { font-style:normal; color:var(--accent); }
+.fig { border-top:2px solid var(--accent); } .fig-v { font-family:var(--mono); font-weight:400; }
+.work-row { grid-template-columns:3rem minmax(0,1fr) 7rem; } .work-n { color:var(--accent); }
+@media (max-width:767px) { .ruler, .track { grid-template-columns:76px 1fr; } .playhead { left:76px; } .clip { font-size:10px; padding:5px 4px; } }
+</style></head><body><div id="app"></div>
+<script>
+const TR = [['caller', [[2, 34, '#7cc4f5', 'tamil, tanglish'], [62, 18, '#7cc4f5', 'interrupts']]], ['speech to text', [[8, 32, '#9be38a', 'partial → final'], [66, 16, '#9be38a', '']]], ['agent', [[38, 22, '#f5d06b', 'drafts'], [80, 16, '#f5d06b', 'drafts again']]], ['state api', [[58, 10, '#f59b8b', 'rev 1'], [94, 6, '#f59b8b', 'sealed']]]];
+window.V = { name:'16 DAW timeline', fonts:'family=Onest:wght@400;600&family=DM+Mono:wght@400;500',
+  labels:{ work:'tracks', latest:'session notes', figures:'meters' },
+  hero:(S,{esc}) => `<div class="daw" aria-label="One NammaKural call laid out as tracks in an audio editor; illustrative layout"><div class="ruler"><span style="padding:6px 10px">tracks</span><div><span>0:00</span><span>call</span><span>end</span></div></div>
+    ${TR.map(([n, cl]) => `<div class="track"><span>${esc(n)}</span><div class="lane">${cl.map(([l, w, c, t]) => `<span class="clip" style="left:${l}%;width:${w}%;background:${c}">${esc(t)}</span>`).join('')}</div></div>`).join('')}
+    <i class="playhead"></i></div>
+    <h1 class="hero-head">${esc(S.hero.headBefore)} <em>${esc(S.hero.verb)}</em> ${esc(S.hero.headAfter)}</h1><p class="hero-line">${esc(S.hero.line)}</p>`,
+  arrive(view, main, H) {
+    if (view !== 'home') return;
+    const ph = main.querySelector('.playhead'), lane = main.querySelector('.lane');
+    const run = () => { const x0 = lane.offsetLeft, W = lane.offsetWidth; return [x0, W]; };
+    const [x0, W] = run(); ph.style.left = (x0 + W) + 'px';
+    if (!H.first) return;
+    // The playhead plays the call once, 3 s, and parks at the end where the complaint is sealed.
+    ph.animate([{ left:x0 + 'px' }, { left:(x0 + W) + 'px' }], { duration:3000, easing:'linear' });
+  } };
+</script>
+<script src="data.js"></script><script src="engine.js"></script></body></html>
