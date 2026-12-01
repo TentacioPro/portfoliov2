@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 Engineer's notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root { --paper: #fbfaf6; --grid: #e9e6dc; --ink: #1d2b44; --ink-2: #44506a; --muted: #6b7386; --marker: #ffe58a; --accent: #2457c5; --rule: #d9d5c8;
+  --serif: "Newsreader", Georgia, serif; --sans: "IBM Plex Sans", system-ui, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; }
+* { box-sizing: border-box; } html, body { overflow-x: clip; }
+body { margin: 0; color: var(--ink); font: 17px/1.6 var(--sans);
+  background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 28px; }
+a { color: var(--accent); text-underline-offset: 3px; } a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 2px solid var(--ink); }
+nav b { font: 600 20px var(--serif); } nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; } nav a { color: var(--ink); text-decoration: none; }
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: center; padding: 72px 0 56px; }
+h1 { font: 400 clamp(40px, 5vw, 64px)/1.08 var(--serif); margin: 0 0 20px; letter-spacing: -0.01em; }
+mark { background: linear-gradient(transparent 55%, var(--marker) 55%); color: inherit; padding: 0 2px; }
+.lead { font-size: 20px; color: var(--ink-2); max-width: 46ch; margin: 0 0 24px; }
+.steps { font: 14px var(--mono); color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+.steps span { border: 1px dashed var(--rule); padding: 4px 10px; background: var(--paper); }
+.photo { position: relative; background: #fff; padding: 12px 12px 40px; box-shadow: 0 12px 30px -16px rgb(29 43 68 / .45); transform: rotate(1.5deg); }
+.photo img { display: block; width: 100%; height: auto; } .photo figcaption { position: absolute; bottom: 10px; left: 14px; font: 14px var(--mono); color: var(--muted); }
+.photo::before { content: ""; position: absolute; top: -12px; left: 40%; width: 90px; height: 24px; background: rgb(255 229 138 / .8); transform: rotate(-4deg); }
+h2 { font: 600 28px var(--serif); margin: 0 0 8px; } .sub { color: var(--muted); margin: 0 0 24px; }
+section { padding: 48px 0; border-top: 1px solid var(--rule); }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.item { padding: 18px 0; border-top: 1px solid var(--rule); } .item h3 { margin: 0 0 4px; font: 600 19px var(--sans); }
+.item p { margin: 0; color: var(--ink-2); } .item .yr { font: 13px var(--mono); color: var(--muted); }
+.posts { list-style: none; margin: 0; padding: 0; } .posts li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.posts time { font: 13px var(--mono); color: var(--muted); padding-top: 4px; } .posts a { font: 400 22px/1.3 var(--serif); color: var(--ink); text-decoration: none; } .posts a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.posts p { margin: 2px 0 0; color: var(--ink-2); font-size: 15px; }
+.margin-note { font: 14px var(--mono); color: var(--accent); }
+footer { padding: 32px 0 48px; border-top: 2px solid var(--ink); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 15px; }
+@media (max-width: 880px) { .intro { grid-template-columns: minmax(0, 1fr); gap: 40px; } .photo { max-width: 320px; } .work { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .wrap { padding: 0 16px; } nav ul { gap: 14px; } .posts li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+</style>
+</head>
+<body><div class="wrap">
+<nav><b>Abishek M</b><ul><li><a href="#">Work</a></li><li><a href="#">Writing</a></li><li><a href="#">About</a></li></ul></nav>
+<div class="intro">
+  <div>
+    <h1>I build voice agents that <mark>actually listen</mark>, in Tamil and English.</h1>
+    <p class="lead">AI engineer in Chennai. Most of my work starts as a sketch in a notebook, becomes a prototype, then ships after review.</p>
+    <p class="steps"><span>sketch</span><span>prototype</span><span>review</span><span>ship</span></p>
+  </div>
+  <figure class="photo"><img src="../site/images/abishek-960.webp" alt="Abishek M" width="960" height="1200"><figcaption>Chennai, Nov 2026</figcaption></figure>
+</div>
+<section>
+  <h2>Work</h2><p class="sub">What I built at cluBITS and on my own.</p>
+  <div class="work">
+    <div class="item"><h3>Dental voice agents</h3><p>A front desk tested with real patients, an insurance caller and a $50-per-call coach, for a US dental-technology partner.</p><span class="yr">2025 to 2026</span></div>
+    <div class="item"><h3>NammaKural Voice</h3><p>Tamil civic complaints by phone. LiveKit and Sarvam, tested on bad networks.</p><span class="yr">2026 <span class="margin-note">open source</span></span></div>
+    <div class="item"><h3>Interview agents</h3><p>Phone screens graded by an LLM judge that quotes the candidate.</p><span class="yr">2026</span></div>
+    <div class="item"><h3>Document translator</h3><p>Office files and PDFs translated with layouts intact.</p><span class="yr">2026</span></div>
+  </div>
+</section>
+<section>
+  <h2>Writing</h2><p class="sub">Building in public: what I built and what broke.</p>
+  <ol class="posts">
+    <li><time>1 Dec 2026</time><div><a href="#">When “sari” is not yes</a><p>Let the model listen and let code decide.</p></div></li>
+    <li><time>1 Dec 2026</time><div><a href="#">From AgenticLoop to a few Markdown files</a><p>How I keep state across coding agents.</p></div></li>
+    <li><time>22 Nov 2026</time><div><a href="#">How I find a saved link when I forget the title</a><p>Search by what I remember, not what it was called.</p></div></li>
+  </ol>
+</section>
+<footer><span>Abishek M, Chennai</span><span><a href="#">Email</a> · <a href="#">GitHub</a> · <a href="#">LinkedIn</a></span></footer>
+</div></body></html>
