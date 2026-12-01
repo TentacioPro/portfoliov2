@@ -8,8 +8,10 @@ import * as C from './content.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const BASE = '/portfoliov2/';
-const ORIGIN = 'https://tentaciopro.github.io';
+// SITE_DOMAIN=abishek.pro serves from the domain root and writes dist/CNAME; unset keeps the github.io project path.
+const DOMAIN = process.env.SITE_DOMAIN || '';
+const BASE = DOMAIN ? '/' : '/portfoliov2/';
+const ORIGIN = DOMAIN ? `https://${DOMAIN}` : 'https://tentaciopro.github.io';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -66,7 +68,7 @@ ${fonts}
     <nav aria-label="main">
       <ul class="nav__links">
         ${nav.map(([k, href, label]) => `<li><a href="${href}"${here === k ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}
-        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark mode</button></li>
+        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark<span class="theme-toggle__mode"> mode</span></button></li>
         <li><a class="btn btn--secondary btn--small" href="mailto:${C.site.email}">email</a></li>
       </ul>
     </nav>
@@ -90,7 +92,7 @@ ${body}
   var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
   var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
   function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
-  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.textContent = n + ' mode'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
     var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';
@@ -217,44 +219,131 @@ function postRow(p, compact = false) {
 }
 
 // ---------- writing ----------
+const minutes = (p) => Math.max(1, Math.round(p.body.split(/\s+/).filter(Boolean).length / 220));
+const slugify = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const written = posts.filter((p) => p.kind === 'written');
+const notes = posts.filter((p) => p.kind !== 'written');
+
+function essayRow(p) {
+  return `<li class="essay">
+    <a class="essay__link" href="${BASE}writing/${p.slug}/">
+      <span class="essay__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${minutes(p)} min read</span>${p.project ? `<span class="tag">${esc(p.project)}</span>` : ''}</span>
+      <span class="essay__title">${esc(p.title)}</span>
+      <span class="essay__summary">${esc(p.summary)}</span>
+    </a>
+  </li>`;
+}
+function noteCell(p) {
+  return `<li class="note">
+    <a class="note__link" href="${BASE}writing/${p.slug}/">
+      <span class="note__title">${esc(p.title)}</span>
+      <span class="note__summary">${esc(p.summary)}</span>
+      <span class="note__source">${esc(p.source || 'reading note')}</span>
+    </a>
+  </li>`;
+}
+
 function writingIndex() {
-  const written = posts.filter((p) => p.kind === 'written');
-  const notes = posts.filter((p) => p.kind !== 'written');
   const body = `
 <section class="section section--first section--banner">
   <div class="container">
     <h1 class="page-head">building in public</h1>
-    <p class="lead">Essays on what I build and what broke, then short reading notes.</p>
+    <p class="lead">Essays on what I build and what broke, then short notes on what I read.</p>
   </div>
 </section>
 <section class="section section--tight" aria-labelledby="essays-h">
-  <div class="container">
-    <h2 id="essays-h">essays</h2>
-    <ol class="postlist">${written.map(postRow).join('')}</ol>
+  <div class="container shelf">
+    <div class="shelf__head">
+      <h2 id="essays-h">essays</h2>
+      <p class="shelf__count">${written.length} so far</p>
+    </div>
+    <ol class="essays">${written.map(essayRow).join('')}</ol>
   </div>
 </section>
-<section class="section section--tight" aria-labelledby="notes-h">
-  <div class="container">
-    <h2 id="notes-h">reading notes</h2>
-    <ol class="postlist">${notes.map((p) => postRow(p, true)).join('')}</ol>
+<section class="section section--band" aria-labelledby="notes-h">
+  <div class="container shelf">
+    <div class="shelf__head">
+      <h2 id="notes-h">reading notes</h2>
+      <p class="shelf__count">What I took from someone else’s work, with a link to the original.</p>
+    </div>
+    <ol class="notes">${notes.map(noteCell).join('')}</ol>
   </div>
 </section>`;
   return page({ title: 'Writing, Abishek M', description: 'Essays on building voice agents and working with coding agents, plus reading notes.', path: 'writing/', body, here: 'writing' });
 }
 
+function withIds(html) {
+  const toc = [];
+  const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => { const id = slugify(inner); toc.push([id, inner]); return `<h2 id="${id}">${inner}</h2>`; });
+  return { html: out, toc };
+}
+
+function author() {
+  return `<aside class="author" aria-label="About the author">
+    <p class="author__name">Abishek M</p>
+    <p class="author__line">AI engineer in Chennai. I build real-time voice agents and the backends behind them, and I am open to AI engineer roles in India or remote.</p>
+    <p class="actions"><a class="btn btn--primary btn--small" href="mailto:${C.site.email}">email me</a><a class="btn btn--secondary btn--small" href="${BASE}#work">see the work</a></p>
+  </aside>`;
+}
+
 function postPage(p) {
-  const source = p.kind === 'curated' && p.link
-    ? `<p class="article__source">From <a href="${esc(p.link)}">${esc(p.source || p.link)}</a>. My notes, not a copy.</p>` : '';
-  const body = `
-<article class="section section--first article">
-  <div class="container article__wrap">
-    <p class="article__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span class="tag">${p.kind === 'written' ? 'essay' : 'note'}</span></p>
-    <h1 class="page-head">${esc(p.title.toLowerCase())}</h1>
-    <p class="lead">${esc(p.summary)}</p>
-    ${source}
-    <div class="prose">${marked.parse(p.body)}</div>
-    <p class="more"><a href="${BASE}writing/">all writing</a></p>
+  const essay = p.kind === 'written';
+  const { html, toc } = withIds(marked.parse(p.body));
+  const meta = `<p class="article__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${minutes(p)} min read</span><span class="tag">${essay ? 'essay' : 'note'}</span>${p.project ? `<span class="tag">${esc(p.project)}</span>` : ''}</p>`;
+
+  if (essay) {
+    const i = written.indexOf(p);
+    const newer = written[i - 1], older = written[i + 1];
+    const pager = (newer || older) ? `<nav class="pager" aria-label="More essays">
+      ${older ? `<a class="pager__link" href="${BASE}writing/${older.slug}/"><span class="pager__label">older essay</span><span class="pager__title">${esc(older.title)}</span></a>` : '<span></span>'}
+      ${newer ? `<a class="pager__link pager__link--next" href="${BASE}writing/${newer.slug}/"><span class="pager__label">newer essay</span><span class="pager__title">${esc(newer.title)}</span></a>` : ''}
+    </nav>` : '';
+    const rail = toc.length > 1 ? `<nav class="toc" aria-label="On this page"><p class="toc__label">on this page</p><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>` : '';
+    const body = `
+<article class="article article--essay">
+  <header class="section section--first">
+    <div class="container article__head">
+      ${meta}
+      <h1 class="article__title">${esc(p.title.toLowerCase())}</h1>
+      <p class="lead article__dek">${esc(p.summary)}</p>
+    </div>
+  </header>
+  <div class="container article__body">
+    <div class="article__rail">${rail}</div>
+    <div class="prose prose--essay">${html}</div>
   </div>
+  <footer class="container article__end">
+    ${author()}
+    ${pager}
+  </footer>
+</article>`;
+    return page({ title: `${p.title}, Abishek M`, description: p.summary, path: `writing/${p.slug}/`, body, here: 'writing' });
+  }
+
+  const others = notes.filter((n) => n !== p).slice(0, 3);
+  const source = p.link ? `<div class="source well">
+      <p class="source__label">reading note on</p>
+      <p class="source__name">${esc(p.source || p.link)}</p>
+      <p><a class="btn btn--secondary btn--small" href="${esc(p.link)}">read the original</a></p>
+    </div>` : '';
+  const body = `
+<article class="article article--note">
+  <header class="section section--first">
+    <div class="container article__head article__head--note">
+      ${meta}
+      <h1 class="article__title article__title--note">${esc(p.title.toLowerCase())}</h1>
+      <p class="lead article__dek">${esc(p.summary)}</p>
+    </div>
+  </header>
+  <div class="container note__body">
+    <div class="prose">${html}<p class="note__disclaimer">My notes, not a copy of the original.</p></div>
+    ${source}
+  </div>
+  <footer class="container article__end">
+    <h2 class="article__more">more reading notes</h2>
+    <ol class="notes notes--more">${others.map(noteCell).join('')}</ol>
+    <p class="more"><a href="${BASE}writing/">all writing</a></p>
+  </footer>
 </article>`;
   return page({ title: `${p.title}, Abishek M`, description: p.summary, path: `writing/${p.slug}/`, body, here: 'writing' });
 }
@@ -282,5 +371,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http:
 write('.nojekyll', '');
 mkdirSync(join(out, 'assets'), { recursive: true });
 // site.css imports tokens.css and base.css (layer base) by relative URL.
+if (DOMAIN) writeFileSync(join(out, 'CNAME'), `${DOMAIN}
+`);
 for (const f of ['tokens.css', 'base.css', 'site.css']) copyFileSync(join(root, 'site/styles', f), join(out, 'assets', f));
 console.log(`built ${posts.length} posts, ${posts.filter((p) => p.kind === 'written').length} essays -> dist/`);
