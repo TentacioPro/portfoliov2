@@ -8,8 +8,8 @@ import * as C from './content.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-// SITE_DOMAIN=abishek.pro serves from the domain root and writes dist/CNAME; unset keeps the github.io project path.
-const DOMAIN = process.env.SITE_DOMAIN || '';
+// Builds for https://abishek.pro (root path, dist/CNAME). SITE_DOMAIN= (empty) builds for the old github.io /portfoliov2/ path.
+const DOMAIN = process.env.SITE_DOMAIN ?? 'abishek.pro';
 const BASE = DOMAIN ? '/' : '/portfoliov2/';
 const ORIGIN = DOMAIN ? `https://${DOMAIN}` : 'https://tentaciopro.github.io';
 
