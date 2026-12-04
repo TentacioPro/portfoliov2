@@ -32,6 +32,9 @@ A new post without its own image falls back to `og/home.png`; run `npm run og` a
 
 **Status 4 Dec 2026:** step 1 is done. `abishek.pro` was already a JS-snippet site in Cloudflare Web Analytics, so its token was read rather than a new site added. The Search Console URL-prefix property `https://abishek.pro/` was added and its HTML-tag code read; Verify is not pressed yet. Both values are in the git-ignored `site/analytics.local.json` of this worktree, and `npm run check` prints `cloudflare on, search console tag on`. The beacon uses Cloudflare's current snippet form (`type="module"`).
 
+
+**Status 4 Dec 2026, after deploy:** deployed with `npm run deploy` (gh-pages `be3d0cd`); https://abishek.pro/ serves the beacon, the verification tag, the share tags and `/og/*.png`. Search Console: ownership verified by HTML tag, `sitemap.xml` submitted, indexing requested for `/`, `/writing/` and `/writing/when-sari-is-not-yes/`. Google's last crawl of `/` was 30 Nov, before the domain served this site; it saw a `noindex` tag and picked another site as canonical, so the home page shows "Excluded by noindex" until Google recrawls (the live page has no `noindex`). Still open: LinkedIn Post Inspector on `https://abishek.pro/` (needs your LinkedIn sign-in) and uploading the banner.
+
 1. **Get the two values and put them in the worktree** (you sign in; Claude never does).
    - Cloudflare: dash.cloudflare.com, Analytics and Logs, Web Analytics, **Add a site**, hostname `abishek.pro`, choose the **JS snippet** option (the DNS is not proxied by Cloudflare). From the snippet copy only the token, the value after `"token": "`.
    - Google Search Console: search.google.com/search-console, **Add property**, choose **URL prefix**, enter `https://abishek.pro/`, pick **HTML tag** under other methods. Copy only the `content="…"` value. Leave that tab open; do not press Verify yet.
