@@ -23,7 +23,7 @@ const safeToken = (v) => /^[A-Za-z0-9_-]+$/.test(v);
 if (CF_TOKEN && !safeToken(CF_TOKEN)) { console.error('analytics: cloudflareToken has unexpected characters'); process.exit(1); }
 if (GSC_CODE && !safeToken(GSC_CODE)) { console.error('analytics: googleSiteVerification has unexpected characters (paste only the content="..." value)'); process.exit(1); }
 const beacon = CF_TOKEN
-  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>`
+  ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>`
   : '<!-- analytics: Cloudflare Web Analytics token not set (site/analytics.local.json) -->';
 const verification = GSC_CODE
   ? `<meta name="google-site-verification" content="${GSC_CODE}">`
