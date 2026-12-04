@@ -22,7 +22,7 @@ Static site at https://abishek.pro: a home page and a build-in-public blog. No f
 - No client or partner names, no phone number, no commit counts.
 - Colours and fonts only through tokens in the template's `styles/tokens.css`; spacing through `--space-*`; no dashes in copy; lowercase display heads.
 - Reading notes (`kind: curated`) are short notes in my words with a link to the source, never copies.
-- Never deploy without the owner's go.
+- Never deploy without the owner's go. The live site stays Lumen with analytics: `npm run deploy` runs `site/check-deploy.mjs`, which stops on any other template or a build without the beacon, Search Console tag or share tags (needs the git-ignored `site/analytics.local.json`, see `docs/ANALYTICS_AND_SEO.md`). Never bypass it with a bare `gh-pages` call; new designs are stored, not deployed.
 
 ## Commands
 

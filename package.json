@@ -9,7 +9,8 @@
     "dev": "node site/build.mjs && node site/serve.mjs",
     "check:facts": "node site/check-facts.mjs",
     "check": "node site/build.mjs && node site/check-facts.mjs && node site/check-meta.mjs",
-    "deploy": "npm run check && gh-pages -d dist --dotfiles",
+    "deploy": "npm run check && node site/check-deploy.mjs && gh-pages -d dist --dotfiles",
+    "check:deploy": "node site/check-deploy.mjs",
     "build:hum": "node -e \"process.env.SITE_TEMPLATE='hum';import('./site/build.mjs')\"",
     "check:meta": "node site/check-meta.mjs",
     "og": "node site/render-og.mjs"

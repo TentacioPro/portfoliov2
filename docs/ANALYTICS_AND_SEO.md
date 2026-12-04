@@ -46,6 +46,10 @@ A new post without its own image falls back to `og/home.png`; run `npm run og` a
    - Upload `D:/career-notebook/discoverability/linkedin-banner.png` as the LinkedIn background photo.
    - Cloudflare shows visits within a few minutes of the first real visit.
 
+## Keeping Lumen live
+
+The live site is the Lumen template with analytics. `npm run deploy` runs `site/check-deploy.mjs` after the checks and stops if the build used another template (`SITE_TEMPLATE=hum`), if the built CSS is not Lumen's, or if the home page lost the beacon, the Search Console tag, the share tags or the Person JSON-LD. So a deploy from a checkout without `site/analytics.local.json`, or with Hum switched on, never replaces the site. Other designs stay where they are kept: Hum in `site/templates/hum` (locked, not deployable), every other design in the private `portfolio` repo. Switching the live template is an owner decision: change `LIVE` in `site/check-deploy.mjs` in the same commit. Check without deploying: `npm run check && npm run check:deploy`.
+
 ## Not counting your own visits
 
 Live since 4 Dec 2026 14:27 (gh-pages `2ca2797`); checked against the live site (opted-out browser loads no beacon, `?notrack=0` loads it again).
