@@ -48,6 +48,9 @@ A new post without its own image falls back to `og/home.png`; run `npm run og` a
 
 ## Not counting your own visits
 
+Live since 4 Dec 2026 14:27 (gh-pages `2ca2797`); checked against the live site (opted-out browser loads no beacon, `?notrack=0` loads it again).
+
+
 The beacon loads only on `abishek.pro` (never on localhost previews) and never in a browser you opted out. To opt a browser out, open this once in it:
 
 `https://abishek.pro/?notrack=1`
