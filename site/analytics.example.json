@@ -1,0 +1,4 @@
+{
+  "cloudflareToken": "paste the token from Cloudflare > Web Analytics > abishek.pro > Manage site (the value inside data-cf-beacon)",
+  "googleSiteVerification": "paste only the content value of the Search Console HTML tag"
+}

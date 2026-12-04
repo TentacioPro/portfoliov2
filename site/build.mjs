@@ -1,6 +1,6 @@
 // Static build: home, writing index, one page per post, feed, sitemap, 404.
 // node site/build.mjs  ->  dist/
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, copyFileSync, existsSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
@@ -12,6 +12,27 @@ const out = join(root, 'dist');
 const DOMAIN = process.env.SITE_DOMAIN ?? 'abishek.pro';
 const BASE = DOMAIN ? '/' : '/portfoliov2/';
 const ORIGIN = DOMAIN ? `https://${DOMAIN}` : 'https://tentaciopro.github.io';
+
+// ---------- analytics and search console (local, git-ignored) ----------
+// site/analytics.local.json: { "cloudflareToken": "...", "googleSiteVerification": "..." } (see site/analytics.example.json).
+// Env vars CF_BEACON_TOKEN and GOOGLE_SITE_VERIFICATION win over the file. Missing values leave a comment, so the build still works.
+const localCfg = (() => { const f = join(root, 'site/analytics.local.json'); try { return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; } catch (e) { console.warn(`analytics: ${f} is not valid JSON, ignored`); return {}; } })();
+const CF_TOKEN = (process.env.CF_BEACON_TOKEN ?? localCfg.cloudflareToken ?? '').trim();
+const GSC_CODE = (process.env.GOOGLE_SITE_VERIFICATION ?? localCfg.googleSiteVerification ?? '').trim();
+const safeToken = (v) => /^[A-Za-z0-9_-]+$/.test(v);
+if (CF_TOKEN && !safeToken(CF_TOKEN)) { console.error('analytics: cloudflareToken has unexpected characters'); process.exit(1); }
+if (GSC_CODE && !safeToken(GSC_CODE)) { console.error('analytics: googleSiteVerification has unexpected characters (paste only the content="..." value)'); process.exit(1); }
+const beacon = CF_TOKEN
+  ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>`
+  : '<!-- analytics: Cloudflare Web Analytics token not set (site/analytics.local.json) -->';
+const verification = GSC_CODE
+  ? `<meta name="google-site-verification" content="${GSC_CODE}">`
+  : '<!-- search console: verification code not set (site/analytics.local.json) -->';
+
+// ---------- share images (rendered by site/render-og.mjs into site/og/) ----------
+const ogDir = join(root, 'site/og');
+const OG = { width: 1200, height: 630 };
+const ogImage = (rel) => (existsSync(join(ogDir, rel)) ? rel : 'home.png');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -44,7 +65,9 @@ const T = JSON.parse(readFileSync(join(tdir, 'template.json'), 'utf8'));
 if (!T.styles.length) { console.error(`template "${TEMPLATE}": ${T.status}`); process.exit(1); }
 const fonts = T.fonts;
 
-function page({ title, description, path, body, here }) {
+function page({ title, description, path, body, here, type = 'website', image = 'home.png', imageAlt = C.site.shareAlt, published, jsonld = [], head = '', noindex = false }) {
+  const url = `${ORIGIN}${BASE}${path === '404.html' ? '' : path}`;
+  const img = `${ORIGIN}${BASE}og/${image}`;
   const nav = [
     ['work', `${BASE}#work`, 'work'],
     ['writing', `${BASE}writing/`, 'writing'],
@@ -56,11 +79,26 @@ function page({ title, description, path, body, here }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${ORIGIN}${BASE}${path}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <link rel="alternate" type="application/rss+xml" title="Writing" href="${BASE}feed.xml">
+<meta name="author" content="Abishek M">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="Abishek M">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta name="color-scheme" content="light dark">
+<meta property="og:image" content="${img}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="${OG.width}">
+<meta property="og:image:height" content="${OG.height}">
+<meta property="og:image:alt" content="${esc(imageAlt)}">
+${type === 'profile' ? '<meta property="profile:first_name" content="Abishek">\n<meta property="profile:last_name" content="M">\n' : ''}${type === 'article' ? `<meta property="article:published_time" content="${published}">\n<meta property="article:author" content="${ORIGIN}${BASE}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${img}">
+<meta name="twitter:image:alt" content="${esc(imageAlt)}">
+${head}${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>\n`).join('')}<meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 ${fonts}
 <link rel="stylesheet" href="${path === '404.html' ? BASE : '../'.repeat(path.split('/').filter(Boolean).length - (path.endsWith('.html') ? 1 : 0))}assets/site.css">
@@ -108,6 +146,7 @@ ${body}
   m.addEventListener('change', paint);
 })();
 </script>
+${beacon}
 </body>
 </html>
 `;
@@ -216,7 +255,7 @@ function home() {
     <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}">email me</a></p>
   </div>
 </section>`;
-  return page({ title: C.site.title, description: C.site.description, path: '', body, here: 'home' });
+  return page({ title: C.site.title, description: C.site.description, path: '', body, here: 'home', type: 'profile', jsonld: [C.person], head: `${verification}\n` });
 }
 
 function postRow(p, compact = false) {
@@ -322,7 +361,7 @@ function postPage(p) {
     ${pager}
   </footer>
 </article>`;
-    return page({ title: `${p.title}, Abishek M`, description: p.summary, path: `writing/${p.slug}/`, body, here: 'writing' });
+    return page(postMeta(p, body));
   }
 
   const others = notes.filter((n) => n !== p).slice(0, 3);
@@ -350,12 +389,28 @@ function postPage(p) {
     <p class="more"><a href="${BASE}writing/">all writing</a></p>
   </footer>
 </article>`;
-  return page({ title: `${p.title}, Abishek M`, description: p.summary, path: `writing/${p.slug}/`, body, here: 'writing' });
+  return page(postMeta(p, body));
+}
+
+function postMeta(p, body) {
+  const path = `writing/${p.slug}/`;
+  const image = ogImage(`writing/${p.slug}.png`);
+  return {
+    title: `${p.title}, Abishek M`, description: p.summary, path, body, here: 'writing',
+    type: 'article', published: p.date, image,
+    imageAlt: image === 'home.png' ? C.site.shareAlt : `${p.title}: ${p.kind === 'written' ? 'an essay' : 'a reading note'} by Abishek M, Applied AI Engineer.`,
+    jsonld: [{
+      '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary,
+      datePublished: p.date, url: `${ORIGIN}${BASE}${path}`, image: `${ORIGIN}${BASE}og/${image}`,
+      author: { '@type': 'Person', name: C.person.name, url: C.person.url },
+      ...(p.kind !== 'written' && p.link ? { isBasedOn: p.link } : {}),
+    }],
+  };
 }
 
 function notFound() {
   const body = `<section class="section section--first"><div class="container"><h1 class="page-head">nothing here</h1><p class="lead">That page moved or never existed. The <a href="${BASE}">home page</a> and <a href="${BASE}writing/">writing</a> are still here.</p></div></section>`;
-  return page({ title: 'Not found, Abishek M', description: 'Page not found.', path: '404.html', body });
+  return page({ title: 'Not found, Abishek M', description: 'This page moved or never existed. The home page and the writing on abishek.pro are still here.', path: '404.html', body, noindex: true });
 }
 
 function feed() {
@@ -372,11 +427,17 @@ for (const p of posts) write(`writing/${p.slug}/index.html`, postPage(p));
 write('404.html', notFound());
 write('feed.xml', feed());
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'writing/', ...posts.map((p) => `writing/${p.slug}/`)].map((u) => `<url><loc>${ORIGIN}${BASE}${u}</loc></url>`).join('')}</urlset>`);
+// Every public page; 404 stays out. lastmod for posts is the post date; home and writing take the newest post's.
+const newest = posts[0]?.date;
+const urls = [['', newest], ['writing/', newest], ...posts.map((p) => [`writing/${p.slug}/`, p.date])];
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${ORIGIN}${BASE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('.nojekyll', '');
 mkdirSync(join(out, 'assets'), { recursive: true });
 // site.css imports tokens.css and base.css (layer base) by relative URL.
 if (DOMAIN) writeFileSync(join(out, 'CNAME'), `${DOMAIN}
 `);
 for (const f of T.styles) copyFileSync(join(tdir, 'styles', f), join(out, 'assets', f));
+if (existsSync(ogDir)) cpSync(ogDir, join(out, 'og'), { recursive: true });
+else console.warn('og: site/og/ missing, share images will 404 (run npm run og)');
+console.log(`analytics: cloudflare ${CF_TOKEN ? 'on' : 'off (no token)'}, search console tag ${GSC_CODE ? 'on' : 'off (no code)'}`);
 console.log(`built ${posts.length} posts (template ${TEMPLATE}), ${posts.filter((p) => p.kind === 'written').length} essays -> dist/`);

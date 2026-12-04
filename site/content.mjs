@@ -3,13 +3,30 @@
 
 export const site = {
   name: 'Abishek M',
-  title: 'Abishek M, AI engineer building voice agents',
-  description: 'AI engineer in Chennai building real-time voice agents for Indian languages, and the tools, records and screens around them.',
+  // Search and share copy: D:/career-notebook/discoverability/portfolio.md (4 Dec 2026).
+  title: 'Abishek M · Applied AI Engineer, voice AI agents and MCP',
+  description: 'Applied AI engineer in Chennai building voice AI agents, MCP tool servers and FastAPI backends on Azure. Open to AI roles in any city in India or remote.',
+  url: 'https://abishek.pro/',
+  shareAlt: 'Abishek M, Applied AI Engineer: voice agents that listen in Tamil, with the call path caller, speech to text, agent drafts, state api, reply.',
   email: 'abishekmdev@gmail.com',
   links: [
     { label: 'github', href: 'https://github.com/TentacioPro' },
     { label: 'linkedin', href: 'https://www.linkedin.com/in/abishek-maharajan/' },
   ],
+};
+
+// Person structured data on the home page, so search engines tie the site, GitHub and LinkedIn to one person.
+export const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Abishek M',
+  jobTitle: 'Applied AI Engineer',
+  url: 'https://abishek.pro/',
+  email: 'mailto:abishekmdev@gmail.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
+  knowsAbout: ['Voice AI agents', 'Model Context Protocol', 'LangGraph', 'FastAPI', 'Python', 'Microsoft Azure', 'ElevenLabs', 'LiveKit', 'Sarvam', 'Conversational AI'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'St. Joseph’s Institute of Technology' },
+  sameAs: ['https://github.com/TentacioPro', 'https://www.linkedin.com/in/abishek-maharajan/'],
 };
 
 export const hero = {
