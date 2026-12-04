@@ -1,1 +1,23 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://abishek.pro/</loc></url><url><loc>https://abishek.pro/writing/</loc></url><url><loc>https://abishek.pro/writing/when-sari-is-not-yes/</loc></url><url><loc>https://abishek.pro/writing/from-agenticloop-to-markdown-state/</loc></url><url><loc>https://abishek.pro/writing/finding-a-link-by-what-i-remember/</loc></url><url><loc>https://abishek.pro/writing/agent-driven-interfaces/</loc></url><url><loc>https://abishek.pro/writing/agent-evals/</loc></url><url><loc>https://abishek.pro/writing/agentic-manual-testing/</loc></url><url><loc>https://abishek.pro/writing/browser-inference-litert/</loc></url><url><loc>https://abishek.pro/writing/build-gpt-from-scratch/</loc></url><url><loc>https://abishek.pro/writing/edge-ai-raspberry-pi/</loc></url><url><loc>https://abishek.pro/writing/effective-context-engineering/</loc></url><url><loc>https://abishek.pro/writing/first-run-the-tests/</loc></url><url><loc>https://abishek.pro/writing/harness-engineering/</loc></url><url><loc>https://abishek.pro/writing/harnesses-for-long-running-agents/</loc></url><url><loc>https://abishek.pro/writing/how-ai-images-work/</loc></url><url><loc>https://abishek.pro/writing/how-i-use-llms/</loc></url><url><loc>https://abishek.pro/writing/interactive-explanations/</loc></url><url><loc>https://abishek.pro/writing/maintainability-sensors/</loc></url><url><loc>https://abishek.pro/writing/stanford-agents-prompts-rag/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://abishek.pro/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://abishek.pro/writing/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://abishek.pro/writing/when-sari-is-not-yes/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://abishek.pro/writing/from-agenticloop-to-markdown-state/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://abishek.pro/writing/finding-a-link-by-what-i-remember/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/agent-driven-interfaces/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/agent-evals/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/agentic-manual-testing/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/browser-inference-litert/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/build-gpt-from-scratch/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/edge-ai-raspberry-pi/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/effective-context-engineering/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/first-run-the-tests/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/harness-engineering/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/harnesses-for-long-running-agents/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/how-ai-images-work/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/how-i-use-llms/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/interactive-explanations/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/maintainability-sensors/</loc><lastmod>2026-11-22</lastmod></url>
+<url><loc>https://abishek.pro/writing/stanford-agents-prompts-rag/</loc><lastmod>2026-11-22</lastmod></url>
+</urlset>
