@@ -6,7 +6,7 @@ Branch `seo-analytics` (worktree `D:/Job Hunt/portfoliov2-wt/seo`), cut from `de
 
 | Piece | Where | Notes |
 |---|---|---|
-| Cloudflare Web Analytics beacon | every page, end of `<body>` | token from `site/analytics.local.json` (`cloudflareToken`) or env `CF_BEACON_TOKEN`; without it the page carries an HTML comment and the build prints `cloudflare off` |
+| Cloudflare Web Analytics beacon | every page, end of `<body>`, only on the live host and not in opted-out browsers (see below) | token from `site/analytics.local.json` (`cloudflareToken`) or env `CF_BEACON_TOKEN`; without it the page carries an HTML comment and the build prints `cloudflare off` |
 | Google Search Console tag | home page `<head>` | `googleSiteVerification` in the same file, or env `GOOGLE_SITE_VERIFICATION` |
 | Title and description | every page | home copy from `D:/career-notebook/discoverability/portfolio.md` (in `site/content.mjs`) |
 | Canonical, `og:*`, `twitter:*` | every page | `og:type` profile on home, article on posts, website on `/writing/`; `og:image` 1200x630 with width, height and alt; `summary_large_image` |
@@ -45,6 +45,16 @@ A new post without its own image falls back to `og/home.png`; run `npm run og` a
    - LinkedIn: open linkedin.com/post-inspector, inspect `https://abishek.pro/` so LinkedIn drops its cached preview and shows the new card. Do the same for any post URL before you share it.
    - Upload `D:/career-notebook/discoverability/linkedin-banner.png` as the LinkedIn background photo.
    - Cloudflare shows visits within a few minutes of the first real visit.
+
+## Not counting your own visits
+
+The beacon loads only on `abishek.pro` (never on localhost previews) and never in a browser you opted out. To opt a browser out, open this once in it:
+
+`https://abishek.pro/?notrack=1`
+
+You get an alert, "Visits from this browser are no longer counted", and the `?notrack` part is removed from the address bar. The setting lives in that browser's storage, so do it once in each one you use: laptop Chrome (and any other laptop browser or profile), the phone browser, and the in-app browsers of LinkedIn, WhatsApp and Gmail on the phone, since links opened inside those apps use their own storage (open the link from inside the app, for example by sending it to yourself). To count a browser again: `https://abishek.pro/?notrack=0`. Clearing site data or using a private window resets it.
+
+Limits: Cloudflare Web Analytics keeps no IP addresses, so a whole Wi-Fi network can't be excluded, and other people on your Wi-Fi are counted like any visitor. Visits already recorded can't be removed afterwards; the dashboard filters (country, device, browser, path, referrer) are too coarse to pick out your own. The opt-out is the way, so set it on every device before you share links.
 
 ## Tagged links (UTM)
 

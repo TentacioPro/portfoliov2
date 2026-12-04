@@ -22,8 +22,31 @@ const GSC_CODE = (process.env.GOOGLE_SITE_VERIFICATION ?? localCfg.googleSiteVer
 const safeToken = (v) => /^[A-Za-z0-9_-]+$/.test(v);
 if (CF_TOKEN && !safeToken(CF_TOKEN)) { console.error('analytics: cloudflareToken has unexpected characters'); process.exit(1); }
 if (GSC_CODE && !safeToken(GSC_CODE)) { console.error('analytics: googleSiteVerification has unexpected characters (paste only the content="..." value)'); process.exit(1); }
+// The beacon loads only on the live host, and never in a browser the owner opted out:
+// open any page with ?notrack=1 once per browser (phone, laptop) to stop counting it, ?notrack=0 to count it again.
+// The flag lives in that browser's localStorage. Cloudflare Web Analytics stores no IPs, so a whole network can't be excluded.
+const LIVE_HOST = DOMAIN || 'tentaciopro.github.io';
 const beacon = CF_TOKEN
-  ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${CF_TOKEN}"}'></script>`
+  ? `<script>
+(function () {
+  var k = 'noanalytics', off = false;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has('notrack')) {
+      if (q.get('notrack') === '0') localStorage.removeItem(k); else localStorage.setItem(k, '1');
+      q.delete('notrack');
+      history.replaceState(null, '', location.pathname + (String(q) ? '?' + q : '') + location.hash);
+      alert(localStorage.getItem(k) === '1' ? 'Visits from this browser are no longer counted.' : 'Visits from this browser are counted again.');
+    }
+    off = localStorage.getItem(k) === '1';
+  } catch (e) {}
+  if (off || location.hostname !== '${LIVE_HOST}') return;
+  var s = document.createElement('script');
+  s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "${CF_TOKEN}"}');
+  document.body.appendChild(s);
+})();
+</script>`
   : '<!-- analytics: Cloudflare Web Analytics token not set (site/analytics.local.json) -->';
 const verification = GSC_CODE
   ? `<meta name="google-site-verification" content="${GSC_CODE}">`
