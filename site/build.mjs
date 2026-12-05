@@ -153,8 +153,8 @@ ${type === 'profile' ? '<meta property="profile:first_name" content="Abishek">\n
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${img}">
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
-${head}${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>\n`).join('')}<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+${head}${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>\n`).join('')}<meta name="color-scheme" content="light">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 ${fonts}
 <link rel="stylesheet" href="${path === '404.html' ? BASE : '../'.repeat(path.split('/').filter(Boolean).length - (path.endsWith('.html') ? 1 : 0))}assets/site.css">
 </head>
@@ -188,17 +188,16 @@ ${body}
 <script>
 (function () {
   var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
-  var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
-  function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
+  // Light for everyone by default; dark only when the visitor picks it (remembered in this browser).
+  var r = document.documentElement;
+  function cur() { return r.dataset.theme === 'dark' ? 'dark' : 'light'; }
   function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
-    var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';
-    if (n === sys) { delete r.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
-    else { r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} }
+    if (cur() === 'dark') { delete r.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { r.dataset.theme = 'dark'; try { localStorage.setItem('theme', 'dark'); } catch (e) {} }
     paint();
   });
-  m.addEventListener('change', paint);
 })();
 </script>
 ${beacon}
