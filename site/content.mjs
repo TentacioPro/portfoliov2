@@ -50,8 +50,8 @@ export const hero = {
 export const work = {
   head: 'work i shipped',
   rows: [
-    { name: 'Dental voice agents', for: 'A US dental-technology partner', what: 'For a US dental-technology partner: a front desk tested with real patients, an insurance caller and a $50-per-call coach.', years: '2025 to 26' },
-    { name: 'Document translator', for: 'HRMS, one signed client', what: 'Office files and PDFs translated with layouts intact.', years: '2026' },
+    { name: 'Dental voice agents', for: 'Dental clinics', what: 'A front desk that books, moves and cancels appointments, tested with real patients; an insurance caller that replaces manual follow ups; and a coach that scores practice calls.', years: '2025 to 26' },
+    { name: 'Document translator', for: 'The HR platform', what: 'Office files and PDFs translated with layouts intact, with cost limits per team.', years: '2026' },
     { name: 'Interview agents', for: 'The ATS', what: 'Phone screens graded by an LLM judge that quotes the candidate.', years: '2026' },
     { name: 'Applicant tracking system', for: 'cluBITS HRMS', what: 'The founder’s hiring flows, built end to end.', years: '2025 to 26' },
     { name: 'NammaKural Voice', for: 'Personal, Tamil civic grievances', what: 'LiveKit and Sarvam, tested on bad networks.', years: '2026', href: 'https://github.com/TentacioPro/voice-agent-architecture' },
