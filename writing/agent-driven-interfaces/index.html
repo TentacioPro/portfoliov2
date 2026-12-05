@@ -27,8 +27,8 @@
 <meta name="twitter:image" content="https://abishek.pro/og/writing/agent-driven-interfaces.png">
 <meta name="twitter:image:alt" content="A2UI for agent-driven interfaces: a reading note by Abishek M, Applied AI Engineer.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A2UI for agent-driven interfaces","description":"Let an agent describe an interface using a catalog the client knows how to render.","datePublished":"2026-11-22","url":"https://abishek.pro/writing/agent-driven-interfaces/","image":"https://abishek.pro/og/writing/agent-driven-interfaces.png","author":{"@type":"Person","name":"Abishek M","url":"https://abishek.pro/"},"isBasedOn":"https://developers.googleblog.com/introducing-a2ui-an-open-project-for-agent-driven-interfaces/"}</script>
-<meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="color-scheme" content="light">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
@@ -103,17 +103,16 @@
 <script>
 (function () {
   var b = document.querySelector('[data-theme-toggle]'); if (!b) return;
-  var r = document.documentElement, m = matchMedia('(prefers-color-scheme: dark)');
-  function cur() { return r.dataset.theme || (m.matches ? 'dark' : 'light'); }
+  // Light for everyone by default; dark only when the visitor picks it (remembered in this browser).
+  var r = document.documentElement;
+  function cur() { return r.dataset.theme === 'dark' ? 'dark' : 'light'; }
   function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
-    var n = cur() === 'dark' ? 'light' : 'dark', sys = m.matches ? 'dark' : 'light';
-    if (n === sys) { delete r.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
-    else { r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch (e) {} }
+    if (cur() === 'dark') { delete r.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { r.dataset.theme = 'dark'; try { localStorage.setItem('theme', 'dark'); } catch (e) {} }
     paint();
   });
-  m.addEventListener('change', paint);
 })();
 </script>
 <script>
