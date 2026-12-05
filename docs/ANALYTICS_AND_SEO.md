@@ -104,3 +104,9 @@ Cloudflare counts visits and pages but not clicks. GoatCounter (free for persona
 **Owner step:** sign up at goatcounter.com (you create the account), pick a site code such as `abishek`, and add `"goatcounterCode": "abishek"` to `site/analytics.local.json`. `npm run check` then prints `goatcounter on`. Like the Cloudflare beacon, it loads only on abishek.pro and never in a browser opted out with `?notrack=1`. The dashboard is at `https://<code>.goatcounter.com`.
 
 **Deployed 5 Dec 2026 ~14:00 IST** from `whatsapp-community` (gh-pages 7fbec73): WhatsApp section, GoatCounter (`abishek`) events, reworded work rows. Live checks: `/`, `/join/`, `/assets/whatsapp-qr.webp`, `/og/home.png` all 200; GoatCounter script on the home page. The branch is local only (push on the owner's word).
+
+## Baseline before sharing in the hackathon channel (5 Dec 2026, ~14:45 IST)
+
+GoatCounter, last 7 days: **4 real visits** (2 home, 2 writing), all Android phones in India, Chrome, referrer unknown; plus **1 agent test visit** (`utm_source=agent_test`, Windows) with one `community-seen` and one `community-reveal` event. Subtract the test row and those two events when comparing. End-to-end check passed: page views, UTM source (shown under Top referrers) and events all arrive within about 30 s.
+
+Share link for the channel: `https://abishek.pro/?utm_source=hackathon&utm_medium=community&utm_campaign=wispr` (source shows under Top referrers, campaign under Campaigns).
