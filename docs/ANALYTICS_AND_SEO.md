@@ -102,3 +102,5 @@ Cloudflare counts visits and pages but not clicks. GoatCounter (free for persona
 | `click-email` | clicked an email link |
 
 **Owner step:** sign up at goatcounter.com (you create the account), pick a site code such as `abishek`, and add `"goatcounterCode": "abishek"` to `site/analytics.local.json`. `npm run check` then prints `goatcounter on`. Like the Cloudflare beacon, it loads only on abishek.pro and never in a browser opted out with `?notrack=1`. The dashboard is at `https://<code>.goatcounter.com`.
+
+**Deployed 5 Dec 2026 ~14:00 IST** from `whatsapp-community` (gh-pages 2ca2797): WhatsApp section, GoatCounter (`abishek`) events, reworded work rows. Live checks: `/`, `/join/`, `/assets/whatsapp-qr.webp`, `/og/home.png` all 200; GoatCounter script on the home page. The branch is local only (push on the owner's word).
