@@ -88,7 +88,7 @@ Know the limits: the canonical tag points every tagged URL back to the clean one
 
 ## WhatsApp group section and event counts (branch `whatsapp-community`, 5 Dec 2026)
 
-The home page ends with "you read to the end": the Exploration with Abishek group, shown only after the visitor presses **show me the group** (a native `<details>`, so it works without script). The QR (`site/images/whatsapp-qr.svg`, made with segno) encodes `https://abishek.pro/join/`, a `noindex` page that loads the analytics, waits about a second and forwards to the invite in `site/content.mjs` (`community.invite`). Scans are counted as visits to `/join/`, and a reset WhatsApp link only changes that one line, not the printed QR.
+The home page ends with "you read to the end": the Exploration with Abishek group, shown only after the visitor presses **show me the group** (a native `<details>`, so it works without script). The QR is WhatsApp's own group QR (`site/images/whatsapp-qr.webp`, cropped from the owner's screenshot on 5 Dec), so a scan opens the group directly and is **not counted**; reveals and button clicks are. `https://abishek.pro/join/` is a `noindex` page that loads the analytics and forwards to the invite in `site/content.mjs` (`community.invite`): share that link in posts to count clicks. If the WhatsApp invite link is ever reset, replace both the invite and the QR image.
 
 Cloudflare counts visits and pages but not clicks. GoatCounter (free for personal sites, no cookies) counts these events too:
 
@@ -97,7 +97,7 @@ Cloudflare counts visits and pages but not clicks. GoatCounter (free for persona
 | `community-seen` | the section comes into view: the visitor reached the end of the page |
 | `community-reveal` | pressed show me the group |
 | `community-join` | clicked open in whatsapp |
-| `/join/` (page view) and `community-join-qr` | scanned the QR (page view), or used the fallback link there |
+| `/join/` (page view) and `community-join-qr` | opened the shareable abishek.pro/join/ link, or its fallback link |
 | `out-github.com`, `out-linkedin.com`, ... | clicked any link that leaves the site |
 | `click-email` | clicked an email link |
 

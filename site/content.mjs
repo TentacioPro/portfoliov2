@@ -94,8 +94,8 @@ export const path = {
 };
 
 // The WhatsApp group, the last section of the home page: a thank you for reading to the end.
-// invite = the group's chat.whatsapp.com link; qr = site/images/whatsapp-qr.svg, which points at abishek.pro/join/,
-// a page that counts the scan and forwards to invite (so a reset invite link only changes the line below).
+// invite = the group's chat.whatsapp.com link; qr = WhatsApp's own group QR (group info, QR code), cropped into site/images/.
+// If the invite link is ever reset, replace both. abishek.pro/join/ also forwards to invite: a counted link to share in posts.
 export const community = {
   name: 'Exploration with Abishek',
   head: 'you read to the end',
@@ -113,9 +113,9 @@ export const community = {
   welcome: 'If that sounds like your kind of corner of the internet, you are very welcome.',
   hint: 'A small thank you for reading this far.',
   button: 'show me the group',
-  reveal: 'Scan it with your phone, or open it here.',
+  reveal: 'Scan it with your phone camera, or open it here.',
   invite: 'https://chat.whatsapp.com/EE6Pzpci6wbFH2DbFDpW3P',
-  qr: 'whatsapp-qr.svg',
+  qr: 'whatsapp-qr.webp',
 };
 
 export const close = {

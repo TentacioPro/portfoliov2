@@ -232,7 +232,7 @@ function communitySection() {
       <details data-track-open="community-reveal">
       <summary class="btn btn--primary">${esc(K.button)}</summary>
       <div class="community__reveal">
-        <img class="community__qr" src="${BASE}assets/${esc(K.qr)}" width="220" height="220" alt="QR code that opens the ${esc(K.name)} WhatsApp group">
+        <img class="community__qr" src="${BASE}assets/${esc(K.qr)}" width="280" height="305" alt="WhatsApp QR code for the ${esc(K.name)} group">
         <p>${esc(K.reveal)}</p>
         <a class="btn btn--secondary" href="${esc(K.invite)}" rel="noopener" data-track="community-join">open in whatsapp</a>
       </div>
@@ -242,7 +242,7 @@ function communitySection() {
 </section>`;
 }
 
-// The QR points here: count the scan (both analytics load on this page), then forward to the invite.
+// abishek.pro/join/: a shareable, counted link to the group (both analytics load here), then forward to the invite.
 function joinPage() {
   const K = C.community;
   const body = `<section class="section section--first section--close"><div class="container close">
