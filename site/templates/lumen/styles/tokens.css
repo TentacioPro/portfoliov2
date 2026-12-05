@@ -19,6 +19,7 @@
   --font-display: "Instrument Serif", ui-serif, Georgia, serif; --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "Geist Mono", ui-monospace, monospace;
   --radius-card: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --color-qr-ground: oklch(100% 0 0); /* QR codes need a white quiet zone in both themes */
   --tracking-display: -0.015em; --display-weight: 400;
 }
 

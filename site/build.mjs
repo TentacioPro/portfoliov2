@@ -175,6 +175,48 @@ ${beacon}
 `;
 }
 
+// ---------- community (WhatsApp group) ----------
+// No script: choosing a reason or typing one makes the field valid, and CSS :has() shows the QR.
+// COMMUNITY_PREVIEW=1 renders it with a stand-in QR so the layout can be checked before the real link exists.
+const PREVIEW_COMMUNITY = process.env.COMMUNITY_PREVIEW === '1';
+const communityReady = () => {
+  const K = C.community;
+  return K && ((K.invite && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(K.invite) && existsSync(join(root, 'site/images', K.qr))) || PREVIEW_COMMUNITY);
+};
+function communitySection() {
+  const K = C.community;
+  if (!communityReady()) { console.log('community: invite or QR not set, section left out'); return ''; }
+  const href = K.invite || '#community';
+  const qr = K.invite ? `<img class="community__qr" src="${BASE}assets/${esc(K.qr)}" width="220" height="220" alt="QR code to join the WhatsApp group" loading="lazy">`
+    : '<div class="community__qr community__qr--stand-in" role="img" aria-label="QR code stand-in">qr</div>';
+  return `<section class="section" id="community" aria-labelledby="community-h">
+  <div class="container community">
+    <div class="community__text">
+      <h2 id="community-h">${esc(K.head)}</h2>
+      <p class="lead">${esc(K.line)}</p>
+      <dl class="rows">
+        ${K.rules.map(([t, d]) => `<div class="row"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}
+      </dl>
+    </div>
+    <div class="community__gate well">
+      <fieldset class="community__ask">
+        <legend>${esc(K.ask)}</legend>
+        <div class="community__choices">
+          ${K.choices.map((c, i) => `<label class="chip"><input type="radio" name="why" value="${esc(c)}" id="why-${i}"><span>${esc(c)}</span></label>`).join('')}
+        </div>
+        <label class="community__own"><span>${esc(K.own)}</span><input type="text" name="why-own" required minlength="3" maxlength="80" autocomplete="off" placeholder="I want to read more about…"></label>
+      </fieldset>
+      <div class="community__reveal" aria-live="polite">
+        ${qr}
+        <p>${esc(K.reveal)}</p>
+        <a class="btn btn--primary" href="${href}" rel="noopener">open in whatsapp</a>
+      </div>
+    </div>
+  </div>
+</section>
+`;
+}
+
 // ---------- home ----------
 function home() {
   const H = C.hero;
@@ -260,6 +302,7 @@ function home() {
   </div>
 </section>
 
+${communitySection()}
 <section class="section section--band" aria-labelledby="path-h">
   <div class="container">
     <h2 id="path-h">${esc(C.path.head)}</h2>
@@ -461,6 +504,7 @@ if (DOMAIN) writeFileSync(join(out, 'CNAME'), `${DOMAIN}
 `);
 for (const f of T.styles) copyFileSync(join(tdir, 'styles', f), join(out, 'assets', f));
 if (existsSync(ogDir)) cpSync(ogDir, join(out, 'og'), { recursive: true });
+if (C.community?.invite && existsSync(join(root, 'site/images', C.community.qr))) copyFileSync(join(root, 'site/images', C.community.qr), join(out, 'assets', C.community.qr));
 else console.warn('og: site/og/ missing, share images will 404 (run npm run og)');
 console.log(`analytics: cloudflare ${CF_TOKEN ? 'on' : 'off (no token)'}, search console tag ${GSC_CODE ? 'on' : 'off (no code)'}`);
 console.log(`built ${posts.length} posts (template ${TEMPLATE}), ${posts.filter((p) => p.kind === 'written').length} essays -> dist/`);

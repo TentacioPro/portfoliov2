@@ -93,6 +93,24 @@ export const path = {
   ],
 };
 
+// The WhatsApp group. The section stays out of the build until invite and the QR file are both set:
+// invite = the group's chat.whatsapp.com link; qr = the QR image saved from WhatsApp (group info, invite via link, QR code) into site/images/.
+export const community = {
+  head: 'what i read, shared',
+  line: 'A WhatsApp group where I pass on the best of what I read and watch. Mostly tech and AI, sometimes life and philosophy.',
+  rules: [
+    ['Knowledge only', 'Links and short notes on them. No job posts, no selling, no promotions.'],
+    ['Free, always', 'I run it out of goodwill. Nothing is asked of you.'],
+    ['Quiet by design', 'A few posts a week. Leave any time.'],
+  ],
+  ask: 'What brings you here?',
+  choices: ['keep up with AI', 'learn tech', 'the occasional life idea'],
+  own: 'or say it in your own words',
+  reveal: 'Scan with your phone, or open the link on it.',
+  invite: '',
+  qr: 'whatsapp-qr.png',
+};
+
 export const close = {
   head: 'hiring for voice ai?',
   line: 'Available now, anywhere in India or remote.',
