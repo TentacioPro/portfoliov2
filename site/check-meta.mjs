@@ -23,7 +23,7 @@ if (!readFileSync(join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${ORIGIN}
 
 for (const f of pages) {
   const html = readFileSync(f, 'utf8');
-  const is404 = f.endsWith('404.html');
+  const is404 = f.endsWith('404.html') || /[\\/]join[\\/]index\.html$/.test(f); // pages kept out of search: 404 and the WhatsApp redirect
   if (!/<title>[^<]{10,}<\/title>/.test(html)) miss(f, 'title');
   const desc = attr(html, /<meta name="description" content="([^"]*)"/);
   if (!desc || desc.length < 50 || desc.length > 170) miss(f, `description length ${desc?.length ?? 0}`);

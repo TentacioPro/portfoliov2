@@ -93,22 +93,23 @@ export const path = {
   ],
 };
 
-// The WhatsApp group. The section stays out of the build until invite and the QR file are both set:
-// invite = the group's chat.whatsapp.com link; qr = the QR image saved from WhatsApp (group info, invite via link, QR code) into site/images/.
+// The WhatsApp group, the last section of the home page: a thank you for reading to the end.
+// invite = the group's chat.whatsapp.com link; qr = site/images/whatsapp-qr.svg, which points at abishek.pro/join/,
+// a page that counts the scan and forwards to invite (so a reset invite link only changes the line below).
 export const community = {
-  head: 'what i read, shared',
-  line: 'A WhatsApp group where I pass on the best of what I read and watch. Mostly tech and AI, sometimes life and philosophy.',
+  name: 'Exploration with Abishek',
+  head: 'you read to the end',
+  line: 'So here is something extra. Exploration with Abishek is a WhatsApp group where I pass on the best of what I read and watch: mostly tech and AI, sometimes life and philosophy.',
   rules: [
     ['Knowledge only', 'Links and short notes on them. No job posts, no selling, no promotions.'],
     ['Free, always', 'I run it out of goodwill. Nothing is asked of you.'],
     ['Quiet by design', 'A few posts a week. Leave any time.'],
   ],
-  ask: 'What brings you here?',
-  choices: ['keep up with AI', 'learn tech', 'the occasional life idea'],
-  own: 'or say it in your own words',
-  reveal: 'Scan with your phone, or open the link on it.',
-  invite: '',
-  qr: 'whatsapp-qr.png',
+  hint: 'A small thank you for reading this far.',
+  button: 'show me the group',
+  reveal: 'Scan it with your phone, or open it here.',
+  invite: 'https://chat.whatsapp.com/EE6Pzpci6wbFH2DbFDpW3P',
+  qr: 'whatsapp-qr.svg',
 };
 
 export const close = {

@@ -19,14 +19,17 @@ const ORIGIN = DOMAIN ? `https://${DOMAIN}` : 'https://tentaciopro.github.io';
 const localCfg = (() => { const f = join(root, 'site/analytics.local.json'); try { return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; } catch (e) { console.warn(`analytics: ${f} is not valid JSON, ignored`); return {}; } })();
 const CF_TOKEN = (process.env.CF_BEACON_TOKEN ?? localCfg.cloudflareToken ?? '').trim();
 const GSC_CODE = (process.env.GOOGLE_SITE_VERIFICATION ?? localCfg.googleSiteVerification ?? '').trim();
+// GoatCounter counts events Cloudflare can't: link clicks, the WhatsApp reveal, reading to the end. Site code = the part before .goatcounter.com.
+const GC_CODE = (process.env.GOATCOUNTER_CODE ?? localCfg.goatcounterCode ?? '').trim();
 const safeToken = (v) => /^[A-Za-z0-9_-]+$/.test(v);
 if (CF_TOKEN && !safeToken(CF_TOKEN)) { console.error('analytics: cloudflareToken has unexpected characters'); process.exit(1); }
+if (GC_CODE && !safeToken(GC_CODE)) { console.error('analytics: goatcounterCode has unexpected characters (only the site code, e.g. abishek)'); process.exit(1); }
 if (GSC_CODE && !safeToken(GSC_CODE)) { console.error('analytics: googleSiteVerification has unexpected characters (paste only the content="..." value)'); process.exit(1); }
 // The beacon loads only on the live host, and never in a browser the owner opted out:
 // open any page with ?notrack=1 once per browser (phone, laptop) to stop counting it, ?notrack=0 to count it again.
 // The flag lives in that browser's localStorage. Cloudflare Web Analytics stores no IPs, so a whole network can't be excluded.
 const LIVE_HOST = DOMAIN || 'tentaciopro.github.io';
-const beacon = CF_TOKEN
+const beacon = (CF_TOKEN || GC_CODE)
   ? `<script>
 (function () {
   var k = 'noanalytics', off = false;
@@ -41,13 +44,42 @@ const beacon = CF_TOKEN
     off = localStorage.getItem(k) === '1';
   } catch (e) {}
   if (off || location.hostname !== '${LIVE_HOST}') return;
-  var s = document.createElement('script');
+  ${CF_TOKEN ? `var s = document.createElement('script');
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', '{"token": "${CF_TOKEN}"}');
-  document.body.appendChild(s);
+  document.body.appendChild(s);` : ''}
+  ${GC_CODE ? `var g = document.createElement('script');
+  g.async = true; g.src = 'https://gc.zgo.at/count.js';
+  g.setAttribute('data-goatcounter', 'https://${GC_CODE}.goatcounter.com/count');
+  document.body.appendChild(g);` : ''}
+})();
+</script>
+<script>
+// Events for GoatCounter (a no-op when it isn't loaded): outbound links, email, data-track links, data-track-open details, data-track-seen sections.
+(function () {
+  function ev(name, title, n) {
+    var g = window.goatcounter;
+    if (g && g.count) g.count({ path: name, title: title || name, event: true });
+    else if ((n || 0) < 30) setTimeout(function () { ev(name, title, (n || 0) + 1); }, 500); // count.js loads async: wait up to 15 s
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var t = a.getAttribute('data-track'), h = a.getAttribute('href');
+    if (t) ev(t, a.href);
+    else if (/^mailto:/.test(h)) ev('click-email');
+    else if (/^https?:/.test(h) && a.host !== location.host) ev('out-' + a.host.replace(/^www\./, ''), a.href);
+  });
+  document.querySelectorAll('details[data-track-open]').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) ev(d.getAttribute('data-track-open')); });
+  });
+  var s = document.querySelector('[data-track-seen]');
+  if (s && 'IntersectionObserver' in window) {
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ev(s.getAttribute('data-track-seen')); o.disconnect(); } }, { threshold: 0.4 });
+    o.observe(s);
+  }
 })();
 </script>`
-  : '<!-- analytics: Cloudflare Web Analytics token not set (site/analytics.local.json) -->';
+  : '<!-- analytics: Cloudflare and GoatCounter not set (site/analytics.local.json) -->';
 const verification = GSC_CODE
   ? `<meta name="google-site-verification" content="${GSC_CODE}">`
   : '<!-- search console: verification code not set (site/analytics.local.json) -->';
@@ -176,20 +208,15 @@ ${beacon}
 }
 
 // ---------- community (WhatsApp group) ----------
-// No script: choosing a reason or typing one makes the field valid, and CSS :has() shows the QR.
-// COMMUNITY_PREVIEW=1 renders it with a stand-in QR so the layout can be checked before the real link exists.
-const PREVIEW_COMMUNITY = process.env.COMMUNITY_PREVIEW === '1';
-const communityReady = () => {
-  const K = C.community;
-  return K && ((K.invite && /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(K.invite) && existsSync(join(root, 'site/images', K.qr))) || PREVIEW_COMMUNITY);
-};
+// The last home section. A native <details> button reveals the QR and the invite link, so it works without script;
+// the event script above counts reaching the section, opening it and clicking through. Left out until invite and QR exist.
+const INVITE_RE = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/;
+const communityReady = () => { const K = C.community; return !!(K && INVITE_RE.test(K.invite || '') && existsSync(join(root, 'site/images', K.qr))); };
 function communitySection() {
   const K = C.community;
   if (!communityReady()) { console.log('community: invite or QR not set, section left out'); return ''; }
-  const href = K.invite || '#community';
-  const qr = K.invite ? `<img class="community__qr" src="${BASE}assets/${esc(K.qr)}" width="220" height="220" alt="QR code to join the WhatsApp group" loading="lazy">`
-    : '<div class="community__qr community__qr--stand-in" role="img" aria-label="QR code stand-in">qr</div>';
-  return `<section class="section" id="community" aria-labelledby="community-h">
+  return `
+<section class="section section--band section--community" id="community" aria-labelledby="community-h" data-track-seen="community-seen">
   <div class="container community">
     <div class="community__text">
       <h2 id="community-h">${esc(K.head)}</h2>
@@ -198,23 +225,30 @@ function communitySection() {
         ${K.rules.map(([t, d]) => `<div class="row"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}
       </dl>
     </div>
-    <div class="community__gate well">
-      <fieldset class="community__ask">
-        <legend>${esc(K.ask)}</legend>
-        <div class="community__choices">
-          ${K.choices.map((c, i) => `<label class="chip"><input type="radio" name="why" value="${esc(c)}" id="why-${i}"><span>${esc(c)}</span></label>`).join('')}
-        </div>
-        <label class="community__own"><span>${esc(K.own)}</span><input type="text" name="why-own" required minlength="3" maxlength="80" autocomplete="off" placeholder="I want to read more about…"></label>
-      </fieldset>
-      <div class="community__reveal" aria-live="polite">
-        ${qr}
+    <div class="community__gate">
+      <p class="community__hint">${esc(K.hint)}</p>
+      <details data-track-open="community-reveal">
+      <summary class="btn btn--primary">${esc(K.button)}</summary>
+      <div class="community__reveal">
+        <img class="community__qr" src="${BASE}assets/${esc(K.qr)}" width="220" height="220" alt="QR code that opens the ${esc(K.name)} WhatsApp group">
         <p>${esc(K.reveal)}</p>
-        <a class="btn btn--primary" href="${href}" rel="noopener">open in whatsapp</a>
+        <a class="btn btn--secondary" href="${esc(K.invite)}" rel="noopener" data-track="community-join">open in whatsapp</a>
       </div>
+      </details>
     </div>
   </div>
-</section>
-`;
+</section>`;
+}
+
+// The QR points here: count the scan (both analytics load on this page), then forward to the invite.
+function joinPage() {
+  const K = C.community;
+  const body = `<section class="section section--first section--close"><div class="container close">
+    <h1 class="page-head">opening whatsapp</h1>
+    <p class="lead">Taking you to ${esc(K.name)}. If nothing happens, <a href="${esc(K.invite)}" data-track="community-join-qr">open the group here</a>.</p>
+  </div></section>
+<script>addEventListener('load', function () { setTimeout(function () { location.replace(${JSON.stringify(K.invite)}); }, 1200); });</script>`;
+  return page({ title: `${K.name} · WhatsApp group`, description: 'Taking you to Exploration with Abishek, a free WhatsApp group for sharing what I read on tech, AI and life.', path: 'join/', body, here: 'join', noindex: true, head: `<meta http-equiv="refresh" content="5;url=${esc(K.invite)}">\n` });
 }
 
 // ---------- home ----------
@@ -302,7 +336,6 @@ function home() {
   </div>
 </section>
 
-${communitySection()}
 <section class="section section--band" aria-labelledby="path-h">
   <div class="container">
     <h2 id="path-h">${esc(C.path.head)}</h2>
@@ -320,7 +353,7 @@ ${communitySection()}
     <p class="lead">${esc(C.close.line)}</p>
     <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}">email me</a></p>
   </div>
-</section>`;
+</section>${communitySection()}`;
   return page({ title: C.site.title, description: C.site.description, path: '', body, here: 'home', type: 'profile', jsonld: [C.person], head: `${verification}\n` });
 }
 
@@ -504,7 +537,7 @@ if (DOMAIN) writeFileSync(join(out, 'CNAME'), `${DOMAIN}
 `);
 for (const f of T.styles) copyFileSync(join(tdir, 'styles', f), join(out, 'assets', f));
 if (existsSync(ogDir)) cpSync(ogDir, join(out, 'og'), { recursive: true });
-if (C.community?.invite && existsSync(join(root, 'site/images', C.community.qr))) copyFileSync(join(root, 'site/images', C.community.qr), join(out, 'assets', C.community.qr));
+if (communityReady()) { copyFileSync(join(root, 'site/images', C.community.qr), join(out, 'assets', C.community.qr)); write('join/index.html', joinPage()); }
 else console.warn('og: site/og/ missing, share images will 404 (run npm run og)');
-console.log(`analytics: cloudflare ${CF_TOKEN ? 'on' : 'off (no token)'}, search console tag ${GSC_CODE ? 'on' : 'off (no code)'}`);
+console.log(`analytics: cloudflare ${CF_TOKEN ? 'on' : 'off (no token)'}, goatcounter ${GC_CODE ? 'on' : 'off (no code)'}, search console tag ${GSC_CODE ? 'on' : 'off (no code)'}`);
 console.log(`built ${posts.length} posts (template ${TEMPLATE}), ${posts.filter((p) => p.kind === 'written').length} essays -> dist/`);

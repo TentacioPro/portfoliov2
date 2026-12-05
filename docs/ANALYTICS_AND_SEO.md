@@ -85,3 +85,20 @@ Know the limits: the canonical tag points every tagged URL back to the clean one
 
 - `npm run check`: build ok, facts pass (19 files, 2 ledgers), meta pass (21 pages, 20 sitemap URLs).
 - With test values in `analytics.local.json`: the beacon appears on every page and the verification tag on the home page only; a token with a space or quote stops the build. The test file was deleted.
+
+## WhatsApp group section and event counts (branch `whatsapp-community`, 5 Dec 2026)
+
+The home page ends with "you read to the end": the Exploration with Abishek group, shown only after the visitor presses **show me the group** (a native `<details>`, so it works without script). The QR (`site/images/whatsapp-qr.svg`, made with segno) encodes `https://abishek.pro/join/`, a `noindex` page that loads the analytics, waits about a second and forwards to the invite in `site/content.mjs` (`community.invite`). Scans are counted as visits to `/join/`, and a reset WhatsApp link only changes that one line, not the printed QR.
+
+Cloudflare counts visits and pages but not clicks. GoatCounter (free for personal sites, no cookies) counts these events too:
+
+| Event | When |
+|---|---|
+| `community-seen` | the section comes into view: the visitor reached the end of the page |
+| `community-reveal` | pressed show me the group |
+| `community-join` | clicked open in whatsapp |
+| `/join/` (page view) and `community-join-qr` | scanned the QR (page view), or used the fallback link there |
+| `out-github.com`, `out-linkedin.com`, ... | clicked any link that leaves the site |
+| `click-email` | clicked an email link |
+
+**Owner step:** sign up at goatcounter.com (you create the account), pick a site code such as `abishek`, and add `"goatcounterCode": "abishek"` to `site/analytics.local.json`. `npm run check` then prints `goatcounter on`. Like the Cloudflare beacon, it loads only on abishek.pro and never in a browser opted out with `?notrack=1`. The dashboard is at `https://<code>.goatcounter.com`.

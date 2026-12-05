@@ -1,4 +1,5 @@
 {
   "cloudflareToken": "paste the token from Cloudflare > Web Analytics > abishek.pro > Manage site (the value inside data-cf-beacon)",
+  "goatcounterCode": "your GoatCounter site code, the part before .goatcounter.com (events: link clicks, WhatsApp reveal, reading to the end)",
   "googleSiteVerification": "paste only the content value of the Search Console HTML tag"
 }
