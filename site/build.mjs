@@ -221,9 +221,11 @@ function communitySection() {
     <div class="community__text">
       <h2 id="community-h">${esc(K.head)}</h2>
       <p class="lead">${esc(K.line)}</p>
-      <dl class="rows">
-        ${K.rules.map(([t, d]) => `<div class="row"><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}
-      </dl>
+      <div class="community__terms">
+        <div><h3>what it is</h3><ul>${K.is.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        <div><h3>what it isn't</h3><ul>${K.isnt.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+      </div>
+      <p class="community__welcome">${esc(K.welcome)}</p>
     </div>
     <div class="community__gate">
       <p class="community__hint">${esc(K.hint)}</p>

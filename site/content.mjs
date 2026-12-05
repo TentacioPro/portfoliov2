@@ -100,11 +100,17 @@ export const community = {
   name: 'Exploration with Abishek',
   head: 'you read to the end',
   line: 'So here is something extra. Exploration with Abishek is a WhatsApp group where I pass on the best of what I read and watch: mostly tech and AI, sometimes life and philosophy.',
-  rules: [
-    ['Knowledge only', 'Links and short notes on them. No job posts, no selling, no promotions.'],
-    ['Free, always', 'I run it out of goodwill. Nothing is asked of you.'],
-    ['Quiet by design', 'A few posts a week. Leave any time.'],
+  is: [
+    'A place where I share what I read, watch and learn, each with a line on why it is worth your time.',
+    'Free, run out of goodwill. Nothing is sold here and nothing is asked of you.',
+    'Quiet: a few posts a week. Questions and good finds shared back are welcome.',
   ],
+  isnt: [
+    'A job board or referral channel. Please keep openings and referral requests out of it.',
+    'A place for promotions, selling or links to your own products.',
+    'A help desk. I may not reply to every message, and it is never personal.',
+  ],
+  welcome: 'If that sounds like your kind of corner of the internet, you are very welcome.',
   hint: 'A small thank you for reading this far.',
   button: 'show me the group',
   reveal: 'Scan it with your phone, or open it here.',
