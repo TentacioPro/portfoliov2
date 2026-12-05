@@ -134,6 +134,35 @@
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', '{"token": "cf279b03c65042938b4d4439c29fadf6"}');
   document.body.appendChild(s);
+  var g = document.createElement('script');
+  g.async = true; g.src = 'https://gc.zgo.at/count.js';
+  g.setAttribute('data-goatcounter', 'https://abishek.goatcounter.com/count');
+  document.body.appendChild(g);
+})();
+</script>
+<script>
+// Events for GoatCounter (a no-op when it isn't loaded): outbound links, email, data-track links, data-track-open details, data-track-seen sections.
+(function () {
+  function ev(name, title, n) {
+    var g = window.goatcounter;
+    if (g && g.count) g.count({ path: name, title: title || name, event: true });
+    else if ((n || 0) < 30) setTimeout(function () { ev(name, title, (n || 0) + 1); }, 500); // count.js loads async: wait up to 15 s
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var t = a.getAttribute('data-track'), h = a.getAttribute('href');
+    if (t) ev(t, a.href);
+    else if (/^mailto:/.test(h)) ev('click-email');
+    else if (/^https?:/.test(h) && a.host !== location.host) ev('out-' + a.host.replace(/^www./, ''), a.href);
+  });
+  document.querySelectorAll('details[data-track-open]').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) ev(d.getAttribute('data-track-open')); });
+  });
+  var s = document.querySelector('[data-track-seen]');
+  if (s && 'IntersectionObserver' in window) {
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ev(s.getAttribute('data-track-seen')); o.disconnect(); } }, { threshold: 0.4 });
+    o.observe(s);
+  }
 })();
 </script>
 </body>

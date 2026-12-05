@@ -83,7 +83,7 @@
     <table class="index">
       <thead><tr><th scope="col">project</th><th scope="col">what it does</th><th scope="col" class="num">year</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Dental voice agents</th><td>For a US dental-technology partner: a front desk tested with real patients, an insurance caller and a $50-per-call coach.</td><td class="num">2025 to 26</td></tr><tr><th scope="row">Document translator</th><td>Office files and PDFs translated with layouts intact.</td><td class="num">2026</td></tr><tr><th scope="row">Interview agents</th><td>Phone screens graded by an LLM judge that quotes the candidate.</td><td class="num">2026</td></tr><tr><th scope="row">Applicant tracking system</th><td>The founder’s hiring flows, built end to end.</td><td class="num">2025 to 26</td></tr><tr><th scope="row"><a href="https://github.com/TentacioPro/voice-agent-architecture">NammaKural Voice</a></th><td>LiveKit and Sarvam, tested on bad networks.</td><td class="num">2026</td></tr>
+        <tr><th scope="row">Dental voice agents</th><td>A front desk that books, moves and cancels appointments, tested with real patients; an insurance caller that replaces manual follow ups; and a coach that scores practice calls.</td><td class="num">2025 to 26</td></tr><tr><th scope="row">Document translator</th><td>Office files and PDFs translated with layouts intact, with cost limits per team.</td><td class="num">2026</td></tr><tr><th scope="row">Interview agents</th><td>Phone screens graded by an LLM judge that quotes the candidate.</td><td class="num">2026</td></tr><tr><th scope="row">Applicant tracking system</th><td>The founder’s hiring flows, built end to end.</td><td class="num">2025 to 26</td></tr><tr><th scope="row"><a href="https://github.com/TentacioPro/voice-agent-architecture">NammaKural Voice</a></th><td>LiveKit and Sarvam, tested on bad networks.</td><td class="num">2026</td></tr>
       </tbody>
     </table>
   </div>
@@ -145,6 +145,30 @@
     <p class="actions"><a class="btn btn--primary" href="mailto:abishekmdev@gmail.com">email me</a></p>
   </div>
 </section>
+<section class="section section--band section--community" id="community" aria-labelledby="community-h" data-track-seen="community-seen">
+  <div class="container community">
+    <div class="community__text">
+      <h2 id="community-h">you read to the end</h2>
+      <p class="lead">So here is something extra. Exploration with Abishek is a WhatsApp group where I pass on the best of what I read and watch: mostly tech and AI, sometimes life and philosophy.</p>
+      <div class="community__terms">
+        <div><h3>what it is</h3><ul><li>A place where I share what I read, watch and learn, each with a line on why it is worth your time.</li><li>Free, run out of goodwill. Nothing is sold here and nothing is asked of you.</li><li>Quiet: a few posts a week. Questions and good finds shared back are welcome.</li></ul></div>
+        <div><h3>what it isn't</h3><ul><li>A job board or referral channel. Please keep openings and referral requests out of it.</li><li>A place for promotions, selling or links to your own products.</li><li>A help desk. I may not reply to every message, and it is never personal.</li></ul></div>
+      </div>
+      <p class="community__welcome">If that sounds like your kind of corner of the internet, you are very welcome.</p>
+    </div>
+    <div class="community__gate">
+      <p class="community__hint">A small thank you for reading this far.</p>
+      <details data-track-open="community-reveal">
+      <summary class="btn btn--primary">show me the group</summary>
+      <div class="community__reveal">
+        <img class="community__qr" src="/assets/whatsapp-qr.webp" width="280" height="305" alt="WhatsApp QR code for the Exploration with Abishek group">
+        <p>Scan it with your phone camera, or open it here.</p>
+        <a class="btn btn--secondary" href="https://chat.whatsapp.com/EE6Pzpci6wbFH2DbFDpW3P" rel="noopener" data-track="community-join">open in whatsapp</a>
+      </div>
+      </details>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="foot">
   <div class="container foot__row">
@@ -190,6 +214,35 @@
   s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon', '{"token": "cf279b03c65042938b4d4439c29fadf6"}');
   document.body.appendChild(s);
+  var g = document.createElement('script');
+  g.async = true; g.src = 'https://gc.zgo.at/count.js';
+  g.setAttribute('data-goatcounter', 'https://abishek.goatcounter.com/count');
+  document.body.appendChild(g);
+})();
+</script>
+<script>
+// Events for GoatCounter (a no-op when it isn't loaded): outbound links, email, data-track links, data-track-open details, data-track-seen sections.
+(function () {
+  function ev(name, title, n) {
+    var g = window.goatcounter;
+    if (g && g.count) g.count({ path: name, title: title || name, event: true });
+    else if ((n || 0) < 30) setTimeout(function () { ev(name, title, (n || 0) + 1); }, 500); // count.js loads async: wait up to 15 s
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var t = a.getAttribute('data-track'), h = a.getAttribute('href');
+    if (t) ev(t, a.href);
+    else if (/^mailto:/.test(h)) ev('click-email');
+    else if (/^https?:/.test(h) && a.host !== location.host) ev('out-' + a.host.replace(/^www./, ''), a.href);
+  });
+  document.querySelectorAll('details[data-track-open]').forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) ev(d.getAttribute('data-track-open')); });
+  });
+  var s = document.querySelector('[data-track-seen]');
+  if (s && 'IntersectionObserver' in window) {
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ev(s.getAttribute('data-track-seen')); o.disconnect(); } }, { threshold: 0.4 });
+    o.observe(s);
+  }
 })();
 </script>
 </body>
