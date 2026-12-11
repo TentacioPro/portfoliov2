@@ -5,6 +5,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import * as C from './content.mjs';
+import * as V from './visuals.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
@@ -167,6 +168,7 @@ ${fonts}
       <ul class="nav__links">
         ${nav.map(([k, href, label]) => `<li><a href="${href}"${here === k ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}
         <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark<span class="theme-toggle__mode"> mode</span></button></li>
+        ${C.site.links.filter((l) => V.navIcons[l.label]).map((l) => `<li><a class="nav__icon" href="${l.href}" aria-label="${l.label === 'github' ? 'GitHub' : 'LinkedIn'}">${V.navIcons[l.label]}</a></li>`).join('')}
         <li><a class="btn btn--secondary btn--small" href="mailto:${C.site.email}">email</a></li>
       </ul>
     </nav>
@@ -200,6 +202,7 @@ ${body}
   });
 })();
 </script>
+<script>${V.motionScript}</script>
 ${beacon}
 </body>
 </html>
@@ -304,12 +307,9 @@ function home() {
 <section class="section" id="work" aria-labelledby="work-h">
   <div class="container">
     <h2 id="work-h">${esc(C.work.head)}</h2>
-    <table class="index">
-      <thead><tr><th scope="col">project</th><th scope="col">what it does</th><th scope="col" class="num">year</th></tr></thead>
-      <tbody>
-        ${C.work.rows.map((r) => `<tr><th scope="row">${r.href ? `<a href="${r.href}">${esc(r.name)}</a>` : esc(r.name)}</th><td>${esc(r.what)}</td><td class="num">${esc(r.years)}</td></tr>`).join('')}
-      </tbody>
-    </table>
+    <ol class="works">
+      ${C.work.rows.map((r) => `<li class="work">${V.workFigures[r.name] ? `<figure class="work__fig well blueprint">${V.workFigures[r.name]}</figure>` : '<span></span>'}<div><h3 class="work__name">${r.href ? `<a href="${r.href}">${esc(r.name)}</a>` : esc(r.name)}</h3><p class="work__text">${esc(r.what)}</p></div><span class="work__year">${esc(r.years)}</span></li>`).join('\n      ')}
+    </ol>
   </div>
 </section>
 
@@ -317,7 +317,7 @@ function home() {
   <div class="container">
     <h2 id="fig-h">${esc(C.figures.head)}</h2>
     <dl class="figures">
-      ${C.figures.items.map((f) => `<div class="figure-cell"><dt>${esc(f.label)}</dt><dd><span class="figure-value">${esc(f.value)}</span> <span class="readout">${esc(f.unit)}</span></dd></div>`).join('')}
+      ${C.figures.items.map((f) => `<div class="figure-cell"><dt>${esc(f.label)}</dt><dd><span class="figure-value">${esc(f.value)}</span> <span class="readout">${esc(f.unit)}</span>${V.figureExtra(f)}</dd></div>`).join('')}
     </dl>
   </div>
 </section>
@@ -326,6 +326,7 @@ function home() {
   <div class="container">
     <p class="statement">${esc(C.statement.text)}</p>
     <p class="lead statement__line">${esc(C.statement.line)}</p>
+    ${V.strip}
   </div>
 </section>
 
@@ -333,7 +334,7 @@ function home() {
   <div class="container rows-grid">
     <h2 id="method-h">${esc(C.method.head)}</h2>
     <dl class="rows">
-      ${C.method.rows.map((r) => `<div class="row"><dt>${esc(r.title)}</dt><dd>${esc(r.text)}</dd></div>`).join('')}
+      ${C.method.rows.map((r) => `<div class="row"><dt>${V.methodIcons[r.title] || ''}${esc(r.title)}</dt><dd>${esc(r.text)}</dd></div>`).join('')}
     </dl>
   </div>
 </section>
@@ -354,6 +355,7 @@ function home() {
 <section class="section section--band" aria-labelledby="path-h">
   <div class="container">
     <h2 id="path-h">${esc(C.path.head)}</h2>
+    ${V.timeline}
     <table class="index index--path">
       <tbody>
         ${C.path.rows.map(([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td class="num">${esc(c)}</td></tr>`).join('')}
@@ -363,7 +365,8 @@ function home() {
 </section>
 
 <section class="section section--close" aria-labelledby="close-h">
-  <div class="container close">
+  <div class="container close close--photo">
+    <div class="close__frame"><img src="${BASE}assets/me-p05-640.webp" width="160" height="160" alt="Abishek M" loading="lazy" decoding="async"></div>
     <h2 id="close-h">${esc(C.close.head)}</h2>
     <p class="lead">${esc(C.close.line)}</p>
     <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}">email me</a></p>
@@ -446,7 +449,15 @@ function author() {
 
 function postPage(p) {
   const essay = p.kind === 'written';
-  const { html, toc } = withIds(marked.parse(p.body));
+  const parsed = withIds(marked.parse(p.body));
+  const { toc } = parsed;
+  let { html } = parsed;
+  const fig = V.essayFigures[p.slug];
+  if (fig) {
+    const m = new RegExp(`<h2 id="${fig.after}"[^>]*>[\\s\\S]*?</h2>`).exec(html);
+    if (!m) { console.error(`visuals: heading #${fig.after} not found in ${p.slug}`); process.exit(1); }
+    html = html.slice(0, m.index + m[0].length) + fig.html + html.slice(m.index + m[0].length);
+  }
   const meta = `<p class="article__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span>${minutes(p)} min read</span><span class="tag">${essay ? 'essay' : 'note'}</span>${p.project ? `<span class="tag">${esc(p.project)}</span>` : ''}</p>`;
 
   if (essay) {
@@ -593,6 +604,7 @@ mkdirSync(join(out, 'assets'), { recursive: true });
 if (DOMAIN) writeFileSync(join(out, 'CNAME'), `${DOMAIN}
 `);
 for (const f of T.styles) copyFileSync(join(tdir, 'styles', f), join(out, 'assets', f));
+copyFileSync(join(root, 'site/images/me-p05-640.webp'), join(out, 'assets/me-p05-640.webp'));
 if (existsSync(ogDir)) cpSync(ogDir, join(out, 'og'), { recursive: true });
 if (communityReady()) { copyFileSync(join(root, 'site/images', C.community.qr), join(out, 'assets', C.community.qr)); write('join/index.html', joinPage()); }
 else console.warn('og: site/og/ missing, share images will 404 (run npm run og)');
