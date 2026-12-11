@@ -1,45 +1,35 @@
-# AGENTS.md: working on portfoliov2 with any coding harness
+# AGENTS.md: portfoliov2 (v4)
 
-This is a static site (https://tentaciopro.github.io/portfoliov2/), built by `scripts/build.mjs` from plain files.
-Claude Code, Codex, OpenCode, Cursor or any other harness can work on it by editing those files; the owner edits the same
-files through **Workbench → Portfolio** (Resume-Research/workbench), which logs every change. There is no database.
+Static site at https://abishek.pro: a home page and a build-in-public blog. No framework, no client script. Rebuilt on 1 Dec 2026 (branch `site-v4`). Every earlier version, including the theme engine and Workbench editor, is kept in the private repo `portfolio` (code in its `code/<month>` tags).
 
-## Working model
-**Working model (owner's decision, 2026-09-27):** the public static page stays as it is (Soft + Ink, live on gh-pages). Admin and management are **local only**: Workbench → Portfolio on 127.0.0.1, editing the portfoliov2 working copy on branch `portfolio-v3`. No merge to `main` is needed; `main` stays the source of what is live. The site changes only if the owner chooses to deploy (Publish page, typed confirmation, or `npm run deploy`).
+## Files
 
-## The files (the contract)
-| File | What it holds | Checked by |
-|---|---|---|
-| `content/site.json` | Every piece of text on the site: profile, projects (and their pages), experiments, "also real", path, education, certification, publication, status labels, authorship line, site meta | `content/schema.json` (`npm run validate`) and the facts audit |
-| `content/schema.json` | The shape of site.json. Workbench builds its forms from it (`title`, `description`, `x-widget`, `x-ref`, `x-order`, `x-fixed-keys`) | — |
-| `content/theme.json` | The look: `style`, `modes`, `slots` (a part per slot, from any style), `tokens`, `font`, `home.sections` / `home.hidden`, `motion` | `themes/engine.mjs` (`resolve().errors`) |
-| `content/posts/<slug>.md` | Blog posts: front matter (`title`, `date`, `updated`, `kind: written|curated`, `status: draft|published`, `summary`, `link`, `source`) + Markdown | `scripts/posts.mjs` |
-| `content/log.jsonl` | Append-only change log; Workbench writes one line per action. Never rewrite earlier lines | — |
-| `themes/styles/*.mjs` | Styles (presets): tokens per mode, fonts, a small skin, default part per slot. R11 (live), R10 ×10, R6 ×6, R5 ×8 | `npm run qa:presets` |
-| `themes/parts/*.mjs` | Parts: `{label, from, css, render(ctx)}` per slot variant. `render` reads only `ctx.C` (site.json) | `npm run qa:mix` |
+| Path | What it holds |
+|---|---|
+| `site/content.mjs` | Every word on the home page |
+| `posts/<slug>.md` | Posts: front matter `title`, `date`, `kind: written\|curated`, `status: draft\|published`, `summary`, optional `link`, `source`, `project` |
+| `site/build.mjs` | Renders `dist/`: home, `writing/`, one page per post, `feed.xml`, `sitemap.xml`, `404.html` |
+| `site/templates/<name>/` | Switchable templates: `lumen` (live; `template.json` plus `styles/tokens.css`, `base.css`, `site.css`) and `hum` (locked, build pending). `SITE_TEMPLATE` picks one; Lumen is the default |
+| `site/check-facts.mjs` | Facts gate: every number on the home page and in essays must appear in the CV ledger; client names and phone numbers never appear |
+| `site/serve.mjs` | Local preview at http://localhost:4321/portfoliov2/ |
+| `site/templates/` | The two switchable templates: `lumen` (live) and `hum` (locked, styles arrive with the rebuild); `SITE_TEMPLATE` picks one |
 
-## Rules (never break these)
-- **Facts only.** Every claim comes from site.json, which the owner curates from sourced facts (Workbench → Sources and facts).
-  Do not invent numbers, clients, users, metrics or authorship. Parts must never hard-code text claims; they arrange site.json.
-- **The facts audit is the gate** (`scripts/audit-facts.mjs`): NEVER-list strings, numbers not in site.json, status labels,
-  the insurance-verification agent must stay "ready for production". Do not weaken it to make a change pass.
-- **Status labels are fixed:** live, ready for production, public repo, used daily, experiment.
-- **Owner's design rules:** sans by default (three R5/R6 styles keep their drawn serif display; the font control swaps it);
-  the type scale 12/14/16/20/28/36 plus one display size; radii 6/10; pills only for tags; one blue focus ring #2f6fed.
-- **Motion:** every looping animation sits under `.mo` (the Pause button stops it) and stops under reduced motion.
-- **Base path** is `/` (custom domain `https://abishek.pro/`, cut over 2026-11-16 — was `/portfoliov2/` on `tentaciopro.github.io`). `scripts/build.mjs` writes `dist/CNAME` on every build so `npm run deploy` never wipes the domain. No analytics, trackers, chat widgets, stock photos or live LLM on the site.
-- **Never deploy without the owner's go.** `npm run deploy` publishes; Workbench asks for a typed confirmation.
+## Rules
 
-## Workflow
-1. Edit the files above (or queue work from Workbench: its requests land in career-ops `data/agent-inbox.md`).
-2. `npm run check` (lint, validate, build, facts audit, qa at five widths in both modes). Set `CHROME=<chromium path>` if Playwright has no bundled browser.
-3. After changing a style or part: `npm run qa:presets` (every style) and `npm run qa:mix` (every part inside unlike hosts).
-4. Commit on a branch. Workbench notices edits made outside it and logs them in its Audit trail with a diff.
+- Design work lives in the private repo `portfolio` (`D:/Job Hunt/portfolio`): every design since Jan 2025 as self-contained HTML with a record each, the locked direction (`method/LOCKED.md`, Hum with photo p05, whose files are in `site/images/me-p05-*.webp` here), the method, owner verdicts and the tools (`tools/capture.mjs`, `tools/check.mjs`, `tools/make-data.mjs`). New designs get their file and record there, not here.
 
-## Adding a part or a style
-- **Part:** add a variant to the slot's map in `themes/parts/` (`hero`, `work`, `header` in `motion.mjs` or their own files;
-  `frame`, `blocks`, `project` are CSS-only in `layout.mjs`). Use tokens (`var(--ink)`, `--bg`, `--card`, `--accent`, …),
-  not fixed colours, unless the part is a physical object with its own colours (the flap board, framed placards).
-- **Style:** add an entry in `themes/styles/<round>.mjs` with `modes` (light and/or dark tokens), `fonts` (names from
-  `themes/fonts.mjs`), `global` (display size, weights, radius), `skin` and `defaults`. Register it in `themes/styles/index.mjs`.
-- Workbench picks up new parts and styles after its server restarts.
+- Facts only. A number goes into `career-ops/cv.md` (tracked copy: `learning-tracker/career/evidence/master-facts.md`) before it goes on the site. Never weaken `check-facts.mjs` to pass.
+- No client or partner names, no phone number, no commit counts.
+- Colours and fonts only through tokens in the template's `styles/tokens.css`; spacing through `--space-*`; no dashes in copy; lowercase display heads.
+- Reading notes (`kind: curated`) are short notes in my words with a link to the source, never copies.
+- Never deploy without the owner's go. The live site stays Lumen with analytics: `npm run deploy` runs `site/check-deploy.mjs`, which stops on any other template or a build without the beacon, Search Console tag or share tags (needs the git-ignored `site/analytics.local.json`, see `docs/ANALYTICS_AND_SEO.md`). Never bypass it with a bare `gh-pages` call; new designs are stored, not deployed.
+
+## Commands
+
+```powershell
+npm run dev      # build and preview
+npm run check    # build and facts gate
+npm run deploy   # check, then publish dist/ to gh-pages
+```
+
+Design checks: `npm run design:check` (every page view at four widths plus reduced motion, on the locked Hum mockup); `node <hallmark-skill>/scripts/sloplint.mjs <page>.html`.

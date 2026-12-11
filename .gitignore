@@ -117,3 +117,8 @@ dist
 .pnp.*
 qa-shots/
 .qa-presets/
+
+# owner photo candidates for the lab picker (local only)
+
+# local secrets and per-machine config (analytics token, search console code)
+*.local.*
