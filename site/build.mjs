@@ -253,6 +253,20 @@ function joinPage() {
 }
 
 // ---------- home ----------
+// Home structured data: the page is a ProfilePage about the Person, on a WebSite by the same Person.
+function homeGraph() {
+  const { '@context': _ctx, ...person } = C.person;
+  const pid = `${ORIGIN}${BASE}#person`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { ...person, '@id': pid },
+      { '@type': 'WebSite', '@id': `${ORIGIN}${BASE}#website`, url: `${ORIGIN}${BASE}`, name: C.site.name, description: C.site.description, publisher: { '@id': pid }, inLanguage: 'en' },
+      { '@type': 'ProfilePage', '@id': `${ORIGIN}${BASE}`, url: `${ORIGIN}${BASE}`, name: C.site.title, isPartOf: { '@id': `${ORIGIN}${BASE}#website` }, mainEntity: { '@id': pid }, about: { '@id': pid }, ...(posts[0] ? { dateModified: posts[0].date } : {}) },
+    ],
+  };
+}
+
 function home() {
   const H = C.hero;
   const diagram = `
@@ -355,7 +369,7 @@ function home() {
     <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}">email me</a></p>
   </div>
 </section>${communitySection()}`;
-  return page({ title: C.site.title, description: C.site.description, path: '', body, here: 'home', type: 'profile', jsonld: [C.person], head: `${verification}\n` });
+  return page({ title: C.site.title, description: C.site.description, path: '', body, here: 'home', type: 'profile', jsonld: [homeGraph()], head: `${verification}\n` });
 }
 
 function postRow(p, compact = false) {
@@ -502,7 +516,7 @@ function postMeta(p, body) {
     jsonld: [{
       '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.summary,
       datePublished: p.date, url: `${ORIGIN}${BASE}${path}`, image: `${ORIGIN}${BASE}og/${image}`,
-      author: { '@type': 'Person', name: C.person.name, url: C.person.url },
+      author: { '@type': 'Person', '@id': `${ORIGIN}${BASE}#person`, name: C.person.name, url: C.person.url },
       ...(p.kind !== 'written' && p.link ? { isBasedOn: p.link } : {}),
     }],
   };
@@ -518,6 +532,45 @@ function feed() {
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Abishek M, writing</title><link>${ORIGIN}${BASE}writing/</link><description>Building voice agents in public.</description>${items}</channel></rss>`;
 }
 
+// llms.txt (llmstxt.org): who this is, the work, measured results and every page, in plain Markdown for AI assistants.
+function llms() {
+  const L = C.llms;
+  const essays = posts.filter((p) => p.kind === 'written');
+  const notes = posts.filter((p) => p.kind !== 'written');
+  const line = (p) => `- [${p.title}](${ORIGIN}${BASE}writing/${p.slug}/): ${p.summary}`;
+  return [
+    `# ${C.site.name}`, '',
+    `> ${L.summary}`, '',
+    L.distinct, '',
+    L.principle, '',
+    `Contact: ${C.site.email}`, '',
+    '## Work', '',
+    ...C.work.rows.map((r) => `- ${r.name} (${r.years}): ${r.what}${r.href ? ` ${r.href}` : ''}`), '',
+    '## Measured results', '',
+    ...C.figures.items.map((f) => `- ${f.value} ${f.unit}: ${f.label}`),
+    `- ${C.hero.caption} Link drop recovery: ${C.hero.readouts[0][1]}; round trip p95: ${C.hero.readouts[1][1]}; state api: ${C.hero.readouts[2][1]}.`, '',
+    '## How he works with coding agents', '',
+    ...C.method.rows.map((r) => `- ${r.title}: ${r.text}`), '',
+    '## Path', '',
+    ...C.path.rows.map(([a, b, c]) => `- ${a}, ${b}, ${c}`), '',
+    '## Pages', '',
+    `- [Home](${ORIGIN}${BASE}): who he is, the work, measured results`,
+    `- [Writing](${ORIGIN}${BASE}writing/): essays and reading notes`,
+    `- [RSS feed](${ORIGIN}${BASE}feed.xml)`, '',
+    '## Essays', '',
+    ...essays.map(line), '',
+    '## Profiles', '',
+    ...C.site.links.map((l) => `- ${l.label}: ${l.href}`), '',
+    '## Optional', '',
+    ...notes.map(line), '',
+  ].join('\n');
+}
+
+// IndexNow (indexnow.org): Bing, Yandex, Seznam and Naver accept one ping for changed URLs. The key is public by design:
+// it is served at /<key>.txt so the engines can check the ping came from this site. site/indexnow.mjs sends the ping.
+const INDEXNOW_KEY = readFileSync(join(root, 'site/indexnow-key.txt'), 'utf8').trim();
+if (!/^[a-f0-9]{32}$/.test(INDEXNOW_KEY)) { console.error('indexnow: site/indexnow-key.txt must hold 32 hex characters'); process.exit(1); }
+
 // ---------- write ----------
 rmSync(out, { recursive: true, force: true });
 const write = (rel, html) => { const f = join(out, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); };
@@ -526,7 +579,10 @@ write('writing/index.html', writingIndex());
 for (const p of posts) write(`writing/${p.slug}/index.html`, postPage(p));
 write('404.html', notFound());
 write('feed.xml', feed());
-write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
+write('llms.txt', llms());
+write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+// Every crawler is welcome, search and AI alike; llms.txt is listed for the tools that look for it.
+write('robots.txt', `User-agent: *\nAllow: /\n\n# Plain-language summary for AI assistants: ${ORIGIN}${BASE}llms.txt\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
 // Every public page; 404 stays out. lastmod for posts is the post date; home and writing take the newest post's.
 const newest = posts[0]?.date;
 const urls = [['', newest], ['writing/', newest], ...posts.map((p) => [`writing/${p.slug}/`, p.date])];

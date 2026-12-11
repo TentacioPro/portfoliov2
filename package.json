@@ -13,7 +13,8 @@
     "check:deploy": "node site/check-deploy.mjs",
     "build:hum": "node -e \"process.env.SITE_TEMPLATE='hum';import('./site/build.mjs')\"",
     "check:meta": "node site/check-meta.mjs",
-    "og": "node site/render-og.mjs"
+    "og": "node site/render-og.mjs",
+    "indexnow": "node site/indexnow.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",

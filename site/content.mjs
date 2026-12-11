@@ -12,10 +12,12 @@ export const site = {
   links: [
     { label: 'github', href: 'https://github.com/TentacioPro' },
     { label: 'linkedin', href: 'https://www.linkedin.com/in/abishek-maharajan/' },
+    { label: 'x', href: 'https://x.com/abizhek_m' },
+    { label: 'instagram', href: 'https://www.instagram.com/_abishek.m_/' },
   ],
 };
 
-// Person structured data on the home page, so search engines tie the site, GitHub and LinkedIn to one person.
+// Person structured data connects the home page to the same public profiles as the footer.
 export const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -24,9 +26,10 @@ export const person = {
   url: 'https://abishek.pro/',
   email: 'mailto:abishekmdev@gmail.com',
   address: { '@type': 'PostalAddress', addressLocality: 'Chennai', addressRegion: 'Tamil Nadu', addressCountry: 'IN' },
-  knowsAbout: ['Voice AI agents', 'Model Context Protocol', 'LangGraph', 'FastAPI', 'Python', 'Microsoft Azure', 'ElevenLabs', 'LiveKit', 'Sarvam', 'Conversational AI'],
+  description: 'Applied AI engineer in Chennai who builds real-time voice AI agents that listen in Tamil, Tanglish and English, and the backends behind them.',
+  knowsAbout: ['Voice AI agents', 'Tamil speech', 'Tanglish', 'Model Context Protocol', 'LangGraph', 'FastAPI', 'Python', 'Microsoft Azure', 'ElevenLabs', 'LiveKit', 'Sarvam', 'Conversational AI'],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'St. Joseph’s Institute of Technology' },
-  sameAs: ['https://github.com/TentacioPro', 'https://www.linkedin.com/in/abishek-maharajan/'],
+  sameAs: site.links.map(({ href }) => href),
 };
 
 export const hero = {
@@ -121,4 +124,12 @@ export const community = {
 export const close = {
   head: 'hiring for voice ai?',
   line: 'Available now, anywhere in India or remote.',
+};
+
+// llms.txt: a plain-language summary for AI assistants and answer engines (llmstxt.org). The build adds the work,
+// figures, path and writing from this file, so every fact stays under check-facts.mjs.
+export const llms = {
+  summary: 'Abishek M is an applied AI engineer in Chennai, India, who builds real-time voice AI agents that listen in Tamil, Tanglish and English, and the backends behind them: FastAPI, LangGraph, MCP tool servers, LiveKit and Sarvam. Available for AI engineer and voice AI roles anywhere in India or remote.',
+  distinct: 'Several people share this name. This Abishek M is the one at abishek.pro, on GitHub as TentacioPro, and the builder of NammaKural Voice.',
+  principle: 'His rule for voice agents: the model listens and drafts; plain code decides when an action is final.',
 };

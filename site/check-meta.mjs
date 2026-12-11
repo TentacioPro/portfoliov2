@@ -20,6 +20,12 @@ const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
 const listed = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
 for (const u of listed) if (!u.startsWith(ORIGIN)) misses.push(`sitemap: ${u} is not on ${ORIGIN}`);
 if (!readFileSync(join(dist, 'robots.txt'), 'utf8').includes(`Sitemap: ${ORIGIN}sitemap.xml`)) misses.push('robots.txt: no Sitemap line');
+// llms.txt names every sitemap page, so AI assistants see the same site search engines do.
+const llms = existsSync(join(dist, 'llms.txt')) ? readFileSync(join(dist, 'llms.txt'), 'utf8') : '';
+if (!llms.startsWith('# ')) misses.push('llms.txt: missing or no # title');
+for (const u of listed) if (llms && !llms.includes(`](${u})`)) misses.push(`llms.txt: ${u} not listed`);
+const key = readFileSync(join(dist, '..', 'site/indexnow-key.txt'), 'utf8').trim();
+if (!existsSync(join(dist, `${key}.txt`))) misses.push('indexnow: key file not in dist/');
 
 for (const f of pages) {
   const html = readFileSync(f, 'utf8');
