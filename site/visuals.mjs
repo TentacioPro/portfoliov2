@@ -133,6 +133,29 @@ export const timeline = (() => {
 
 // Essay figures, inserted after the heading with this id in the post.
 export const essayFigures = {
+  'from-agenticloop-to-markdown-state': {
+    after: 'what-changed',
+    html: `<figure class="essay-fig well blueprint"><div class="dg-scroll">${svg('loop',
+      '<circle class="ln ln--dash" cx="110" cy="75" r="52" fill="none"/>'
+      + box(84, 12, 52, 'read', false, 22) + box(129, 38, 52, 'red', false, 22) + box(129, 90, 52, 'green', false, 22) + box(84, 116, 52, 'gate', true, 22) + box(39, 90, 52, 'record', false, 22) + box(39, 38, 52, 'update', false, 22) + '<text class="tx" x="110" y="73" text-anchor="middle">every task,</text><text class="tx" x="110" y="86" text-anchor="middle">six steps</text>'
+      + '<path class="ln ln--key" d="M196 75 H300" marker-end="url(#ahk)"/><text class="tx tx--key" x="248" y="66" text-anchor="middle">models got better</text>'
+      + box(312, 14, 172, 'context: where it stands') + box(312, 44, 172, 'tasks: what is open') + box(312, 74, 172, 'log: one line per task') + box(312, 104, 172, 'verify: claim + command', true)
+      + '<text class="tx tx--accent" x="398" y="144" text-anchor="middle">evidence before “done” stayed</text>'
+      + sig('M110 23 A52 52 0 1 1 109.99 23', 0, 4.2) + sig('M196 75 H312', 1.2, 4.2),
+      'Before: every task walked a six-step loop. After: a few Markdown files per project, context, tasks, log and verify; evidence before done stayed', '0 0 492 152')}</div><figcaption>From a six-step loop to four small files; the evidence rule survived.</figcaption></figure>`,
+  },
+  'finding-a-link-by-what-i-remember': {
+    after: 'where-the-shortcut-broke',
+    html: `<figure class="essay-fig well blueprint"><div class="dg-scroll">${svg('recall',
+      box(4, 14, 216, '“start by running the test suite”') + box(4, 74, 216, '“baseline before editing”')
+      + '<path class="ln" d="M220 26 H258 V50 H278" marker-end="url(#ah)"/><path class="ln" d="M220 86 H258 V60 H278" marker-end="url(#ah)"/>'
+      + box(282, 40, 110, 'keyword index', true, 30)
+      + '<path class="ln ln--key" d="M392 50 H420 V26 H440" marker-end="url(#ahk)"/><path class="ln ln--dash" d="M392 60 H420 V86 H440" marker-end="url(#ah)"/>'
+      + box(444, 14, 150, 'found: second result', true) + box(444, 74, 150, 'missed: not in top ten')
+      + '<text class="tx tx--accent" x="312" y="132" text-anchor="middle">same article: remembered words match, remembered purpose does not</text>'
+      + sig('M112 26 H258 V50 H337 H420 V26 H519', 0, 4) + sig('M112 86 H258 V60 H337 H420 V86 H519', 2, 4),
+      'Two queries for the same article through the keyword index: the remembered wording finds it as the second result, the remembered purpose misses the top ten', '0 0 598 140')}</div><figcaption>The words I remembered matched the text; the purpose I remembered did not.</figcaption></figure>`,
+  },
   'when-sari-is-not-yes': {
     after: 'the-rule-i-settled-on-first',
     html: `<figure class="essay-fig well blueprint"><div class="dg-scroll">${svg('sari',

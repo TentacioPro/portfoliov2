@@ -18,13 +18,13 @@ The models got better at holding a task in their head. The ceremony that protect
 - **Context:** where the project stands right now, kept short.
 - **Tasks:** what is open.
 - **Log:** one line per finished piece of work, never rewritten.
-- **Verify:** every claim of “”, with the command that proved it.
+- **Verify:** every claim of “done”, with the command that proved it.
 
 A small skill archives and rewrites the first two after each verified task, so they never grow into a second codebase.
 
 ## The one thing I kept
 
-Evidence before “”. That habit has changed real decisions: in my own saved-link search tool, the verification record showed plain keyword search beating the hybrid search on hard queries, so I kept the simpler option.
+Evidence before “done”. That habit has changed real decisions: in my own saved-link search tool, the verification record showed plain keyword search beating the hybrid search on hard queries, so I kept the simpler option.
 
 ## The newest piece
 
