@@ -8,6 +8,16 @@ His rule for voice agents: the model listens and drafts; plain code decides when
 
 Contact: abishekmdev@gmail.com
 
+## Hiring
+
+Applied AI engineer in Chennai, India. I build real-time voice agents and the backends behind them. Available now, for roles anywhere in India or remote.
+- role: AI engineer, voice AI engineer, applied AI or agents engineer
+- based in: Chennai, Tamil Nadu, India
+- available: now; my last role ended on 20 Nov 2026
+- work from: anywhere in India, or remote
+- languages my agents speak: Tamil, Tanglish and English
+- contact: abishekmdev@gmail.com
+
 ## Work
 
 - Dental voice agents (2025 to 26): A front desk that books, moves and cancels appointments, tested with real patients; an insurance caller that replaces manual follow ups; and a coach that scores practice calls.
@@ -41,6 +51,7 @@ Contact: abishekmdev@gmail.com
 ## Pages
 
 - [Home](https://abishek.pro/): who he is, the work, measured results
+- [Hire](https://abishek.pro/hire/): availability, location, stack, proof for each claim, and common questions
 - [Writing](https://abishek.pro/writing/): essays and reading notes
 - [RSS feed](https://abishek.pro/feed.xml)
 
