@@ -366,7 +366,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 }
 @media (max-width: 400px) { .work__fig .dg .tx { font-size: 12px; } }
 @media (max-width: 359px) {
-  .theme-toggle { display: none !important; }
+  .theme-toggle--icon { width: 36px; height: 36px; min-height: 36px; }
   .nav__links { gap: 10px; } .nav__row { gap: 8px; }
 }
 
@@ -599,3 +599,66 @@ svg.dg { overflow: hidden; }
   .work__fig, .essay-fig { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .dg > *, .dg .box--key { animation: none !important; } }
+
+/* ---------- light/dark switch: a moon in light mode, a sun in dark; they turn as they swap ---------- */
+.theme-toggle--icon { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; min-height: 40px; border: 1px solid var(--color-rule-2); border-radius: 50%; color: var(--color-ink-2); text-decoration: none; transition: border-color .2s ease, color .2s ease, transform .2s var(--ease-out); }
+.theme-toggle--icon:hover { color: var(--color-accent); border-color: var(--color-accent); text-decoration: none; }
+.theme-toggle__icon { grid-area: 1 / 1; width: 18px; height: 18px; transition: transform .5s var(--ease-out), opacity .3s ease; }
+.theme-toggle__icon--sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+[data-theme="dark"] .theme-toggle__icon--moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+[data-theme="dark"] .theme-toggle__icon--sun { opacity: 1; transform: none; }
+@media (hover: hover) { .theme-toggle--icon:hover .theme-toggle__icon--moon { transform: rotate(-18deg); } [data-theme="dark"] .theme-toggle--icon:hover .theme-toggle__icon--sun { transform: rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .theme-toggle__icon { transition: none; } }
+
+/* ---------- touch screens: each hover moment plays once as the picture crosses mid-screen, and again on tap ---------- */
+@media (hover: none) {
+  .dg .ln, .dg .tx, .dg rect, .row__icon, .postrow__icon, .figure-cell .bar__track, .figure-cell .figure-value, .tool, .close__frame { transition: stroke .3s ease, fill .3s ease, transform .35s var(--ease-out), border-color .3s ease, box-shadow .3s ease, color .3s ease, height .3s ease; }
+  .dg > :is(rect, text):not(.signal) { transform-box: fill-box; transform-origin: center; }
+  :is(.work, .essay-fig).is-live .dg .ln:not(.ln--dash) { stroke: color-mix(in oklch, var(--color-accent) 55%, var(--color-rule-2)); }
+  :is(.work, .essay-fig).is-live .dg .tx { fill: var(--color-ink-2); }
+  :is(.work, .essay-fig).is-live .dg > :is(rect.box, rect.box + text, rect.box + text + text) { animation: part-bob .9s ease-in-out var(--part, 0ms) 1; }
+  :is(.work, .essay-fig).is-live .dg .box--key { animation: key-glow 1.2s ease-in-out 2; }
+  :is(.work, .essay-fig).is-live .dg .signal { r: 5; }
+  :is(.work, .essay-fig).is-live .dg .wave { animation-duration: .7s; }
+  .work.is-live .work__fig, .essay-fig.is-live { box-shadow: var(--shadow-card); }
+  .figure-cell.is-live .bar__track { height: 9px; }
+  .figure-cell.is-live .figure-value { color: var(--color-accent); }
+  .figure-cell.is-live .ticks i { opacity: 1; }
+  .row.is-live .row__icon { transform: translateY(-2px) rotate(-6deg); border-color: var(--color-accent); box-shadow: var(--shadow-card); }
+  .row.is-live .tool { transform: translateY(-2px); border-color: var(--color-accent); }
+  .row.is-live .tool:nth-child(2) { transition-delay: .08s; } .row.is-live .tool:nth-child(3) { transition-delay: .16s; } .row.is-live .tool:nth-child(4) { transition-delay: .24s; }
+  .postrow.is-live .postrow__icon { transform: translateY(-2px) rotate(-6deg); border-color: var(--color-accent); box-shadow: var(--shadow-card); }
+  .postrow.is-live .postrow__icon--voice path { transform-origin: center; animation: bars-talk .8s ease-in-out 3; }
+  .postrow.is-live .postrow__icon--search circle { transform-origin: 10.5px 10.5px; animation: bars-talk .9s ease-in-out 2; }
+  .has-motion .close__frame.reveal.is-in.is-live, .close__frame.is-live { transform: translateY(-4px) rotate(-2deg) scale(1.04); animation: photo-ring 1.2s ease-out 2; }
+  .close__frame.is-live img, .has-motion .close__frame.reveal.is-live img { transform: translateY(-14%) scale(1.82); }
+  .close__frame.is-live ~ h2 { color: var(--color-accent); transition: color .3s ease; }
+}
+@keyframes part-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2.5px; } }
+@keyframes key-glow { 0%, 100% { stroke-width: 1; } 50% { stroke-width: 2.4; } }
+
+/* ---------- phones ---------- */
+/* the gutter and section gaps in base.css sit in a layer, so the unlayered tokens won; restate them here */
+@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
+@media (max-width: 40rem) { :root { --gutter: 18px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+/* header: solid, so text never shows through */
+.nav { background: color-mix(in oklab, var(--color-paper) 97%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+@media (max-width: 40rem) { .nav__row { min-height: 56px; } .nav .btn--small { min-height: 38px; } }
+/* essay diagrams: a top-to-bottom flow on phones instead of a wide picture to swipe */
+.flow { display: none; }
+@media (max-width: 40rem) {
+  .essay-fig { padding: 14px; }
+  .essay-fig .dg-scroll { display: none; }
+  .essay-fig figcaption::before { content: none; }
+  .flow { display: grid; gap: 22px; list-style: none; margin: 0 0 12px; padding: 0; font-family: var(--font-outlier); font-size: 0.875rem; line-height: 1.35; }
+  .flow__step { position: relative; padding: 10px 12px; border: 1px solid var(--color-rule-2); border-radius: 8px; background: var(--color-paper); color: var(--color-ink-2); }
+  .flow__step:not(:last-child)::after { content: ""; position: absolute; left: 22px; top: 100%; width: 2px; height: 22px; background: var(--color-rule-2); }
+  .flow__step--key { border-color: var(--color-accent); color: var(--color-ink); }
+  .flow__step--note { border: 0; background: none; padding: 0 12px; color: var(--color-accent-2, var(--color-accent)); }
+  .has-motion .essay-fig.reveal .flow__step { opacity: 0; transform: translateY(8px); transition: opacity .4s var(--ease-out) calc(var(--i) * 140ms + 150ms), transform .4s var(--ease-out) calc(var(--i) * 140ms + 150ms); }
+  .has-motion .essay-fig.reveal.is-in .flow__step { opacity: 1; transform: none; }
+  .essay-fig.is-live .flow__step--key { box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-accent) 16%, transparent); transition: box-shadow .3s ease; }
+  /* work diagrams: a touch more room for their labels */
+  .work__fig { padding: 10px; }
+}
+@media (max-width: 40rem) { .nav__links .theme-toggle--icon { display: inline-grid; width: 38px; height: 38px; min-height: 38px; } }
