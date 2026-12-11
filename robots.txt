@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+
+# Plain-language summary for AI assistants: https://abishek.pro/llms.txt
 Sitemap: https://abishek.pro/sitemap.xml

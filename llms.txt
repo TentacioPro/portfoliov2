@@ -1,0 +1,76 @@
+# Abishek M
+
+> Abishek M is an applied AI engineer in Chennai, India, who builds real-time voice AI agents that listen in Tamil, Tanglish and English, and the backends behind them: FastAPI, LangGraph, MCP tool servers, LiveKit and Sarvam. Available for AI engineer and voice AI roles anywhere in India or remote.
+
+Several people share this name. This Abishek M is the one at abishek.pro, on GitHub as TentacioPro, and the builder of NammaKural Voice.
+
+His rule for voice agents: the model listens and drafts; plain code decides when an action is final.
+
+Contact: abishekmdev@gmail.com
+
+## Work
+
+- Dental voice agents (2025 to 26): A front desk that books, moves and cancels appointments, tested with real patients; an insurance caller that replaces manual follow ups; and a coach that scores practice calls.
+- Document translator (2026): Office files and PDFs translated with layouts intact, with cost limits per team.
+- Interview agents (2026): Phone screens graded by an LLM judge that quotes the candidate.
+- Applicant tracking system (2025 to 26): The founder’s hiring flows, built end to end.
+- NammaKural Voice (2026): LiveKit and Sarvam, tested on bad networks. https://github.com/TentacioPro/voice-agent-architecture
+
+## Measured results
+
+- 119 ms: translator quota query, was 15 s
+- 758 ms: employee lookup, was 15 s
+- <100 ms: to stop playback when a caller interrupts
+- 0 diffs: after migrating 45 stored procedures
+- NammaKural Voice: the model drafts, code decides when a complaint is final. Link drop recovery: back in 320 to 450 ms; round trip p95: 310 ms direct; state api: 176 checks.
+
+## How he works with coding agents
+
+- Any coding agent: Claude Code, Codex, Antigravity or Kiro, from one shared instruction file.
+- State in Markdown: A few files per project, each versioned with a SHA-256 hash.
+- Evidence before done: Every claim gets the command that proved it.
+
+## Path
+
+- AI Engineer, cluBITS Solutions, May to Nov 2026
+- Graduate Engineer Trainee, cluBITS Solutions, Aug 2025 to Apr 2026
+- AI Intern, cluBITS Solutions, Jan to Jul 2025
+- B.E. Computer Science, St. Joseph’s Institute of Technology, 2025
+- Paper on Sybil attack detection, ICDSAAI conference, 2025
+
+## Pages
+
+- [Home](https://abishek.pro/): who he is, the work, measured results
+- [Writing](https://abishek.pro/writing/): essays and reading notes
+- [RSS feed](https://abishek.pro/feed.xml)
+
+## Essays
+
+- [When “sari” is not yes](https://abishek.pro/writing/when-sari-is-not-yes/): Building a Tamil civic-complaint voice agent taught me to let the model listen and let code decide.
+- [From AgenticLoop to a few Markdown files](https://abishek.pro/writing/from-agenticloop-to-markdown-state/): How my rules for coding agents shrank as the models got better, and the one thing I kept.
+- [How I find a saved link when I forget the title](https://abishek.pro/writing/finding-a-link-by-what-i-remember/): Two searches for the same saved article show what a keyword index can recover and where it needs help.
+
+## Profiles
+
+- github: https://github.com/TentacioPro
+- linkedin: https://www.linkedin.com/in/abishek-maharajan/
+- x: https://x.com/abizhek_m
+- instagram: https://www.instagram.com/_abishek.m_/
+
+## Optional
+
+- [A2UI for agent-driven interfaces](https://abishek.pro/writing/agent-driven-interfaces/): Let an agent describe an interface using a catalog the client knows how to render.
+- [Demystifying evals for AI agents](https://abishek.pro/writing/agent-evals/): Turn recurring agent failures into tasks you can run and grade again.
+- [Agentic manual testing](https://abishek.pro/writing/agentic-manual-testing/): Use the actual feature and look for failures the automated suite missed.
+- [Browser inference with LiteRT.js](https://abishek.pro/writing/browser-inference-litert/): Run a model in the browser and see what the device can handle locally.
+- [Build GPT from scratch](https://abishek.pro/writing/build-gpt-from-scratch/): Follow the pieces of a small GPT implementation as they come together in code.
+- [Edge AI on Raspberry Pi with LiteRT and Gemma](https://abishek.pro/writing/edge-ai-raspberry-pi/): Follow a concrete example that keeps inference on a small device.
+- [Effective context engineering for AI agents](https://abishek.pro/writing/effective-context-engineering/): Decide what belongs in the prompt, what the agent should retrieve, and what should carry between sessions.
+- [First run the tests](https://abishek.pro/writing/first-run-the-tests/): Run the existing suite before handing a coding agent its first change.
+- [Harness engineering for coding agent users](https://abishek.pro/writing/harness-engineering/): Map the instructions and feedback you give a coding agent before it changes anything.
+- [Effective harnesses for long-running agents](https://abishek.pro/writing/harnesses-for-long-running-agents/): Leave the next session enough evidence to resume and verify one change.
+- [How AI images and videos work](https://abishek.pro/writing/how-ai-images-work/): Build a visual intuition for how generative models produce images and video.
+- [How I use LLMs](https://abishek.pro/writing/how-i-use-llms/): See how a practitioner chooses different ways to work with language models.
+- [Interactive explanations](https://abishek.pro/writing/interactive-explanations/): Build a small interactive explanation for the part of generated code you understand least.
+- [Maintainability sensors for coding agents](https://abishek.pro/writing/maintainability-sensors/): Use linting, dependency rules, and tests to catch changes that make software harder to maintain.
+- [Agents, prompts, and retrieval](https://abishek.pro/writing/stanford-agents-prompts-rag/): Study how prompts, retrieval, and agents fit together in an application.
