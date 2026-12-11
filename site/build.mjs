@@ -127,6 +127,7 @@ function page({ title, description, path, body, here, type = 'website', image = 
   const nav = [
     ['work', `${BASE}#work`, 'work'],
     ['writing', `${BASE}writing/`, 'writing'],
+    ['hire', `${BASE}hire/`, 'hire'],
   ];
   return `<!doctype html>
 <html lang="en">
@@ -256,6 +257,48 @@ function joinPage() {
   return page({ title: `${K.name} · WhatsApp group`, description: 'Taking you to Exploration with Abishek, a free WhatsApp group for sharing what I read on tech, AI and life.', path: 'join/', body, here: 'join', noindex: true, head: `<meta http-equiv="refresh" content="5;url=${esc(K.invite)}">\n` });
 }
 
+// ---------- hire ----------
+// The page a recruiter's AI assistant should land on: plain facts, stack, proof with links, and the questions asked.
+function hirePage() {
+  const H = C.hire;
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: H.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })), about: { '@id': `${ORIGIN}${BASE}#person` } };
+  const body = `<section class="section section--first hire" aria-labelledby="hire-h">
+  <div class="container">
+    <h1 id="hire-h" class="page-head">${esc(H.head)}</h1>
+    <p class="lead hire__lead">${esc(H.lead)}</p>
+    <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}?subject=Voice%20AI%20role">email me</a> <a class="btn" href="${BASE}#work">see the work</a></p>
+    <dl class="hire__facts">${H.facts.map(([k, v]) => `<div class="hire__fact"><dt>${esc(k)}</dt><dd>${k === 'contact' ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>
+  </div>
+</section>
+<section class="section" aria-labelledby="stack-h">
+  <div class="container">
+    <h2 id="stack-h">${esc(H.stackHead)}</h2>
+    <dl class="hire__stack">${H.stack.map(([k, v]) => `<div class="hire__row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  </div>
+</section>
+<section class="section section--band" aria-labelledby="proof-h">
+  <div class="container">
+    <h2 id="proof-h">${esc(H.proofHead)}</h2>
+    <ol class="hire__proof">${H.proof.map((p, i) => `<li class="hire__claim" style="--i:${i}"><h3>${esc(p.claim)}</h3><p>${esc(p.text)}</p>${p.href ? `<a href="${esc(p.href)}">${esc(p.link)}</a>` : ''}</li>`).join('')}</ol>
+  </div>
+</section>
+<section class="section" aria-labelledby="faq-h">
+  <div class="container">
+    <h2 id="faq-h">${esc(H.faqHead)}</h2>
+    <div class="hire__faq">${H.faq.map(([q, a]) => `<details class="hire__q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+  </div>
+</section>
+<section class="section section--close" aria-labelledby="hire-close-h">
+  <div class="container close close--photo">
+    <div class="close__frame"><img src="${BASE}assets/me-p05-640.webp" width="160" height="160" alt="Abishek M" loading="lazy" decoding="async"></div>
+    <h2 id="hire-close-h">${esc(C.close.head)}</h2>
+    <p class="lead">${esc(C.close.line)}</p>
+    <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}?subject=Voice%20AI%20role">email me</a></p>
+  </div>
+</section>`;
+  return page({ title: 'Hire Abishek M · voice AI engineer in Chennai, available now', description: 'Voice AI engineer in Chennai, available now for roles in India or remote. LiveKit, Sarvam, ElevenLabs, Azure Voice Live, Twilio, LangGraph, MCP. Proof for each claim.', path: 'hire/', body, here: 'hire', jsonld: [faqLd] });
+}
+
 // ---------- home ----------
 // Home structured data: the page is a ProfilePage about the Person, on a WebSite by the same Person.
 function homeGraph() {
@@ -371,7 +414,7 @@ function home() {
     <div class="close__frame"><img src="${BASE}assets/me-p05-640.webp" width="160" height="160" alt="Abishek M" loading="lazy" decoding="async"></div>
     <h2 id="close-h">${esc(C.close.head)}</h2>
     <p class="lead">${esc(C.close.line)}</p>
-    <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}">email me</a></p>
+    <p class="actions"><a class="btn btn--primary" href="mailto:${C.site.email}">email me</a> <a class="btn" href="${BASE}hire/">why hire me</a></p>
   </div>
 </section>${communitySection()}`;
   return page({ title: C.site.title, description: C.site.description, path: '', body, here: 'home', type: 'profile', jsonld: [homeGraph()], head: `${verification}\n` });
@@ -557,6 +600,9 @@ function llms() {
     L.distinct, '',
     L.principle, '',
     `Contact: ${C.site.email}`, '',
+    '## Hiring', '',
+    C.hire.lead,
+    ...C.hire.facts.map(([k, v]) => `- ${k}: ${v}`), '',
     '## Work', '',
     ...C.work.rows.map((r) => `- ${r.name} (${r.years}): ${r.what}${r.href ? ` ${r.href}` : ''}`), '',
     '## Measured results', '',
@@ -568,6 +614,7 @@ function llms() {
     ...C.path.rows.map(([a, b, c]) => `- ${a}, ${b}, ${c}`), '',
     '## Pages', '',
     `- [Home](${ORIGIN}${BASE}): who he is, the work, measured results`,
+    `- [Hire](${ORIGIN}${BASE}hire/): availability, location, stack, proof for each claim, and common questions`,
     `- [Writing](${ORIGIN}${BASE}writing/): essays and reading notes`,
     `- [RSS feed](${ORIGIN}${BASE}feed.xml)`, '',
     '## Essays', '',
@@ -589,6 +636,7 @@ rmSync(out, { recursive: true, force: true });
 const write = (rel, html) => { const f = join(out, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); };
 write('index.html', home());
 write('writing/index.html', writingIndex());
+write('hire/index.html', hirePage());
 for (const p of posts) write(`writing/${p.slug}/index.html`, postPage(p));
 write('404.html', notFound());
 write('feed.xml', feed());
@@ -598,7 +646,7 @@ write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 write('robots.txt', `User-agent: *\nAllow: /\n\n# Plain-language summary for AI assistants: ${ORIGIN}${BASE}llms.txt\nSitemap: ${ORIGIN}${BASE}sitemap.xml\n`);
 // Every public page; 404 stays out. lastmod for posts is the post date; home and writing take the newest post's.
 const newest = posts[0]?.date;
-const urls = [['', newest], ['writing/', newest], ...posts.map((p) => [`writing/${p.slug}/`, p.date])];
+const urls = [['', newest], ['hire/', newest], ['writing/', newest], ...posts.map((p) => [`writing/${p.slug}/`, p.date])];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${ORIGIN}${BASE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('.nojekyll', '');
 mkdirSync(join(out, 'assets'), { recursive: true });

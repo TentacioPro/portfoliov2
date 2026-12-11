@@ -195,7 +195,7 @@ export const touchScript = `(function () {
 export const motionScript = `(function () {
   if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('has-motion');
-  var t = document.querySelectorAll('main .section h2, main .section .lead, .work, .tl, .journey, .figure-cell, .statement, .strip, .row, .postrow, .timeline, .index--path tr, .close > *, .community__text, .community__gate, .essay-fig, .prose > *');
+  var t = document.querySelectorAll('main .section h2, main .section .lead, .work, .tl, .journey, .hire__proof, .hire__facts, .figure-cell, .statement, .strip, .row, .postrow, .timeline, .index--path tr, .close > *, .community__text, .community__gate, .essay-fig, .prose > *');
   var seen = new Map();
   t.forEach(function (el) { var p = el.parentElement, n = seen.get(p) || 0; el.style.setProperty('--reveal-delay', Math.min(n, 5) * 70 + 'ms'); seen.set(p, n + 1); el.classList.add('reveal'); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });

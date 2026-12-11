@@ -46,7 +46,7 @@ for (const f of pages) {
   if (w !== 1200 || h !== 630) miss(f, `og:image is ${w}x${h}`);
   if (size > 300 * 1024) miss(f, `og:image is ${Math.round(size / 1024)} KB`);
   const type = attr(html, /property="og:type" content="([^"]+)"/);
-  const want = canonical === ORIGIN ? 'profile' : canonical.endsWith('/writing/') ? 'website' : 'article';
+  const want = canonical === ORIGIN ? 'profile' : (canonical.endsWith('/writing/') || canonical.endsWith('/hire/')) ? 'website' : 'article';
   if (type !== want) miss(f, `og:type ${type}, want ${want}`);
   if (want === 'profile' && !/"@type":"Person"/.test(html)) miss(f, 'Person JSON-LD');
   if (want === 'article' && !/"@type":"BlogPosting"/.test(html)) miss(f, 'BlogPosting JSON-LD');
