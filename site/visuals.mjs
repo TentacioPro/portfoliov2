@@ -49,7 +49,7 @@ const ats = (() => {
   return svg('ats', body, 'Diagram: applicants move through applied, screen, interview and offer in one flow');
 })();
 
-const voiceBars = (heights, x0, step, mid, scale = 1) => heights.map((h, i) => `<rect class="fill-mute" x="${x0 + i * step}" y="${mid - (h * scale) / 2}" width="5" height="${h * scale}" rx="2"/>`).join('');
+const voiceBars = (heights, x0, step, mid, scale = 1) => heights.map((h, i) => `<rect class="fill-mute wave" style="--w:${i}" x="${x0 + i * step}" y="${mid - (h * scale) / 2}" width="5" height="${h * scale}" rx="2"/>`).join('');
 const flat = (n, x0, y) => Array.from({ length: n }, (_, i) => `<rect class="fill-mute" x="${x0 + i * 9}" y="${y}" width="5" height="2" rx="1" opacity=".6"/>`).join('');
 const nammakural = svg('nk',
   voiceBars([10, 22, 34, 18, 40, 28, 14, 36, 24, 30, 16, 26], 8, 9, 50)
@@ -148,5 +148,13 @@ export const motionScript = `(function () {
   var seen = new Map();
   t.forEach(function (el) { var p = el.parentElement, n = seen.get(p) || 0; el.style.setProperty('--reveal-delay', Math.min(n, 5) * 70 + 'ms'); seen.set(p, n + 1); el.classList.add('reveal'); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal .dg').forEach(function (g) {
+    var n = 0;
+    Array.prototype.forEach.call(g.children, function (c) {
+      if (c.tagName === 'defs' || c.tagName === 'path') return;
+      c.style.setProperty('--part', Math.min(n++, 24) * 40 + 'ms');
+      var o = c.getAttribute('opacity'); if (o) c.style.setProperty('--o', o);
+    });
+  });
   t.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight * 0.92) el.classList.add('is-in'); else io.observe(el); });
 })();`;

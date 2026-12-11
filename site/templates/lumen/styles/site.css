@@ -369,3 +369,27 @@ a:hover { text-decoration-color: var(--color-accent); }
   .theme-toggle { display: none !important; }
   .nav__links { gap: 10px; } .nav__row { gap: 8px; }
 }
+
+/* ---------- motion for the diagrams and the photo (11 Dec 2026, owner: "no animations on the images") ---------- */
+/* diagrams: each box, label and bar arrives in turn while the lines draw */
+.has-motion .reveal .dg > :is(rect, text, circle) { opacity: 0; transform: translateY(6px) scale(.94); transform-box: fill-box; transform-origin: center; transition: opacity .45s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms + var(--part, 0ms)), transform .45s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms + var(--part, 0ms)); }
+.has-motion .reveal.is-in .dg > :is(rect, text, circle) { opacity: var(--o, 1); transform: none; }
+/* the box where code decides gets one pulse once it is drawn */
+@keyframes key-pulse { 0%, 100% { stroke-width: 1; } 40% { stroke-width: 2.6; } }
+.has-motion .reveal.is-in .dg .box--key { animation: key-pulse 1.1s ease-in-out calc(var(--reveal-delay, 0ms) + 900ms + var(--part, 0ms)) 2; }
+/* voice waveforms keep speaking, quietly; the flat line after the cut stays flat */
+@keyframes speak { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.45); } }
+.has-motion .reveal.is-in .dg .wave { animation: speak 1.3s ease-in-out calc(var(--w, 0) * -110ms) infinite; }
+.has-motion .reveal.is-in .dg .wave[height="2"] { animation: none; }
+/* the photo: arrives, then two soft "listening" rings, like a call picking up */
+@keyframes listen { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent) 40%, transparent); } 100% { box-shadow: 0 0 0 18px transparent; } }
+.has-motion .close__frame.reveal { transform: scale(.82); }
+.has-motion .close__frame.reveal.is-in { transform: none; animation: listen 1.6s ease-out calc(var(--reveal-delay, 0ms) + 500ms) 2; }
+.has-motion .close__frame img { transition: transform 1.2s var(--ease-out); }
+.has-motion .close__frame.reveal:not(.is-in) img { transform: translateY(-14%) scale(2); }
+@media (hover: hover) {
+  .close__frame:hover img { transform: translateY(-14%) scale(1.78); transition: transform .4s var(--ease-out); }
+  .close__frame { transition: box-shadow var(--dur-short) var(--ease-out); }
+  .close__frame:hover { box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-accent) 25%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .dg .wave, .dg .box--key, .close__frame { animation: none !important; } }
