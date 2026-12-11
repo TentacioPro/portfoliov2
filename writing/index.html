@@ -211,6 +211,14 @@
   var seen = new Map();
   t.forEach(function (el) { var p = el.parentElement, n = seen.get(p) || 0; el.style.setProperty('--reveal-delay', Math.min(n, 5) * 70 + 'ms'); seen.set(p, n + 1); el.classList.add('reveal'); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal .dg').forEach(function (g) {
+    var n = 0;
+    Array.prototype.forEach.call(g.children, function (c) {
+      if (c.tagName === 'defs' || c.tagName === 'path') return;
+      c.style.setProperty('--part', Math.min(n++, 24) * 40 + 'ms');
+      var o = c.getAttribute('opacity'); if (o) c.style.setProperty('--o', o);
+    });
+  });
   t.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight * 0.92) el.classList.add('is-in'); else io.observe(el); });
 })();</script>
 <script>
