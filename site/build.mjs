@@ -326,7 +326,8 @@ function home() {
   <div class="container">
     <p class="statement">${esc(C.statement.text)}</p>
     <p class="lead statement__line">${esc(C.statement.line)}</p>
-    ${V.strip}
+    ${V.journey}
+    <script>${V.journeyScript}</script>
   </div>
 </section>
 
@@ -334,7 +335,7 @@ function home() {
   <div class="container rows-grid">
     <h2 id="method-h">${esc(C.method.head)}</h2>
     <dl class="rows">
-      ${C.method.rows.map((r) => `<div class="row"><dt>${V.methodIcons[r.title] || ''}${esc(r.title)}</dt><dd>${esc(r.text)}</dd></div>`).join('')}
+      ${C.method.rows.map((r) => `<div class="row"><dt>${V.methodIcons[r.title] || ''}${esc(r.title)}</dt><dd>${esc(r.text)}${r.title === 'Any coding agent' ? V.toolLogos : ''}</dd></div>`).join('')}
     </dl>
   </div>
 </section>
@@ -376,7 +377,7 @@ function home() {
 }
 
 function postRow(p, compact = false) {
-  return `<li class="postrow"><a href="${BASE}writing/${p.slug}/"><span class="postrow__title">${esc(p.title)}</span>${compact ? '' : `<span class="postrow__summary">${esc(p.summary)}</span>`}</a><span class="postrow__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span class="tag">${p.kind === 'written' ? 'essay' : 'note'}</span></span></li>`;
+  return `<li class="postrow"><a href="${BASE}writing/${p.slug}/">${V.postIcon(p)}<span class="postrow__title">${esc(p.title)}</span>${compact ? '' : `<span class="postrow__summary">${esc(p.summary)}</span>`}</a><span class="postrow__meta"><time datetime="${p.date}">${fmtDate(p.date)}</time><span class="tag">${p.kind === 'written' ? 'essay' : 'note'}</span></span></li>`;
 }
 
 // ---------- writing ----------
