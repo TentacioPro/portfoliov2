@@ -264,3 +264,108 @@ a:hover { text-decoration-color: var(--color-accent); }
   .notes, .pager { grid-template-columns: minmax(0, 1fr); }
   .pager__link--next { text-align: left; }
 }
+
+/* ---------- visuals (11 Dec 2026): diagrams, icons, one photo and scroll reveals, from the reviewed preview ---------- */
+/* diagrams share the hero call path's look; colours come from the tokens, so dark mode follows */
+.dg { display: block; width: 100%; height: auto; overflow: visible; }
+.dg .box { fill: var(--color-paper); stroke: var(--color-rule-2); stroke-width: 1; }
+.dg .box--key { stroke: var(--color-accent); }
+.dg .ln { stroke: var(--color-rule-2); stroke-width: 1; fill: none; }
+.dg .ln--key { stroke: var(--color-accent); }
+.dg .ln--dash { stroke-dasharray: 3 3; }
+.dg .tx { font: 400 10.5px var(--font-outlier); fill: var(--color-muted); }
+.dg .tx--key { fill: var(--color-ink); }
+.dg .tx--accent { fill: var(--color-accent-2); }
+.dg .fill-mute { fill: var(--color-rule-2); }
+.dg .fill-key { fill: var(--color-accent); }
+.dg .fill-accent2 { fill: var(--color-accent-2); }
+
+/* header icons (hidden on phones; github and linkedin stay in the footer) */
+.nav__icon { display: inline-grid; place-items: center; width: 36px; height: 36px; color: var(--color-ink-2); border-radius: 999px; }
+.nav__icon:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.nav__icon svg { width: 18px; height: 18px; }
+
+/* work: one row per project, each with its diagram */
+.works { list-style: none; margin: 0; padding: 0; }
+.work { display: grid; grid-template-columns: 320px minmax(0, 1fr) auto; gap: var(--space-xl, 40px); align-items: center; padding-block: var(--space-lg, 28px); border-top: 1px solid var(--color-rule); }
+.work:last-child { border-bottom: 1px solid var(--color-rule); }
+.work__fig { margin: 0; padding: 12px 14px; border-radius: var(--radius-card); }
+.work__name { font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); line-height: 1.15; text-transform: lowercase; margin: 0 0 6px; }
+.work__name a { text-decoration-color: var(--color-rule-2); }
+.work__text { margin: 0; color: var(--color-ink-2); max-width: 60ch; }
+.work__year { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; align-self: start; padding-top: 6px; }
+
+/* figures: before/after bars, the cut waveform, one tick per migrated item */
+.bar { margin-top: 10px; display: grid; gap: 4px; max-width: 220px; }
+.bar__track { position: relative; height: 6px; border-radius: 3px; background: var(--color-rule); }
+.bar__now { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--color-accent); min-width: 3px; }
+.bar__legend { display: flex; justify-content: space-between; font: 400 12px var(--font-outlier); color: var(--color-muted); }
+.bar__legend b { font-weight: 400; color: var(--color-accent); }
+.ticks { margin-top: 10px; display: grid; grid-template-columns: repeat(15, 10px); gap: 3px; }
+.ticks i { width: 10px; height: 10px; border-radius: 2px; background: var(--color-accent); opacity: .85; }
+.cut { margin-top: 10px; max-width: 220px; }
+
+.strip { margin-top: var(--space-xl, 40px); max-width: 720px; }
+.row dt { display: flex; gap: 12px; align-items: center; }
+.row__icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--color-rule-2); color: var(--color-accent); background: var(--color-paper); }
+.row__icon svg { width: 20px; height: 20px; }
+.timeline { margin-bottom: var(--space-lg, 28px); max-width: 960px; }
+
+/* close: the one photo beside "hiring for voice ai?" */
+.close--photo { grid-template-columns: auto minmax(0, 1fr); column-gap: 40px; row-gap: 16px; align-items: center; }
+.close__frame { grid-row: span 3; width: 160px; height: 160px; border-radius: 50%; overflow: hidden; border: 1px solid var(--color-rule-2); }
+.close__frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 56% 45%; transform: translateY(-14%) scale(1.7); transform-origin: 56% 50%; }
+
+/* essay figure: wide diagrams scroll inside their card instead of shrinking text */
+.essay-fig { margin: 32px 0; padding: 18px; border-radius: var(--radius-card); }
+.essay-fig figcaption { margin-top: 10px; font-size: var(--text-sm); color: var(--color-muted); }
+.dg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.essay-fig .dg-scroll .dg { min-width: 600px; }
+
+/* one-time arrival on the hero call path */
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes seal-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent) 45%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.callpath__lane .node { animation: arrive .5s var(--ease-out) both; }
+.callpath__lane .node:nth-child(2) { animation-delay: .15s; } .callpath__lane .node:nth-child(3) { animation-delay: .3s; }
+.callpath__lane .node:nth-child(4) { animation-delay: .45s; } .callpath__lane .node:nth-child(5) { animation-delay: .6s; }
+.callpath__seal .node:last-child { animation: arrive .5s var(--ease-out) .9s both, seal-pulse 1s ease-out 1.4s 1; }
+
+/* scroll reveals: the inline script adds .has-motion only when motion is allowed */
+.has-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out) var(--reveal-delay, 0ms), transform .6s var(--ease-out) var(--reveal-delay, 0ms); }
+.has-motion .reveal.is-in { opacity: 1; transform: none; }
+.has-motion .reveal .dg .ln { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.1s var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms); }
+.has-motion .reveal .dg .ln--dash { stroke-dasharray: 3 3; stroke-dashoffset: 0; }
+.has-motion .reveal.is-in .dg .ln { stroke-dashoffset: 0; }
+.has-motion .figure-cell .bar__now { transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms); }
+.has-motion .figure-cell.is-in .bar__now { transform: none; }
+.has-motion .figure-cell .ticks i { opacity: 0; transition: opacity .25s ease-out 300ms; }
+.has-motion .figure-cell.is-in .ticks i { opacity: .85; }
+@media (hover: hover) {
+  .work__fig { transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+  .work:hover .work__fig { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+}
+@media (prefers-reduced-motion: reduce) { .callpath__lane .node, .callpath__seal .node:last-child { animation: none; } }
+
+/* responsive (tested at 14 widths, 320 to 2560 px) */
+@media (max-width: 900px) {
+  .work { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .work__fig { max-width: 320px; }
+  .work__year { padding-top: 0; }
+  .close--photo { grid-template-columns: minmax(0, 1fr); }
+  .close__frame { grid-row: auto; width: 120px; height: 120px; }
+  .timeline { display: none; }
+}
+@media (max-width: 700px) {
+  .strip { display: none; }   /* the sentence above already says it */
+  .essay-fig figcaption::before { content: "swipe the diagram \2192  "; color: var(--color-accent); }
+}
+@media (max-width: 520px) {
+  .nav__links li:has(> .nav__icon), .nav__links .nav__icon { display: none; }
+  .nav__links { gap: 14px; }
+  .nav__links a, .nav__links button, .wordmark { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 400px) { .work__fig .dg .tx { font-size: 12px; } }
+@media (max-width: 359px) {
+  .theme-toggle { display: none !important; }
+  .nav__links { gap: 10px; } .nav__row { gap: 8px; }
+}
