@@ -7,6 +7,8 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 // Arrowheads: ids are per-SVG to keep the page valid when several diagrams share it.
 const defs = (id) => `<defs><marker id="ah-${id}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z" class="fill-mute"/></marker><marker id="ahk-${id}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z" class="fill-key"/></marker></defs>`;
 const svg = (id, body, label, box = '0 0 220 120', cls = 'dg') => `<svg class="${cls}" viewBox="${box}" role="img" aria-label="${esc(label)}">${defs(id)}${body.replaceAll('#ah)', `#ah-${id})`).replaceAll('#ahk)', `#ahk-${id})`)}</svg>`;
+// A signal dot that travels the diagram's flow (CSS offset-path; only moves when motion is allowed).
+const sig = (d, delay = 0, dur = 3.2) => `<circle class="signal" r="3.5" style="offset-path:path('${d}');--sd:${delay}s;--dur:${dur}s"/>`;
 const box = (x, y, w, t, key = false, h = 24) => `<rect class="box${key ? ' box--key' : ''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="tx${key ? ' tx--key' : ''}" x="${x + w / 2}" y="${y + h / 2 + 3.5}" text-anchor="middle">${t}</text>`;
 
 const dental = svg('dental',
@@ -14,7 +16,8 @@ const dental = svg('dental',
   + '<path class="ln" d="M34 30 V44 H110 M110 30 V54 M186 30 V44 H110" marker-end="url(#ahk)"/>'
   + box(50, 56, 120, 'confirm twice', true)
   + '<path class="ln ln--key" d="M110 80 V92" marker-end="url(#ahk)"/>'
-  + box(70, 94, 80, 'calendar', false, 22),
+  + box(70, 94, 80, 'calendar', false, 22)
+  + sig('M34 30 V44 H110 V104', 0) + sig('M110 30 V104', 1.1) + sig('M186 30 V44 H110 V104', 2.2),
   'Diagram: book, move or cancel all pass through confirm twice before the calendar changes');
 
 const page = (x, label) => `<rect class="box" x="${x}" y="8" width="64" height="84" rx="4"/><rect class="fill-mute" x="${x + 8}" y="16" width="34" height="6" rx="2" opacity=".9"/><rect class="fill-mute" x="${x + 8}" y="28" width="48" height="22" rx="2" opacity=".45"/><rect class="fill-mute" x="${x + 8}" y="56" width="22" height="26" rx="2" opacity=".45"/><rect class="fill-mute" x="${x + 34}" y="56" width="22" height="26" rx="2" opacity=".45"/><text class="tx" x="${x + 32}" y="106" text-anchor="middle">${label}</text>`;
@@ -22,7 +25,8 @@ const translator = svg('translator',
   page(4, 'original') + page(152, 'translated')
   + '<path class="ln ln--key" d="M74 40 H146" marker-end="url(#ahk)"/>'
   + '<text class="tx tx--key" x="110" y="32" text-anchor="middle">same layout</text>'
-  + '<rect class="box" x="86" y="58" width="48" height="8" rx="4"/><rect class="fill-key" x="86" y="58" width="30" height="8" rx="4"/>'
+  + '<rect class="box" x="86" y="58" width="48" height="8" rx="4"/><rect class="fill-key meter" x="86" y="58" width="30" height="8" rx="4"/>'
+  + sig('M40 40 H180', 0, 2.6)
   + '<text class="tx" x="110" y="80" text-anchor="middle">cost cap</text><text class="tx" x="110" y="92" text-anchor="middle">per team</text>',
   'Diagram: a page goes in and comes out translated with the same layout, under a cost cap per team');
 
@@ -32,7 +36,8 @@ const interview = svg('interview',
   + '<path class="ln ln--key ln--dash" d="M186 38 V58"/>'
   + '<rect class="box box--key" x="40" y="60" width="176" height="44" rx="6"/>'
   + '<text class="tx tx--accent" x="52" y="78">a grade, and the line</text>'
-  + '<text class="tx" x="52" y="94">from the call behind it</text>',
+  + '<text class="tx" x="52" y="94">from the call behind it</text>'
+  + sig('M35 26 H186 V82', 0, 3.4),
   'Diagram: question, answer, then an LLM judge that grades and quotes the candidate');
 
 const ats = (() => {
@@ -46,6 +51,7 @@ const ats = (() => {
   });
   body += '<path class="ln ln--dash" d="M28 40 C 28 14, 190 14, 190 40"/><text class="tx" x="110" y="16" text-anchor="middle">one flow, end to end</text>';
   body += '<text class="tx" x="110" y="92" text-anchor="middle">the founder’s hiring flows</text>';
+  body += sig('M27 56 H201', 0, 3.6);
   return svg('ats', body, 'Diagram: applicants move through applied, screen, interview and offer in one flow');
 })();
 
@@ -93,7 +99,8 @@ export const strip = svg('strip',
   + '<path class="ln" d="M212 34 H244" marker-end="url(#ah)"/>'
   + '<rect class="box" x="250" y="10" width="170" height="48" rx="8"/><text class="tx" x="335" y="38" text-anchor="middle">proof of concept</text>'
   + '<path class="ln ln--key" d="M424 34 H456" marker-end="url(#ahk)"/>'
-  + '<rect class="box box--key" x="462" y="10" width="172" height="48" rx="8"/><text class="tx tx--key" x="548" y="32" text-anchor="middle">shipped in the</text><text class="tx tx--key" x="548" y="46" text-anchor="middle">team’s stack, reviewed</text>',
+  + '<rect class="box box--key" x="462" y="10" width="172" height="48" rx="8"/><text class="tx tx--key" x="548" y="32" text-anchor="middle">shipped in the</text><text class="tx tx--key" x="548" y="46" text-anchor="middle">team’s stack, reviewed</text>'
+  + sig('M104 34 H548', 0, 4),
   'From a sketch, to a proof of concept, to shipped after senior review', '0 0 640 70', 'dg strip');
 
 // "How i work" icons (Lucide-style strokes), matched by row title.
@@ -119,6 +126,7 @@ export const timeline = (() => {
     b += `<text class="tx${key ? ' tx--key' : ''}" x="${mx(a) + 2}" y="16">${label}</text>`;
   }
   for (const [m, lab] of [[0, 'Jan 2025'], [12, 'Jan 2026'], [23, 'Nov 2026']]) b += `<path class="ln" d="M${mx(m)} 38 V46"/><text class="tx" x="${mx(m)}" y="60" text-anchor="${m === 23 ? 'end' : 'start'}">${lab}</text>`;
+  b += sig(`M${mx(0)} 30 H${mx(23)}`, 0, 5);
   b += `<circle class="fill-accent2" cx="${mx(5)}" cy="68" r="3"/><text class="tx" x="${mx(5) + 8}" y="71">b.e. and the sybil-attack paper, 2025</text>`;
   return svg('timeline', b, 'Timeline: intern from January 2025, trainee from August 2025, AI engineer from May to November 2026', '0 0 940 76', 'dg timeline');
 })();
@@ -135,7 +143,8 @@ export const essayFigures = {
       + '<rect class="box box--key" x="266" y="12" width="140" height="56" rx="8"/><text class="tx tx--key" x="336" y="36" text-anchor="middle">code: is it the</text><text class="tx tx--key" x="336" y="50" text-anchor="middle">same draft, twice?</text>'
       + '<path class="ln ln--key" d="M406 40 H468" marker-end="url(#ahk)"/><text class="tx tx--key" x="414" y="32">yes</text>'
       + '<rect class="box box--key" x="472" y="20" width="160" height="40" rx="8"/><text class="tx tx--key" x="552" y="44" text-anchor="middle">complaint sealed</text>'
-      + '<path class="ln ln--dash" d="M336 68 V110 H183 V64" marker-end="url(#ah)"/><text class="tx tx--accent" x="344" y="96">no: a casual “sari” never counts,</text><text class="tx tx--accent" x="344" y="110">and a changed draft resets the count</text>',
+      + '<path class="ln ln--dash" d="M336 68 V110 H183 V64" marker-end="url(#ah)"/><text class="tx tx--accent" x="344" y="96">no: a casual “sari” never counts,</text><text class="tx tx--accent" x="344" y="110">and a changed draft resets the count</text>'
+      + sig('M52 40 H552', 0, 4),
       'Flow: caller says sari, the agent drafts, code asks whether it is the same draft twice, then the complaint is sealed', '0 0 640 150')}</div><figcaption>The model listens; code decides when a complaint is final.</figcaption></figure>`,
   },
 };
