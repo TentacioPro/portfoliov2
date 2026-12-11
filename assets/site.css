@@ -333,7 +333,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 /* scroll reveals: the inline script adds .has-motion only when motion is allowed */
 .has-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out) var(--reveal-delay, 0ms), transform .6s var(--ease-out) var(--reveal-delay, 0ms); }
 .has-motion .reveal.is-in { opacity: 1; transform: none; }
-.has-motion .reveal .dg .ln { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.1s var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms); }
+.has-motion .reveal .dg .ln { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.1s var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms), stroke .25s ease; }
 .has-motion .reveal .dg .ln--dash { stroke-dasharray: 3 3; stroke-dashoffset: 0; }
 .has-motion .reveal.is-in .dg .ln { stroke-dashoffset: 0; }
 .has-motion .figure-cell .bar__now { transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out) calc(var(--reveal-delay, 0ms) + 250ms); }
@@ -372,7 +372,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 
 /* ---------- motion for the diagrams and the photo (11 Dec 2026, owner: "no animations on the images") ---------- */
 /* diagrams: each box, label and bar arrives in turn while the lines draw */
-.has-motion .reveal .dg > :is(rect, text, circle):not(.signal) { opacity: 0; transform: translateY(6px) scale(.94); transform-box: fill-box; transform-origin: center; transition: opacity .45s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms + var(--part, 0ms)), transform .45s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms + var(--part, 0ms)); }
+.has-motion .reveal .dg > :is(rect, text, circle):not(.signal) { opacity: 0; transform: translateY(6px) scale(.94); transform-box: fill-box; transform-origin: center; transition: opacity .45s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms + var(--part, 0ms)), transform .45s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms + var(--part, 0ms)), stroke .25s ease, stroke-width .25s ease, fill .25s ease; }
 .has-motion .reveal.is-in .dg > :is(rect, text, circle):not(.signal) { opacity: var(--o, 1); transform: none; }
 /* the box where code decides gets one pulse once it is drawn */
 @keyframes key-pulse { 0%, 100% { stroke-width: 1; } 40% { stroke-width: 2.6; } }
@@ -414,3 +414,38 @@ a:hover { text-decoration-color: var(--color-accent); }
 .has-motion .callpath__lane .node:nth-child(5) { animation-delay: .6s, 4.8s; }
 @media (prefers-reduced-motion: reduce) { .dg .signal, .dg .meter, .dg .ln--key, .callpath__lane .node { animation: none !important; } .dg .signal { display: none; } }
 @supports not (offset-path: path('M0 0 H1')) { .dg .signal { display: none; } }
+
+/* hover (pointer devices only): every diagram, and every part of it, answers the cursor */
+@media (hover: hover) {
+  .dg .box, .dg .ln, .dg .tx, .dg rect, .node, .row__icon, .figure-cell .bar__track, .figure-cell .figure-value { transition: stroke .25s ease, stroke-width .25s ease, fill .25s ease, transform .25s var(--ease-out), border-color .25s ease, box-shadow .25s ease, color .25s ease, height .25s ease; }
+  .dg .tx { pointer-events: none; }
+  .dg .signal { transition: scale .3s var(--ease-out); }
+  /* the diagram you point at warms up: lines take the accent, labels darken, the signal grows */
+  :is(.work, .essay-fig, .strip, .timeline):hover .dg .ln:not(.ln--dash), :is(.strip, .timeline):hover.dg .ln:not(.ln--dash) { stroke: color-mix(in oklch, var(--color-accent) 55%, var(--color-rule-2)); }
+  :is(.work, .essay-fig):hover .dg .tx, :is(.strip, .timeline):hover.dg .tx { fill: var(--color-ink-2); }
+  :is(.work, .essay-fig):hover .dg .signal, :is(.strip, .timeline):hover.dg .signal { scale: 1.45; }
+  /* each box answers on its own */
+  .dg .box:hover { stroke: var(--color-accent); stroke-width: 2; }
+  .dg .box:hover + .tx, .dg .box:hover + .tx + .tx { fill: var(--color-ink); }
+  .dg .box--key:hover { fill: color-mix(in oklch, var(--color-accent) 10%, var(--color-paper)); }
+  .dg .fill-mute:hover, .dg .fill-key:hover { fill: var(--color-accent); }
+  /* figures: the bar thickens, the ticks brighten, the number takes the accent */
+  .figure-cell:hover .bar__track { height: 9px; }
+  .figure-cell:hover .figure-value { color: var(--color-accent); }
+  .figure-cell:hover .ticks i { opacity: 1; }
+  /* how i work: the icon lifts and tilts */
+  .row:hover .row__icon { transform: translateY(-2px) rotate(-6deg); border-color: var(--color-accent); box-shadow: var(--shadow-card); }
+  /* hero call path: each step lifts */
+  .callpath .node:hover { transform: translateY(-2px); border-color: var(--color-accent); color: var(--color-ink); box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-accent) 15%, transparent); }
+  .essay-fig { transition: box-shadow var(--dur-short) var(--ease-out); }
+  .essay-fig:hover { box-shadow: var(--shadow-card); }
+}
+/* your photo on hover: leans in, a "speaking" ring answers, like the call picking up */
+@keyframes photo-ring { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent) 45%, transparent), 0 0 0 0 color-mix(in oklch, var(--color-accent) 25%, transparent); } 100% { box-shadow: 0 0 0 12px transparent, 0 0 0 24px transparent; } }
+@media (hover: hover) {
+  .close__frame { cursor: default; transition: transform .35s var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+  .close__frame:hover, .has-motion .close__frame.reveal.is-in:hover { transform: translateY(-4px) rotate(-2deg) scale(1.04); animation: photo-ring 1.2s ease-out infinite; }
+  .close__frame:hover img, .has-motion .close__frame.reveal:hover img { transform: translateY(-14%) scale(1.82); }
+  .close__frame:hover ~ h2 { color: var(--color-accent); transition: color .3s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .close__frame:hover { animation: none !important; transform: none !important; } }
