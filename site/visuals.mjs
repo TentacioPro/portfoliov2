@@ -145,7 +145,7 @@ export const essayFigures = {
       + box(312, 14, 172, 'context: where it stands') + box(312, 44, 172, 'tasks: what is open') + box(312, 74, 172, 'log: one line per task') + box(312, 104, 172, 'verify: claim + command', true)
       + '<text class="tx tx--accent" x="398" y="144" text-anchor="middle">evidence before “done” stayed</text>'
       + sig('M110 23 A52 52 0 1 1 109.99 23', 0, 4.2) + sig('M196 75 H312', 1.2, 4.2),
-      'Before: every task walked a six-step loop. After: a few Markdown files per project, context, tasks, log and verify; evidence before done stayed', '0 0 492 152')}</div><figcaption>From a six-step loop to four small files; the evidence rule survived.</figcaption></figure>`,
+      'Before: every task walked a six-step loop. After: a few Markdown files per project, context, tasks, log and verify; evidence before done stayed', '0 0 492 152')}</div><ol class="flow" aria-hidden="true"><li class="flow__step" style="--i:0">before: every task walked six steps: read, red, green, gate, record, update</li><li class="flow__step flow__step--note" style="--i:1">models got better</li><li class="flow__step" style="--i:2">context: where it stands</li><li class="flow__step" style="--i:3">tasks: what is open</li><li class="flow__step" style="--i:4">log: one line per task</li><li class="flow__step flow__step--key" style="--i:5">verify: claim + command</li><li class="flow__step flow__step--note" style="--i:6">evidence before “done” stayed</li></ol><figcaption>From a six-step loop to four small files; the evidence rule survived.</figcaption></figure>`,
   },
   'finding-a-link-by-what-i-remember': {
     after: 'where-the-shortcut-broke',
@@ -157,7 +157,7 @@ export const essayFigures = {
       + box(444, 14, 150, 'found: second result', true) + box(444, 74, 150, 'missed: not in top ten')
       + '<text class="tx tx--accent" x="312" y="132" text-anchor="middle">same article: remembered words match, remembered purpose does not</text>'
       + sig('M112 26 H258 V50 H337 H420 V26 H519', 0, 4) + sig('M112 86 H258 V60 H337 H420 V86 H519', 2, 4),
-      'Two queries for the same article through the keyword index: the remembered wording finds it as the second result, the remembered purpose misses the top ten', '0 0 598 140')}</div><figcaption>The words I remembered matched the text; the purpose I remembered did not.</figcaption></figure>`,
+      'Two queries for the same article through the keyword index: the remembered wording finds it as the second result, the remembered purpose misses the top ten', '0 0 598 140')}</div><ol class="flow" aria-hidden="true"><li class="flow__step" style="--i:0">“start by running the test suite”</li><li class="flow__step flow__step--key" style="--i:1">keyword index</li><li class="flow__step flow__step--key" style="--i:2">found: second result</li><li class="flow__step" style="--i:3">“baseline before editing”</li><li class="flow__step" style="--i:4">keyword index</li><li class="flow__step flow__step--note" style="--i:5">missed: not in the top ten</li></ol><figcaption>The words I remembered matched the text; the purpose I remembered did not.</figcaption></figure>`,
   },
   'when-sari-is-not-yes': {
     after: 'the-rule-i-settled-on-first',
@@ -171,11 +171,27 @@ export const essayFigures = {
       + '<rect class="box box--key" x="472" y="20" width="160" height="40" rx="8"/><text class="tx tx--key" x="552" y="44" text-anchor="middle">complaint sealed</text>'
       + '<path class="ln ln--dash" d="M336 68 V110 H183 V64" marker-end="url(#ah)"/><text class="tx tx--accent" x="344" y="96">no: a casual “sari” never counts,</text><text class="tx tx--accent" x="344" y="110">and a changed draft resets the count</text>'
       + sig('M52 40 H552', 0, 4),
-      'Flow: caller says sari, the agent drafts, code asks whether it is the same draft twice, then the complaint is sealed', '0 0 640 150')}</div><figcaption>The model listens; code decides when a complaint is final.</figcaption></figure>`,
+      'Flow: caller says sari, the agent drafts, code asks whether it is the same draft twice, then the complaint is sealed', '0 0 640 150')}</div><ol class="flow" aria-hidden="true"><li class="flow__step" style="--i:0">caller: “sari”</li><li class="flow__step" style="--i:1">agent drafts the complaint</li><li class="flow__step flow__step--key" style="--i:2">code: is it the same draft, twice?</li><li class="flow__step flow__step--key" style="--i:3">yes → complaint sealed</li><li class="flow__step flow__step--note" style="--i:4">no: a casual “sari” never counts, and a changed draft resets the count</li></ol><figcaption>The model listens; code decides when a complaint is final.</figcaption></figure>`,
   },
 };
 
 // Scroll reveals: content stays visible without JS and with reduced motion. Inlined in every page.
+// Touch screens have no hover: play each picture's hover moment once as it crosses the middle of the screen, and again on tap.
+export const touchScript = `(function () {
+  if (!window.matchMedia || !matchMedia('(hover: none)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var sel = '.work, .essay-fig, .figure-cell, .row, .postrow, .close__frame';
+  var els = document.querySelectorAll(sel), timers = new WeakMap();
+  function play(el) {
+    clearTimeout(timers.get(el)); el.classList.remove('is-live'); void el.offsetWidth; el.classList.add('is-live');
+    timers.set(el, setTimeout(function () { el.classList.remove('is-live'); }, 2400));
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { rootMargin: '-40% 0px -40% 0px' });
+  els.forEach(function (el) {
+    io.observe(el);
+    if (el.matches('.work, .essay-fig, .figure-cell, .close__frame, .row')) el.addEventListener('click', function (ev) { if (!ev.target.closest('a')) play(el); });
+  });
+})();`;
+
 export const motionScript = `(function () {
   if ((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('has-motion');

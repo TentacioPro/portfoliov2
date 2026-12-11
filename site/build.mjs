@@ -167,7 +167,7 @@ ${fonts}
     <nav aria-label="main">
       <ul class="nav__links">
         ${nav.map(([k, href, label]) => `<li><a href="${href}"${here === k ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}
-        <li><button class="theme-toggle" type="button" data-theme-toggle hidden>dark<span class="theme-toggle__mode"> mode</span></button></li>
+        <li><button class="theme-toggle theme-toggle--icon" type="button" data-theme-toggle hidden aria-label="Switch to dark mode"><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></li>
         ${C.site.links.filter((l) => V.navIcons[l.label]).map((l) => `<li><a class="nav__icon" href="${l.href}" aria-label="${l.label === 'github' ? 'GitHub' : 'LinkedIn'}">${V.navIcons[l.label]}</a></li>`).join('')}
         <li><a class="btn btn--secondary btn--small" href="mailto:${C.site.email}">email</a></li>
       </ul>
@@ -193,7 +193,7 @@ ${body}
   // Light for everyone by default; dark only when the visitor picks it (remembered in this browser).
   var r = document.documentElement;
   function cur() { return r.dataset.theme === 'dark' ? 'dark' : 'light'; }
-  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.innerHTML = n + '<span class="theme-toggle__mode"> mode</span>'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); }
+  function paint() { var n = cur() === 'dark' ? 'light' : 'dark'; b.setAttribute('aria-label', 'Switch to ' + n + ' mode'); b.title = 'Switch to ' + n + ' mode'; }
   b.hidden = false; paint();
   b.addEventListener('click', function () {
     if (cur() === 'dark') { delete r.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
@@ -203,6 +203,7 @@ ${body}
 })();
 </script>
 <script>${V.motionScript}</script>
+<script>${V.touchScript}</script>
 ${beacon}
 </body>
 </html>
