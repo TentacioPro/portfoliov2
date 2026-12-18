@@ -166,7 +166,7 @@ export const hire = {
     { claim: 'Speech to structured data', text: 'TailorLoop turns a tailor’s spoken measurements into confirmed order cards; its extractor scores 23/23 orders and 261/261 fields.', href: 'https://github.com/TentacioPro/tailorloop', link: 'tailorloop on GitHub' },
     { claim: 'Works with coding agents, with evidence', text: 'AgenticLoop, an open-source, test-first workflow for coding agents; every claim of done carries the command that proved it.', href: 'https://github.com/TentacioPro/AgenticLoop', link: 'AgenticLoop on GitHub' },
     { claim: 'Published', text: 'A paper on Sybil attack detection at ICDSAAI 2025, in IEEE Xplore.', href: 'https://ieeexplore.ieee.org/document/11011841', link: 'the paper on IEEE Xplore' },
-    { claim: 'Builds in public', text: 'Scaler × Wispr Flow Build for Bharat finalist with NammaKural, a Tamil and Tanglish civic voice agent, Nov 2026.', href: 'https://github.com/TentacioPro/NammaKural', link: 'NammaKural on GitHub' },
+    { claim: 'Builds in public', text: 'Scaler × Wispr Flow India Runs on Voice: Top 500 Finalists with NammaKural, a Tamil civic voice agent. Case study from idea to finale.', href: '/writing/nammakural-idea-to-finale/', link: 'the case study' },
   ],
   faqHead: 'questions people ask',
   faq: [
