@@ -656,6 +656,7 @@ if (DOMAIN) writeFileSync(join(out, 'CNAME'), `${DOMAIN}
 for (const f of T.styles) copyFileSync(join(tdir, 'styles', f), join(out, 'assets', f));
 copyFileSync(join(root, 'site/images/me-p05-640.webp'), join(out, 'assets/me-p05-640.webp'));
 if (existsSync(ogDir)) cpSync(ogDir, join(out, 'og'), { recursive: true });
+if (existsSync(join(root, 'site/files'))) cpSync(join(root, 'site/files'), join(out, 'files'), { recursive: true });
 if (communityReady()) { copyFileSync(join(root, 'site/images', C.community.qr), join(out, 'assets', C.community.qr)); write('join/index.html', joinPage()); }
 else console.warn('og: site/og/ missing, share images will 404 (run npm run og)');
 console.log(`analytics: cloudflare ${CF_TOKEN ? 'on' : 'off (no token)'}, goatcounter ${GC_CODE ? 'on' : 'off (no code)'}, search console tag ${GSC_CODE ? 'on' : 'off (no code)'}`);
