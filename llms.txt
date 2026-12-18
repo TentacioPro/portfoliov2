@@ -57,6 +57,7 @@ Applied AI engineer in Chennai, India. I build real-time voice agents and the ba
 
 ## Essays
 
+- [NammaKural, from idea to finale](https://abishek.pro/writing/nammakural-idea-to-finale/): A Tamil voice agent for civic complaints, built solo in 18 days across four versions, taken to the India Runs on Voice finale as one of the Top 500 Finalists.
 - [When “sari” is not yes](https://abishek.pro/writing/when-sari-is-not-yes/): Building a Tamil civic-complaint voice agent taught me to let the model listen and let code decide.
 - [From AgenticLoop to a few Markdown files](https://abishek.pro/writing/from-agenticloop-to-markdown-state/): How my rules for coding agents shrank as the models got better, and the one thing I kept.
 - [How I find a saved link when I forget the title](https://abishek.pro/writing/finding-a-link-by-what-i-remember/): Two searches for the same saved article show what a keyword index can recover and where it needs help.
