@@ -691,3 +691,39 @@ svg.dg { overflow: hidden; }
 @media (max-width: 40rem) { .hire__row { grid-template-columns: 1fr; gap: 4px; } }
 @media (prefers-reduced-motion: reduce) { .hire__claim { opacity: 1 !important; transform: none !important; } }
 @media (max-width: 359px) { .nav .btn--small { display: none; } .nav__links { gap: 12px; } }
+
+/* ---------- case study figures (21 Dec 2026): ink lines, one accent (the seal), a tall drawing on phones ---------- */
+.case-fig { padding: var(--space-lg); }
+.case-fig figcaption { margin-top: var(--space-md); }
+.case-fig figcaption::before { content: none; }
+.case-fig svg.dg { overflow: visible; } /* half a line's width sits outside the frame */
+.cf-tall { display: none; }
+.cf-t { font: 400 14px var(--font-outlier); fill: var(--color-muted); }
+.cf-t--ink { fill: var(--color-ink); }
+.cf-h { font: 400 24px var(--font-display); fill: var(--color-ink); }
+.cf-stamp { font: 400 20px var(--font-display); fill: var(--color-accent); }
+.cf-ink, .cf-soft, .cf-hair, .cf-wall, .cf-call, .cf-tick { fill: none; stroke: var(--color-ink-2); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.cf-soft { stroke-dasharray: 2 5; }
+.cf-hair { stroke: var(--color-rule-2); stroke-width: 1; }
+.cf-rule { fill: none; stroke: var(--color-muted); stroke-width: 1; opacity: .6; }
+.cf-wall { stroke: var(--color-ink); stroke-width: 3; stroke-linecap: butt; }
+.cf-call { stroke: var(--color-ink); stroke-width: 2.5; }
+.cf-paper, .cf-stop { fill: var(--color-paper); stroke: var(--color-ink-2); stroke-width: 1.25; }
+.cf-paper--open { fill: none; stroke: var(--color-muted); stroke-dasharray: 3 4; }
+.cf-stop { stroke: var(--color-ink); stroke-width: 2.5; }
+.cf-seal { fill: var(--color-paper); stroke: var(--color-accent); stroke-width: 2; }
+.cf-seal--thin { stroke-width: 1; }
+.cf-bead { fill: var(--color-accent); stroke: var(--color-paper-2); stroke-width: 3; }
+.cf-full { fill: var(--color-accent); }
+.cf-tick { stroke: var(--color-accent-ink); stroke-width: 2; }
+.cf-dot, .cf-voice, .cf-flat { fill: var(--color-ink-2); }
+.cf-flat { fill: var(--color-muted); }
+.cf-tall .cf-t { font-size: 13px; }
+.cf-tall .cf-h { font-size: 22px; }
+/* the figure's own width picks the drawing, so labels never shrink below a readable size */
+.case-fig { container-type: inline-size; }
+@container (max-width: 780px) {
+  .cf-wide { display: none; }
+  .cf-tall { display: block; max-width: 420px; margin-inline: auto; }
+}
+@media (max-width: 40rem) { .case-fig { padding: 14px; } }
